@@ -1,0 +1,76 @@
+import React from 'react';
+import { MapPin, Phone, Mail, Facebook, Instagram } from 'lucide-react';
+
+const Footer = () => {
+  return (
+    <footer className="bg-gray-900 text-white">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
+          <div className="col-span-1 md:col-span-2">
+            <div className="flex items-center space-x-3 mb-4">
+              <div className="w-12 h-12 bg-yellow-500 rounded-full flex items-center justify-center">
+                <span className="text-blue-900 font-bold">RB</span>
+              </div>
+              <div>
+                <h3 className="font-bold text-lg">Regional Board of Youth Clubs</h3>
+                <p className="text-gray-400">Sri Jayewardenepura Kotte</p>
+              </div>
+            </div>
+            <p className="text-gray-300 mb-4 max-w-md">
+              Empowering youth through sports, education, and community development. 
+              Building stronger communities through youth engagement and leadership.
+            </p>
+            <div className="flex space-x-4">
+              <a href="#" className="text-gray-400 hover:text-blue-400 transition-colors">
+                <Facebook size={20} />
+              </a>
+              <a href="#" className="text-gray-400 hover:text-blue-400 transition-colors">
+                <Instagram size={20} />
+              </a>
+            </div>
+          </div>
+
+          <div>
+            <h4 className="font-semibold text-lg mb-4">Quick Links</h4>
+            <ul className="space-y-2">
+              <li><a href="/clubs" className="text-gray-300 hover:text-white transition-colors">Youth Clubs</a></li>
+              <li><a href="/sports" className="text-gray-300 hover:text-white transition-colors">Sports Results</a></li>
+              <li><a href="/events" className="text-gray-300 hover:text-white transition-colors">Upcoming Events</a></li>
+              <li><a href="/announcements" className="text-gray-300 hover:text-white transition-colors">Announcements</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 className="font-semibold text-lg mb-4">Contact Info</h4>
+            <div className="space-y-3">
+              <div className="flex items-start space-x-3">
+                <MapPin size={18} className="text-blue-400 mt-1 flex-shrink-0" />
+                <p className="text-gray-300 text-sm">
+                  123 Board Office Road<br />
+                  Sri Jayewardenepura Kotte<br />
+                  Sri Lanka
+                </p>
+              </div>
+              <div className="flex items-center space-x-3">
+                <Phone size={18} className="text-blue-400 flex-shrink-0" />
+                <p className="text-gray-300">+94 11 234 5678</p>
+              </div>
+              <div className="flex items-center space-x-3">
+                <Mail size={18} className="text-blue-400 flex-shrink-0" />
+                <p className="text-gray-300">info@rbyouthclubs.lk</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div className="border-t border-gray-800 mt-8 pt-8 text-center">
+          <p className="text-gray-400">
+            © 2025 Regional Board of Youth Clubs - Sri Jayewardenepura Kotte. All rights reserved. Developed By DigiturexLK.
+          </p>
+        </div>
+      </div>
+    </footer>
+  );
+};
+
+export default Footer;
