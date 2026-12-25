@@ -1,0 +1,106 @@
+import { mkdtemp, rm } from 'node:fs/promises';
+import os from 'node:os';
+import path from 'node:path';
+import { afterAll, beforeAll, expect, it, vi } from 'vitest';
+import * as clubs from '../api/clubs';
+import * as events from '../api/events';
+import * as leaderboard from '../api/leaderboard';
+import * as session from '../api/session';
+import { redisStore } from '../server/store';
+
+const PASSWORD = 'test-password-for-vitest';
+let dir: string;
+let cookie = '';
+
+beforeAll(async () => {
+  dir = await mkdtemp(path.join(os.tmpdir(), 'youthclubs-'));
+  vi.stubEnv('LOCAL_DATA_FILE', path.join(dir, 'store.json'));
+  vi.stubEnv('ADMIN_PASSWORD', PASSWORD);
+  for (const name of ['VERCEL', 'KV_REST_API_URL', 'UPSTASH_REDIS_REST_URL']) vi.stubEnv(name, undefined);
+});
+afterAll(() => rm(dir, { recursive: true, force: true }));
+
+const request = (url: string, method = 'GET', body?: unknown, headers: Record<string, string> = {}) =>
+  new Request(`http://localhost/api/${url}`, {
+    method,
+    headers: { cookie, ...headers },
+    body: body === undefined ? undefined : JSON.stringify(body),
+  });
+const newEvent = { title: 'Clean-up', date: '2027-02-10', category: 'Social', clubIds: ['club-01'] };
+
+it('refuses changes and the event list without a login', async () => {
+  expect((await events.GET(request('events'))).status).toBe(401);
+  expect((await events.POST(request('events', 'POST', newEvent))).status).toBe(401);
+  expect((await events.DELETE(request('events?id=x', 'DELETE'))).status).toBe(401);
+  expect((await clubs.PATCH(request('clubs?id=club-07', 'PATCH', { name: 'X', location: 'Y' }))).status).toBe(401);
+});
+
+it('rejects a wrong password and a forged session', async () => {
+  expect((await session.POST(request('session', 'POST', { password: 'password' }))).status).toBe(401);
+  const forged = { cookie: `board_session=${Date.now() + 1e6}.${'0'.repeat(64)}` };
+  expect((await events.GET(request('events', 'GET', undefined, forged))).status).toBe(401);
+});
+
+it('logs in with the right password', async () => {
+  const response = await session.POST(request('session', 'POST', { password: PASSWORD }));
+  const header = response.headers.get('set-cookie') ?? '';
+  expect(header).toContain('HttpOnly');
+  expect(header).toContain('SameSite=Strict');
+  cookie = header.split(';')[0];
+  expect(await (await session.GET(request('session'))).json()).toEqual({ loggedIn: true });
+  const [, expires, signature] = /=(\d+)\.(\w+)/.exec(cookie)!;
+  const extended = { cookie: `board_session=${Number(expires) + 1000}.${signature}` };
+  expect(await (await session.GET(request('session', 'GET', undefined, extended))).json()).toEqual({ loggedIn: false });
+});
+
+it('records, rejects and deletes events', async () => {
+  const created = await events.POST(request('events', 'POST', newEvent));
+  expect(created.status).toBe(201);
+  expect((await events.POST(request('events', 'POST', newEvent))).status).toBe(409);
+  for (const bad of [
+    { title: ' ' },
+    { date: '2027-02-30' },
+    { category: 'Party' },
+    { clubIds: [] },
+    { clubIds: ['nope'] },
+  ]) {
+    expect((await events.POST(request('events', 'POST', { ...newEvent, title: 'Other', ...bad }))).status).toBe(400);
+  }
+  const { id } = (await created.json()) as { id: string };
+  expect(await (await events.GET(request('events'))).json()).toHaveLength(1);
+  await events.DELETE(request(`events?id=${id}`, 'DELETE'));
+  expect(await (await events.GET(request('events'))).json()).toHaveLength(0);
+});
+
+it('renames a club everywhere and refuses duplicate names', async () => {
+  const patch = (id: string, name: string) =>
+    clubs.PATCH(request(`clubs?id=${id}`, 'PATCH', { name, location: 'Rajagiriya' }));
+  expect((await patch('club-07', 'Rajagiriya Youth Club')).status).toBe(200);
+  expect((await patch('club-08', 'rajagiriya youth club')).status).toBe(409);
+  expect((await patch('club-99', 'New')).status).toBe(404);
+  const { standings } = (await (await leaderboard.GET(request('leaderboard'))).json()) as { standings: { name: string }[] };
+  expect(standings).toHaveLength(20);
+  expect(standings.map((s) => s.name)).toContain('Rajagiriya Youth Club');
+});
+
+it('limits login attempts per address', async () => {
+  const attempt = () =>
+    session.POST(request('session', 'POST', { password: 'wrong' }, { 'x-forwarded-for': '192.0.2.1' }));
+  for (let i = 0; i < 10; i++) expect((await attempt()).status).toBe(401);
+  expect((await attempt()).status).toBe(429);
+});
+
+it('talks to Redis in the shape the REST API uses', async () => {
+  const fetchMock = vi.fn(async (_url: string, init: RequestInit) => {
+    const commands = JSON.parse(String(init.body)) as string[][];
+    return Response.json(
+      commands.map(([name]) => ({ result: name === 'HGETALL' ? ['a', '{"x":1}'] : name === 'INCR' ? 3 : 'OK' }))
+    );
+  });
+  vi.stubGlobal('fetch', fetchMock);
+  const store = redisStore('https://redis.test/', 'token');
+  expect(await store.all('events')).toEqual({ a: { x: 1 } });
+  expect(await store.increment('login:x', 60)).toBe(3);
+  expect(fetchMock.mock.calls[0][0]).toBe('https://redis.test/multi-exec');
+  vi.unstubAllGlobals();
+});

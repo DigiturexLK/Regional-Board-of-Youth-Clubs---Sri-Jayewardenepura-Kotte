@@ -1,9 +1,11 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Trophy, Users, Calendar, FileText, ArrowRight, Star, Target, Heart } from 'lucide-react';
+import { Trophy, Users, Calendar, FileText, ArrowRight, Medal, Star, Target, Heart } from 'lucide-react';
+import { CLUB_COUNT } from '../../shared/clubs';
 
 const HomePage = () => {
   const quickLinks = [
+    { to: '/leaderboard', label: 'Club Leaderboard', icon: Medal, color: 'bg-yellow-500' },
     { to: '/sports', label: 'Sports Results', icon: Trophy, color: 'bg-green-500' },
     { to: '/events', label: 'Upcoming Events', icon: Calendar, color: 'bg-blue-500' },
     { to: '/clubs', label: 'Club Directory', icon: Users, color: 'bg-purple-500' },
@@ -32,7 +34,7 @@ const HomePage = () => {
   ];
 
   const stats = [
-    { number: '24', label: 'Youth Clubs', icon: Users },
+    { number: String(CLUB_COUNT), label: 'Youth Clubs', icon: Users },
     { number: '1,200+', label: 'Active Members', icon: Star },
     { number: '15', label: 'Sports Categories', icon: Trophy },
     { number: '50+', label: 'Annual Events', icon: Calendar },
@@ -92,7 +94,7 @@ const HomePage = () => {
       <section className="py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className="text-3xl font-bold text-center text-gray-900 mb-12">Quick Access</h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">
             {quickLinks.map((link) => {
               const Icon = link.icon;
               return (

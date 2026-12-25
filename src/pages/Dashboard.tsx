@@ -1,110 +1,38 @@
-import React, { useState } from 'react';
-import { Lock, User, Key, BarChart3, Users, Calendar, FileText, Settings, Upload, Download } from 'lucide-react';
+import { useState } from 'react';
+import { Lock, Key, BarChart3, Users, Calendar, FileText, Settings, Trophy, Upload, Download } from 'lucide-react';
+import { api, errorMessage, useApi } from '../api';
+import ManageClubs from '../components/dashboard/ManageClubs';
+import ManageEvents from '../components/dashboard/ManageEvents';
+import type { Club } from '../../shared/clubs';
+import type { ClubEvent, Leaderboard } from '../../shared/leaderboard';
 
-const Dashboard = () => {
-  const [isLoggedIn, setIsLoggedIn] = useState(false);
-  const [loginData, setLoginData] = useState({ username: '', password: '' });
+const BoardDashboard = ({ onLogout }: { onLogout: () => Promise<void> }) => {
   const [activeTab, setActiveTab] = useState('overview');
+  const [error, setError] = useState('');
+  const clubs = useApi<Club[]>('clubs');
+  const events = useApi<ClubEvent[]>('events');
+  const leaderboard = useApi<Leaderboard>('leaderboard');
+  const loadError = error || clubs.error || events.error || leaderboard.error;
 
-  const handleLogin = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (loginData.username === 'admin' && loginData.password === 'password') {
-      setIsLoggedIn(true);
-    } else {
-      alert('Invalid credentials. Use admin/password for demo.');
+  const reloadAll = async () => {
+    await Promise.all([clubs.reload(), events.reload(), leaderboard.reload()]);
+  };
+
+  const handleLogout = async () => {
+    try {
+      await api('session', 'DELETE');
+      await onLogout();
+    } catch (err) {
+      setError(errorMessage(err));
     }
   };
 
-  const handleLogout = () => {
-    setIsLoggedIn(false);
-    setLoginData({ username: '', password: '' });
-  };
-
+  const leader = leaderboard.data?.standings[0];
   const dashboardStats = [
-    { label: 'Total Clubs', value: '24', change: '+2', icon: Users, color: 'bg-blue-500' },
-    { label: 'Active Members', value: '1,247', change: '+45', icon: User, color: 'bg-green-500' },
-    { label: 'Upcoming Events', value: '8', change: '+3', icon: Calendar, color: 'bg-purple-500' },
-    { label: 'Pending Applications', value: '12', change: '+5', icon: FileText, color: 'bg-orange-500' }
+    { label: 'Total Clubs', value: clubs.data?.length ?? '–', icon: Users, color: 'bg-blue-500' },
+    { label: 'Recorded Events', value: events.data?.length ?? '–', icon: Calendar, color: 'bg-purple-500' },
+    { label: 'Leading Club', value: leader && leader.marks > 0 ? leader.name : '–', icon: Trophy, color: 'bg-yellow-500' }
   ];
-
-  const recentActivities = [
-    { action: 'New club registration', club: 'Future Stars FC', time: '2 hours ago' },
-    { action: 'Sports result updated', club: 'Kotte Sports Club', time: '4 hours ago' },
-    { action: 'Event registration closed', club: 'System', time: '6 hours ago' },
-    { action: 'Memo published', club: 'Board Office', time: '1 day ago' },
-    { action: 'Meeting minutes uploaded', club: 'Board Office', time: '2 days ago' }
-  ];
-
-  if (!isLoggedIn) {
-    return (
-      <div className="min-h-screen bg-gray-50 py-8">
-        <div className="max-w-md mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="bg-white rounded-lg shadow-md p-8">
-            <div className="text-center mb-8">
-              <div className="w-16 h-16 bg-blue-600 rounded-full flex items-center justify-center mx-auto mb-4">
-                <Lock className="text-white" size={32} />
-              </div>
-              <h1 className="text-2xl font-bold text-gray-900 mb-2">Board Members Login</h1>
-              <p className="text-gray-600">Access the administrative dashboard</p>
-            </div>
-
-            <form onSubmit={handleLogin} className="space-y-6">
-              <div>
-                <label htmlFor="username" className="block text-sm font-medium text-gray-700 mb-2">
-                  Username
-                </label>
-                <div className="relative">
-                  <User className="absolute left-3 top-3 text-gray-400" size={20} />
-                  <input
-                    type="text"
-                    id="username"
-                    value={loginData.username}
-                    onChange={(e) => setLoginData({ ...loginData, username: e.target.value })}
-                    className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                    placeholder="Enter your username"
-                    required
-                  />
-                </div>
-              </div>
-
-              <div>
-                <label htmlFor="password" className="block text-sm font-medium text-gray-700 mb-2">
-                  Password
-                </label>
-                <div className="relative">
-                  <Key className="absolute left-3 top-3 text-gray-400" size={20} />
-                  <input
-                    type="password"
-                    id="password"
-                    value={loginData.password}
-                    onChange={(e) => setLoginData({ ...loginData, password: e.target.value })}
-                    className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                    placeholder="Enter your password"
-                    required
-                  />
-                </div>
-              </div>
-
-              <button
-                type="submit"
-                className="w-full bg-blue-600 text-white py-3 px-4 rounded-lg hover:bg-blue-700 transition-colors font-semibold"
-              >
-                Login to Dashboard
-              </button>
-            </form>
-
-            <div className="mt-6 p-4 bg-blue-50 rounded-lg">
-              <p className="text-sm text-blue-800">
-                <strong>Demo Credentials:</strong><br />
-                Username: admin<br />
-                Password: password
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-    );
-  }
 
   return (
     <div className="min-h-screen bg-gray-50 py-8">
@@ -114,7 +42,7 @@ const Dashboard = () => {
           <div className="flex justify-between items-center">
             <div>
               <h1 className="text-3xl font-bold text-gray-900">Dashboard</h1>
-              <p className="text-gray-600 mt-1">Welcome back, Admin</p>
+              <p className="text-gray-600 mt-1">Welcome back</p>
             </div>
             <button
               onClick={handleLogout}
@@ -125,8 +53,12 @@ const Dashboard = () => {
           </div>
         </div>
 
+        {loadError && (
+          <p role="alert" className="bg-red-50 text-red-800 rounded-lg p-4 mb-8">{loadError}</p>
+        )}
+
         {/* Statistics Cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-8">
           {dashboardStats.map((stat, index) => {
             const Icon = stat.icon;
             return (
@@ -134,10 +66,7 @@ const Dashboard = () => {
                 <div className="flex items-center justify-between">
                   <div>
                     <p className="text-sm font-medium text-gray-600">{stat.label}</p>
-                    <div className="flex items-center space-x-2">
-                      <p className="text-2xl font-bold text-gray-900">{stat.value}</p>
-                      <span className="text-sm text-green-600 font-medium">{stat.change}</span>
-                    </div>
+                    <p className="text-2xl font-bold text-gray-900">{stat.value}</p>
                   </div>
                   <div className={`w-12 h-12 ${stat.color} rounded-full flex items-center justify-center`}>
                     <Icon className="text-white" size={24} />
@@ -180,57 +109,24 @@ const Dashboard = () => {
 
           <div className="p-6">
             {activeTab === 'overview' && (
-              <div className="space-y-6">
-                <div>
-                  <h3 className="text-lg font-semibold text-gray-900 mb-4">Recent Activities</h3>
-                  <div className="space-y-3">
-                    {recentActivities.map((activity, index) => (
-                      <div key={index} className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
-                        <div>
-                          <p className="font-medium text-gray-900">{activity.action}</p>
-                          <p className="text-sm text-gray-600">{activity.club}</p>
-                        </div>
-                        <span className="text-sm text-gray-500">{activity.time}</span>
-                      </div>
-                    ))}
-                  </div>
+              <div>
+                <h3 className="text-lg font-semibold text-gray-900 mb-4">Latest Events</h3>
+                {events.data?.length === 0 && <p className="text-gray-600">No events have been recorded yet.</p>}
+                <div className="space-y-3">
+                  {events.data?.slice(0, 5).map((event) => (
+                    <div key={event.id} className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                      <p className="font-medium text-gray-900">{event.title}</p>
+                      <span className="text-sm text-gray-500">{event.date}</span>
+                    </div>
+                  ))}
                 </div>
               </div>
             )}
 
-            {activeTab === 'clubs' && (
-              <div>
-                <div className="flex justify-between items-center mb-6">
-                  <h3 className="text-lg font-semibold text-gray-900">Club Management</h3>
-                  <button className="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors">
-                    Add New Club
-                  </button>
-                </div>
-                <div className="bg-gray-50 rounded-lg p-8 text-center">
-                  <Users size={48} className="text-gray-400 mx-auto mb-4" />
-                  <p className="text-gray-600">Club management interface would be implemented here</p>
-                </div>
-              </div>
-            )}
+            {activeTab === 'clubs' && clubs.data && <ManageClubs clubs={clubs.data} onSaved={reloadAll} />}
 
-            {activeTab === 'events' && (
-              <div>
-                <div className="flex justify-between items-center mb-6">
-                  <h3 className="text-lg font-semibold text-gray-900">Event Management</h3>
-                  <div className="space-x-3">
-                    <button className="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition-colors">
-                      Create Event
-                    </button>
-                    <button className="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors">
-                      Update Results
-                    </button>
-                  </div>
-                </div>
-                <div className="bg-gray-50 rounded-lg p-8 text-center">
-                  <Calendar size={48} className="text-gray-400 mx-auto mb-4" />
-                  <p className="text-gray-600">Event management interface would be implemented here</p>
-                </div>
-              </div>
+            {activeTab === 'events' && clubs.data && events.data && (
+              <ManageEvents clubs={clubs.data} events={events.data} onChanged={reloadAll} />
             )}
 
             {activeTab === 'announcements' && (
@@ -277,6 +173,74 @@ const Dashboard = () => {
               </div>
             )}
           </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+const Dashboard = () => {
+  const session = useApi<{ loggedIn: boolean }>('session');
+  const [password, setPassword] = useState('');
+  const [error, setError] = useState('');
+
+  const handleLogin = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setError('');
+    try {
+      await api('session', 'POST', { password });
+      setPassword('');
+      await session.reload();
+    } catch (err) {
+      setError(errorMessage(err));
+    }
+  };
+
+  if (session.data?.loggedIn) return <BoardDashboard onLogout={session.reload} />;
+
+  return (
+    <div className="min-h-screen bg-gray-50 py-8">
+      <div className="max-w-md mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="bg-white rounded-lg shadow-md p-8">
+          <div className="text-center mb-8">
+            <div className="w-16 h-16 bg-blue-600 rounded-full flex items-center justify-center mx-auto mb-4">
+              <Lock className="text-white" size={32} />
+            </div>
+            <h1 className="text-2xl font-bold text-gray-900 mb-2">Board Members Login</h1>
+            <p className="text-gray-600">Access the administrative dashboard</p>
+          </div>
+
+          <form onSubmit={handleLogin} className="space-y-6">
+            <div>
+              <label htmlFor="password" className="block text-sm font-medium text-gray-700 mb-2">
+                Password
+              </label>
+              <div className="relative">
+                <Key className="absolute left-3 top-3 text-gray-400" size={20} />
+                <input
+                  type="password"
+                  id="password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                  placeholder="Enter the board password"
+                  autoComplete="current-password"
+                  required
+                />
+              </div>
+            </div>
+
+            {(error || session.error) && (
+              <p role="alert" className="text-sm text-red-700">{error || session.error}</p>
+            )}
+
+            <button
+              type="submit"
+              className="w-full bg-blue-600 text-white py-3 px-4 rounded-lg hover:bg-blue-700 transition-colors font-semibold"
+            >
+              Login to Dashboard
+            </button>
+          </form>
         </div>
       </div>
     </div>

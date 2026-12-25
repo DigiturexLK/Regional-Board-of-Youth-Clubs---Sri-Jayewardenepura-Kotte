@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, X, Trophy, Users, Calendar, FileText, Image, Phone, Settings } from 'lucide-react';
+import { Menu, X, Trophy, Medal, Users, Calendar, FileText, Image, Phone, Settings } from 'lucide-react';
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -9,6 +9,7 @@ const Navbar = () => {
   const navItems = [
     { path: '/', label: 'Home', icon: null },
     { path: '/clubs', label: 'Youth Clubs', icon: Users },
+    { path: '/leaderboard', label: 'Leaderboard', icon: Medal },
     { path: '/sports', label: 'Sports Results', icon: Trophy },
     { path: '/announcements', label: 'Announcements', icon: FileText },
     { path: '/events', label: 'Events', icon: Calendar },
@@ -34,7 +35,7 @@ const Navbar = () => {
           </div>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex space-x-1">
+          <div className="hidden xl:flex space-x-1">
             {navItems.map((item) => {
               const Icon = item.icon;
               return (
@@ -55,7 +56,7 @@ const Navbar = () => {
           </div>
 
           {/* Mobile menu button */}
-          <div className="md:hidden">
+          <div className="xl:hidden">
             <button
               onClick={() => setIsOpen(!isOpen)}
               className="text-white hover:text-blue-200 transition-colors"
@@ -67,7 +68,7 @@ const Navbar = () => {
 
         {/* Mobile Navigation */}
         {isOpen && (
-          <div className="md:hidden bg-blue-800 border-t border-blue-700">
+          <div className="xl:hidden bg-blue-800 border-t border-blue-700">
             <div className="px-2 pt-2 pb-3 space-y-1">
               {navItems.map((item) => {
                 const Icon = item.icon;
