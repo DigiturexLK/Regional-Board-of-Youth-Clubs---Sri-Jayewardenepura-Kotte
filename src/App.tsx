@@ -4,6 +4,7 @@ import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import HomePage from './pages/HomePage';
 import ClubsDirectory from './pages/ClubsDirectory';
+import Leaderboard from './pages/Leaderboard';
 import SportsResults from './pages/SportsResults';
 import Announcements from './pages/Announcements';
 import Events from './pages/Events';
@@ -19,6 +20,7 @@ function App() {
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/clubs" element={<ClubsDirectory />} />
+          <Route path="/leaderboard" element={<Leaderboard />} />
           <Route path="/sports" element={<SportsResults />} />
           <Route path="/announcements" element={<Announcements />} />
           <Route path="/events" element={<Events />} />
