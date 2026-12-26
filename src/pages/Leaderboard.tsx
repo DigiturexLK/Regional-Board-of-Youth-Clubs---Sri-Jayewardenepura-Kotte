@@ -53,10 +53,10 @@ const Leaderboard = () => {
               <table className="w-full text-left">
                 <thead className="bg-gray-50 text-sm text-gray-600">
                   <tr>
-                    <th scope="col" className="px-4 py-3 font-medium">Rank</th>
+                    <th scope="col" className="px-2 sm:px-4 py-3 font-medium">Rank</th>
                     <th scope="col" className="px-2 py-3 font-medium">Club</th>
                     <th scope="col" className="px-2 py-3 font-medium text-right">Events</th>
-                    <th scope="col" className="px-4 py-3 font-medium text-right">Marks</th>
+                    <th scope="col" className="px-2 sm:px-4 py-3 font-medium text-right">Marks</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -64,7 +64,7 @@ const Leaderboard = () => {
                     const medal = club.marks > 0 ? medalColors[club.rank] : undefined;
                     return (
                       <tr key={club.clubId} className={`border-t border-gray-100 ${medal ? 'bg-yellow-50' : ''}`}>
-                        <td className="px-4 py-3">
+                        <td className="px-2 sm:px-4 py-3">
                           <span
                             className={`inline-flex w-8 h-8 rounded-full items-center justify-center font-bold ${
                               medal ? `${medal} text-white` : 'bg-gray-100 text-gray-700'
@@ -74,8 +74,15 @@ const Leaderboard = () => {
                           </span>
                         </td>
                         <td className="px-2 py-3">
-                          <div className="font-semibold text-gray-900">{club.name}</div>
-                          <div className="text-sm text-gray-600">{club.location}</div>
+                          <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-3">
+                            {club.logo && (
+                              <img src={club.logo} alt="" width={40} height={40} className="w-10 h-10 flex-shrink-0" />
+                            )}
+                            <div>
+                              <div className="font-semibold text-gray-900 text-sm sm:text-base [overflow-wrap:anywhere]">{club.name}</div>
+                              <div className="text-xs sm:text-sm text-gray-600">{club.location}</div>
+                            </div>
+                          </div>
                           {club.overLimit > 0 && (
                             <div className="text-xs text-gray-500">
                               {club.overLimit} more over the monthly limit
@@ -83,7 +90,7 @@ const Leaderboard = () => {
                           )}
                         </td>
                         <td className="px-2 py-3 text-right text-gray-700">{club.events}</td>
-                        <td className="px-4 py-3 text-right text-lg font-bold text-navy-900">{club.marks}</td>
+                        <td className="px-2 sm:px-4 py-3 text-right text-lg font-bold text-navy-900">{club.marks}</td>
                       </tr>
                     );
                   })}

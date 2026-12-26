@@ -15,6 +15,7 @@ export interface Standing {
   clubId: string;
   name: string;
   location: string;
+  logo?: string;
   marks: number;
   /** Events that earned marks. */
   events: number;
@@ -76,6 +77,7 @@ export function buildLeaderboard(
       clubId: club.id,
       name: club.name,
       location: club.location,
+      logo: club.logo,
       marks: Math.round(marks * 100) / 100,
       events: scored,
       overLimit,

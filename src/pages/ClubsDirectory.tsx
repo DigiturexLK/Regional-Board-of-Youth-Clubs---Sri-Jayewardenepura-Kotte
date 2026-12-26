@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Search, MapPin, Phone, Mail, Users, Trophy } from 'lucide-react';
+import AboutYouthClubs from '../components/AboutYouthClubs';
 import { useApi } from '../api';
 import { DEFAULT_CLUBS, type Club } from '../../shared/clubs';
 
@@ -28,6 +29,9 @@ const ClubsDirectory = () => {
           <p className="text-lg text-gray-600 max-w-2xl mx-auto">
             Discover and connect with youth clubs across Sri Jayewardenepura Kotte region
           </p>
+          <a href="#about-youth-clubs" className="inline-block mt-4 font-semibold text-brand-600 hover:underline">
+            How youth clubs work and how to join
+          </a>
         </div>
 
         {/* Search and Filter */}
@@ -90,7 +94,12 @@ const ClubsDirectory = () => {
             <div key={club.id} className="bg-white rounded-lg shadow-md hover:shadow-lg transition-shadow duration-200 overflow-hidden">
               <div className="p-6">
                 <div className="flex items-start justify-between mb-4">
-                  <h3 className="text-xl font-bold text-gray-900">{club.name}</h3>
+                  <div className="flex items-center gap-3">
+                    {club.logo && (
+                      <img src={club.logo} alt="" width={64} height={64} className="w-16 h-16 flex-shrink-0" />
+                    )}
+                    <h3 className="text-xl font-bold text-gray-900">{club.name}</h3>
+                  </div>
                   {club.established && (
                     <span className="bg-navy-100 text-navy-800 text-xs font-semibold px-2 py-1 rounded-full whitespace-nowrap flex-shrink-0">
                       Est. {club.established}
@@ -161,6 +170,8 @@ const ClubsDirectory = () => {
             <p className="text-gray-500">Try adjusting your search criteria</p>
           </div>
         )}
+
+        <AboutYouthClubs />
       </div>
     </div>
   );

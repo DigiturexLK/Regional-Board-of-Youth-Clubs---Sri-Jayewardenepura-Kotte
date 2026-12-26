@@ -2,6 +2,8 @@ export interface Club {
   id: string;
   name: string;
   location: string;
+  /** Path of a picture in public/. */
+  logo?: string;
   members?: number;
   activities?: string[];
   achievements?: number;
@@ -10,8 +12,7 @@ export interface Club {
   description?: string;
 }
 
-// The first six are the sample clubs the site already showed. The rest hold a
-// place until the board enters the real names in the dashboard.
+// Sample clubs the site already showed. Replace them as the real clubs arrive.
 const SAMPLE_CLUBS: Club[] = [
   {
     id: 'club-01',
@@ -81,12 +82,22 @@ const SAMPLE_CLUBS: Club[] = [
   },
 ];
 
+// Real clubs, confirmed by the board. Keep the order: ids follow the position.
+const REAL_CLUBS: Omit<Club, 'id'>[] = [
+  {
+    name: 'Bandaranayakapura Lions Youth Club',
+    location: 'Bandaranayakapura',
+    logo: '/logos/clubs/bandaranayakapura-lions.png',
+  },
+];
+
 export const CLUB_COUNT = 20;
 
-export const DEFAULT_CLUBS: Club[] = Array.from({ length: CLUB_COUNT }, (_, i) =>
-  SAMPLE_CLUBS[i] ?? {
-    id: `club-${String(i + 1).padStart(2, '0')}`,
-    name: `Youth Club ${i + 1}`,
-    location: 'Details to be added',
-  }
-);
+const KNOWN_CLUBS: Partial<Club>[] = [...SAMPLE_CLUBS, ...REAL_CLUBS];
+
+export const DEFAULT_CLUBS: Club[] = Array.from({ length: CLUB_COUNT }, (_, i) => ({
+  id: `club-${String(i + 1).padStart(2, '0')}`,
+  name: `Youth Club ${i + 1}`,
+  location: 'Details to be added',
+  ...KNOWN_CLUBS[i],
+}));

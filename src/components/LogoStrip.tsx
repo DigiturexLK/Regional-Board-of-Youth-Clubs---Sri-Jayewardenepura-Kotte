@@ -1,5 +1,5 @@
-// The three smaller logos come from a low-resolution picture, so keep them
-// at about this size until larger files are available.
+// The Youth Club, NYSC and emblem files are small, so keep them at about this
+// size until larger files are available.
 const logos = [
   {
     src: '/logos/divisional-youth-federation-kotte.png',
@@ -8,9 +8,9 @@ const logos = [
     height: 480,
     className: 'h-28',
   },
-  { src: '/logos/youth-club.png', alt: 'Youth Club', width: 146, height: 118, className: 'h-20' },
-  { src: '/logos/nysc.png', alt: 'National Youth Services Council (NYSC)', width: 130, height: 117, className: 'h-20' },
-  { src: '/logos/youth-clubs-emblem.png', alt: 'Youth clubs emblem', width: 69, height: 117, className: 'h-20' },
+  { src: '/logos/youth-club.png', alt: 'Youth Club', width: 142, height: 91, className: 'h-16' },
+  { src: '/logos/nysc.png', alt: 'National Youth Services Council (NYSC)', width: 192, height: 170, className: 'h-20' },
+  { src: '/logos/youth-clubs-emblem.png', alt: 'Youth clubs emblem', width: 137, height: 277, className: 'h-24' },
 ];
 
 const LogoStrip = () => (
