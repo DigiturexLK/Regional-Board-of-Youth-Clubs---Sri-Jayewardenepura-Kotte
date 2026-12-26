@@ -1,7 +1,10 @@
 import React, { useState } from 'react';
 import { MapPin, Phone, Mail, Clock, Send, Facebook, Instagram, MessageCircle } from 'lucide-react';
+import { useApi } from '../api';
+import { DEFAULT_CLUBS, type Club } from '../../shared/clubs';
 
 const Contact = () => {
+  const clubs = useApi<Club[]>('clubs').data ?? DEFAULT_CLUBS;
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -215,12 +218,9 @@ const Contact = () => {
                       className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-500 focus:border-transparent"
                     >
                       <option value="">Select your club (optional)</option>
-                      <option value="kotte-sports">Kotte Sports Club</option>
-                      <option value="jayewardenepura-athletic">Jayewardenepura Athletic Club</option>
-                      <option value="unity-youth">Unity Youth Center</option>
-                      <option value="future-champions">Future Champions Club</option>
-                      <option value="panadura-youth">Panadura Youth FC</option>
-                      <option value="victoria-sports">Victoria Sports Academy</option>
+                      {clubs.map((club) => (
+                        <option key={club.id} value={club.id}>{club.name}</option>
+                      ))}
                       <option value="other">Other</option>
                     </select>
                   </div>

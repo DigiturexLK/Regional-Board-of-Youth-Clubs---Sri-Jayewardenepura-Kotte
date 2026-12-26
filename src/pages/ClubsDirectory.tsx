@@ -1,23 +1,17 @@
 import React, { useState } from 'react';
-import { Search, MapPin, Phone, Mail, Users, Trophy } from 'lucide-react';
+import { Search, MapPin, Users } from 'lucide-react';
 import AboutYouthClubs from '../components/AboutYouthClubs';
 import { useApi } from '../api';
 import { DEFAULT_CLUBS, type Club } from '../../shared/clubs';
 
 const ClubsDirectory = () => {
   const [searchTerm, setSearchTerm] = useState('');
-  const [selectedActivity, setSelectedActivity] = useState('All');
-
-  const activities = ['All', 'Cricket', 'Football', 'Volleyball', 'Basketball', 'Athletics', 'Swimming'];
-
   // Until the saved names arrive, or if they can't, show the default list.
   const clubs = useApi<Club[]>('clubs').data ?? DEFAULT_CLUBS;
 
   const filteredClubs = clubs.filter(club => {
-    const matchesSearch = club.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                         club.location.toLowerCase().includes(searchTerm.toLowerCase());
-    const matchesActivity = selectedActivity === 'All' || club.activities?.includes(selectedActivity);
-    return matchesSearch && matchesActivity;
+    const term = searchTerm.trim().toLowerCase();
+    return club.name.toLowerCase().includes(term) || club.location.toLowerCase().includes(term);
   });
 
   return (
@@ -27,137 +21,44 @@ const ClubsDirectory = () => {
         <div className="text-center mb-12">
           <h1 className="text-4xl font-bold text-gray-900 mb-4">Youth Clubs Directory</h1>
           <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-            Discover and connect with youth clubs across Sri Jayewardenepura Kotte region
+            The {clubs.length} youth clubs of Sri Jayewardenepura Kotte, one in each area
           </p>
           <a href="#about-youth-clubs" className="inline-block mt-4 font-semibold text-brand-600 hover:underline">
             How youth clubs work and how to join
           </a>
         </div>
 
-        {/* Search and Filter */}
+        {/* Search */}
         <div className="bg-white rounded-lg shadow-md p-6 mb-8">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="relative">
-              <Search className="absolute left-3 top-3 text-gray-400" size={20} />
-              <input
-                type="text"
-                placeholder="Search clubs by name or location..."
-                value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
-                className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-500 focus:border-transparent"
-              />
-            </div>
-            <select
-              value={selectedActivity}
-              onChange={(e) => setSelectedActivity(e.target.value)}
-              className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-500 focus:border-transparent"
-            >
-              {activities.map(activity => (
-                <option key={activity} value={activity}>{activity}</option>
-              ))}
-            </select>
-          </div>
-        </div>
-
-        {/* Statistics */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-8">
-          <div className="bg-white rounded-lg shadow-md p-6 text-center">
-            <div className="w-12 h-12 bg-brand-500 rounded-full flex items-center justify-center mx-auto mb-3">
-              <Users className="text-white" size={24} />
-            </div>
-            <div className="text-2xl font-bold text-gray-900 mb-1">{clubs.length}</div>
-            <div className="text-gray-600">Total Clubs</div>
-          </div>
-          <div className="bg-white rounded-lg shadow-md p-6 text-center">
-            <div className="w-12 h-12 bg-green-500 rounded-full flex items-center justify-center mx-auto mb-3">
-              <Users className="text-white" size={24} />
-            </div>
-            <div className="text-2xl font-bold text-gray-900 mb-1">
-              {clubs.reduce((sum, club) => sum + (club.members ?? 0), 0)}
-            </div>
-            <div className="text-gray-600">Active Members</div>
-          </div>
-          <div className="bg-white rounded-lg shadow-md p-6 text-center">
-            <div className="w-12 h-12 bg-yellow-500 rounded-full flex items-center justify-center mx-auto mb-3">
-              <Trophy className="text-white" size={24} />
-            </div>
-            <div className="text-2xl font-bold text-gray-900 mb-1">
-              {clubs.reduce((sum, club) => sum + (club.achievements ?? 0), 0)}
-            </div>
-            <div className="text-gray-600">Total Achievements</div>
+          <div className="relative">
+            <Search className="absolute left-3 top-3 text-gray-400" size={20} />
+            <input
+              type="text"
+              aria-label="Search clubs"
+              placeholder="Search by club, area or area number..."
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+              className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-500 focus:border-transparent"
+            />
           </div>
         </div>
 
         {/* Clubs Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {filteredClubs.map(club => (
-            <div key={club.id} className="bg-white rounded-lg shadow-md hover:shadow-lg transition-shadow duration-200 overflow-hidden">
-              <div className="p-6">
-                <div className="flex items-start justify-between mb-4">
-                  <div className="flex items-center gap-3">
-                    {club.logo && (
-                      <img src={club.logo} alt="" width={64} height={64} className="w-16 h-16 flex-shrink-0" />
-                    )}
-                    <h3 className="text-xl font-bold text-gray-900">{club.name}</h3>
-                  </div>
-                  {club.established && (
-                    <span className="bg-navy-100 text-navy-800 text-xs font-semibold px-2 py-1 rounded-full whitespace-nowrap flex-shrink-0">
-                      Est. {club.established}
-                    </span>
-                  )}
-                </div>
-                
-                <p className="text-gray-600 mb-4">{club.description}</p>
-                
-                <div className="space-y-3 mb-4">
-                  <div className="flex items-center space-x-2">
-                    <MapPin size={16} className="text-gray-400" />
-                    <span className="text-sm text-gray-600">{club.location}</span>
-                  </div>
-                  {club.members !== undefined && (
-                    <div className="flex items-center space-x-2">
-                      <Users size={16} className="text-gray-400" />
-                      <span className="text-sm text-gray-600">{club.members} Members</span>
-                    </div>
-                  )}
-                  {club.achievements !== undefined && (
-                    <div className="flex items-center space-x-2">
-                      <Trophy size={16} className="text-gray-400" />
-                      <span className="text-sm text-gray-600">{club.achievements} Achievements</span>
-                    </div>
-                  )}
-                </div>
-
-                {club.activities && (
-                  <div className="mb-4">
-                    <p className="text-sm font-medium text-gray-700 mb-2">Activities:</p>
-                    <div className="flex flex-wrap gap-2">
-                      {club.activities.map(activity => (
-                        <span
-                          key={activity}
-                          className="bg-gray-100 text-gray-700 text-xs px-2 py-1 rounded-full"
-                        >
-                          {activity}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                )}
-
-                {club.contact && (
-                  <div className="border-t pt-4">
-                    <div className="space-y-2">
-                      <div className="flex items-center space-x-2">
-                        <Phone size={14} className="text-gray-400" />
-                        <span className="text-sm text-gray-600">{club.contact.phone}</span>
-                      </div>
-                      <div className="flex items-center space-x-2">
-                        <Mail size={14} className="text-gray-400" />
-                        <span className="text-sm text-gray-600">{club.contact.email}</span>
-                      </div>
-                    </div>
-                  </div>
-                )}
+            <div
+              key={club.id}
+              className="bg-white rounded-lg shadow-md hover:shadow-lg transition-shadow duration-200 p-6 flex items-center gap-4"
+            >
+              {club.logo && (
+                <img src={club.logo} alt="" width={64} height={64} className="w-16 h-16 flex-shrink-0" />
+              )}
+              <div>
+                <h3 className="text-xl font-bold text-gray-900 mb-2">{club.name}</h3>
+                <p className="flex items-center gap-2 text-sm text-gray-600">
+                  <MapPin size={16} className="text-gray-400 flex-shrink-0" aria-hidden="true" />
+                  {club.location}
+                </p>
               </div>
             </div>
           ))}
