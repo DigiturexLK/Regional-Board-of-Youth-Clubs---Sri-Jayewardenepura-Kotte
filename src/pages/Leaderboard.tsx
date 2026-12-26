@@ -29,7 +29,7 @@ const Leaderboard = () => {
         <div className="text-center mb-12">
           <h1 className="text-4xl font-bold text-gray-900 mb-4">Youth Club Leaderboard</h1>
           <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-            Clubs earn marks for every event they organize for the youth of Kotte
+            Clubs earn marks for the events they organize and take part in for the youth of Kotte
           </p>
         </div>
 

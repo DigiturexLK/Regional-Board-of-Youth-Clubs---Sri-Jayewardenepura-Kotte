@@ -54,6 +54,8 @@ it('logs in with the right password', async () => {
 });
 
 it('records, rejects and deletes events', async () => {
+  const count = async () => ((await (await events.GET(request('events'))).json()) as unknown[]).length;
+  const before = await count();
   const created = await events.POST(request('events', 'POST', newEvent));
   expect(created.status).toBe(201);
   expect((await events.POST(request('events', 'POST', newEvent))).status).toBe(409);
@@ -63,13 +65,15 @@ it('records, rejects and deletes events', async () => {
     { category: 'Party' },
     { clubIds: [] },
     { clubIds: ['nope'] },
+    { participantIds: ['nope'] },
+    { participantIds: ['club-01'] },
   ]) {
     expect((await events.POST(request('events', 'POST', { ...newEvent, title: 'Other', ...bad }))).status).toBe(400);
   }
   const { id } = (await created.json()) as { id: string };
-  expect(await (await events.GET(request('events'))).json()).toHaveLength(1);
+  expect(await count()).toBe(before + 1);
   await events.DELETE(request(`events?id=${id}`, 'DELETE'));
-  expect(await (await events.GET(request('events'))).json()).toHaveLength(0);
+  expect(await count()).toBe(before);
 });
 
 it('renames a club everywhere and refuses duplicate names', async () => {
@@ -103,4 +107,31 @@ it('talks to Redis in the shape the REST API uses', async () => {
   expect(await store.increment('login:x', 60)).toBe(3);
   expect(fetchMock.mock.calls[0][0]).toBe('https://redis.test/multi-exec');
   vi.unstubAllGlobals();
+});
+
+it('shows the starting events until the board deletes them', async () => {
+  const top = async () => {
+    const board = (await (await leaderboard.GET(request('leaderboard'))).json()) as {
+      standings: { clubId: string; rank: number; marks: number }[];
+    };
+    return board.standings.filter((s) => s.marks > 0).map((s) => [s.clubId, s.rank, s.marks]);
+  };
+  vi.useFakeTimers({ now: new Date('2026-12-26T06:00:00Z'), toFake: ['Date'] });
+  expect(await top()).toEqual([
+    ['club-01', 1, 10],
+    ['club-05', 1, 10],
+    ['club-13', 3, 5],
+  ]);
+  expect((await events.DELETE(request('events?id=start-golden-public-event', 'DELETE'))).status).toBe(200);
+  expect(await top()).toHaveLength(2);
+  vi.useRealTimers();
+});
+
+it('still shows the clubs and starting marks when no database is connected', async () => {
+  vi.resetModules();
+  vi.stubEnv('VERCEL', '1');
+  const offline = await import('../api/leaderboard');
+  const response = await offline.GET(request('leaderboard'));
+  expect(response.status).toBe(200);
+  expect(((await response.json()) as { standings: unknown[] }).standings).toHaveLength(20);
 });

@@ -5,7 +5,10 @@ export const EVENT_CATEGORIES = ['Sports', 'Training', 'Cultural', 'Social', 'Ot
 export type EventCategory = (typeof EVENT_CATEGORIES)[number];
 
 export interface Rules {
+  /** For organizing an event. */
   marksPerEvent: number;
+  /** For taking part in a public event that someone else organized. */
+  marksForTakingPart: number;
   /** First and last event dates that count, inclusive (YYYY-MM-DD). */
   seasonStart: string;
   seasonEnd: string;
@@ -17,7 +20,8 @@ export interface Rules {
 
 export const RULES: Rules = {
   marksPerEvent: 10,
-  seasonStart: '2027-01-01',
+  marksForTakingPart: 5,
+  seasonStart: '2026-12-01',
   seasonEnd: '2027-11-30',
   maxEventsPerMonth: 4,
   jointEvents: 'full',
@@ -36,11 +40,12 @@ export const formatDate = (date: string) =>
 export function describeRules(rules: Rules): string[] {
   return [
     `A club earns ${rules.marksPerEvent} marks for each event it organizes.`,
+    `A club earns ${rules.marksForTakingPart} marks for taking part in a public event that someone else organizes.`,
     `Only events held from ${formatDate(rules.seasonStart)} to ${formatDate(rules.seasonEnd)} count, and only after they have taken place.`,
     'Only events recorded by the Regional Board count.',
     ...(rules.maxEventsPerMonth === null
       ? []
-      : [`A club can earn marks for at most ${rules.maxEventsPerMonth} events in a calendar month.`]),
+      : [`A club can earn marks for at most ${rules.maxEventsPerMonth} events in a calendar month. The events worth the most marks count first.`]),
     rules.jointEvents === 'full'
       ? 'When clubs organize an event together, each club earns the full marks.'
       : 'When clubs organize an event together, the marks are shared equally between them.',
