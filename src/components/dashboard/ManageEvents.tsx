@@ -6,7 +6,7 @@ import type { ClubEvent } from '../../../shared/leaderboard';
 import { EVENT_CATEGORIES, RULES } from '../../../shared/rules';
 
 const inputClass =
-  'w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent';
+  'w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-500 focus:border-transparent';
 
 const emptyForm = { title: '', date: '', category: EVENT_CATEGORIES[0] as string, clubIds: [] as string[] };
 

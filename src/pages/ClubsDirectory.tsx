@@ -40,13 +40,13 @@ const ClubsDirectory = () => {
                 placeholder="Search clubs by name or location..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-500 focus:border-transparent"
               />
             </div>
             <select
               value={selectedActivity}
               onChange={(e) => setSelectedActivity(e.target.value)}
-              className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-500 focus:border-transparent"
             >
               {activities.map(activity => (
                 <option key={activity} value={activity}>{activity}</option>
@@ -58,7 +58,7 @@ const ClubsDirectory = () => {
         {/* Statistics */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-8">
           <div className="bg-white rounded-lg shadow-md p-6 text-center">
-            <div className="w-12 h-12 bg-blue-500 rounded-full flex items-center justify-center mx-auto mb-3">
+            <div className="w-12 h-12 bg-brand-500 rounded-full flex items-center justify-center mx-auto mb-3">
               <Users className="text-white" size={24} />
             </div>
             <div className="text-2xl font-bold text-gray-900 mb-1">{clubs.length}</div>
@@ -92,7 +92,7 @@ const ClubsDirectory = () => {
                 <div className="flex items-start justify-between mb-4">
                   <h3 className="text-xl font-bold text-gray-900">{club.name}</h3>
                   {club.established && (
-                    <span className="bg-blue-100 text-blue-800 text-xs font-semibold px-2 py-1 rounded-full">
+                    <span className="bg-navy-100 text-navy-800 text-xs font-semibold px-2 py-1 rounded-full whitespace-nowrap flex-shrink-0">
                       Est. {club.established}
                     </span>
                   )}

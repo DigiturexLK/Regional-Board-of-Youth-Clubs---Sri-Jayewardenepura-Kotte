@@ -21,35 +21,33 @@ const Navbar = () => {
   const isActive = (path: string) => location.pathname === path;
 
   return (
-    <nav className="bg-gradient-to-r from-blue-900 to-blue-800 shadow-lg sticky top-0 z-50">
+    <nav className="bg-gradient-to-r from-brand-600 to-brand-700 shadow-lg sticky top-0 z-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
           <div className="flex items-center space-x-3">
-            <div className="w-10 h-10 bg-yellow-500 rounded-full flex items-center justify-center">
-              <span className="text-blue-900 font-bold text-sm">RB</span>
+            <div className="w-10 h-10 flex-shrink-0 bg-sun-500 rounded-full flex items-center justify-center">
+              <span className="text-navy-900 font-bold text-sm">RB</span>
             </div>
             <div className="text-white">
               <h1 className="font-bold text-lg">Regional Board</h1>
-              <p className="text-xs text-blue-200">Youth Clubs - Sri Jayewardenepura Kotte</p>
+              <p className="text-xs text-brand-100">Youth Clubs - Sri Jayewardenepura Kotte</p>
             </div>
           </div>
 
           {/* Desktop Navigation */}
           <div className="hidden xl:flex space-x-1">
             {navItems.map((item) => {
-              const Icon = item.icon;
               return (
                 <Link
                   key={item.path}
                   to={item.path}
-                  className={`px-3 py-2 rounded-md text-sm font-medium transition-all duration-200 flex items-center space-x-1 ${
+                  className={`px-2 py-2 rounded-md text-sm whitespace-nowrap font-medium transition-all duration-200 ${
                     isActive(item.path)
-                      ? 'bg-blue-700 text-white'
-                      : 'text-blue-100 hover:bg-blue-700 hover:text-white'
+                      ? 'bg-navy-900 text-white'
+                      : 'text-white hover:bg-white/15 hover:text-white'
                   }`}
                 >
-                  {Icon && <Icon size={16} />}
-                  <span>{item.label}</span>
+                  {item.label}
                 </Link>
               );
             })}
@@ -59,7 +57,7 @@ const Navbar = () => {
           <div className="xl:hidden">
             <button
               onClick={() => setIsOpen(!isOpen)}
-              className="text-white hover:text-blue-200 transition-colors"
+              className="text-white hover:text-brand-100 transition-colors"
             >
               {isOpen ? <X size={24} /> : <Menu size={24} />}
             </button>
@@ -68,7 +66,7 @@ const Navbar = () => {
 
         {/* Mobile Navigation */}
         {isOpen && (
-          <div className="xl:hidden bg-blue-800 border-t border-blue-700">
+          <div className="xl:hidden bg-brand-700 border-t border-brand-600">
             <div className="px-2 pt-2 pb-3 space-y-1">
               {navItems.map((item) => {
                 const Icon = item.icon;
@@ -79,8 +77,8 @@ const Navbar = () => {
                     onClick={() => setIsOpen(false)}
                     className={`block px-3 py-2 rounded-md text-base font-medium transition-all duration-200 flex items-center space-x-2 ${
                       isActive(item.path)
-                        ? 'bg-blue-700 text-white'
-                        : 'text-blue-100 hover:bg-blue-700 hover:text-white'
+                        ? 'bg-navy-900 text-white'
+                        : 'text-white hover:bg-white/15 hover:text-white'
                     }`}
                   >
                     {Icon && <Icon size={18} />}
