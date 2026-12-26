@@ -10,10 +10,10 @@ const Gallery = () => {
   const mediaItems = [
     {
       id: 1,
-      title: 'Annual Sports Meet 2024 Highlights',
+      title: 'Annual Sports Meet 2026 Highlights',
       category: 'Sports Events',
       type: 'image',
-      date: '2024-12-15',
+      date: '2026-12-15',
       views: 1250,
       thumbnail: 'https://images.pexels.com/photos/209969/pexels-photo-209969.jpeg?auto=compress&cs=tinysrgb&w=800',
       description: 'Action shots from our biggest sports event of the year featuring athletics, cricket, and football competitions.'
@@ -23,7 +23,7 @@ const Gallery = () => {
       title: 'Youth Leadership Workshop',
       category: 'Training Sessions',
       type: 'image',
-      date: '2024-12-10',
+      date: '2026-12-10',
       views: 890,
       thumbnail: 'https://images.pexels.com/photos/1181533/pexels-photo-1181533.jpeg?auto=compress&cs=tinysrgb&w=800',
       description: 'Participants engaging in leadership development activities and team building exercises.'
@@ -33,7 +33,7 @@ const Gallery = () => {
       title: 'Cricket Championship Final',
       category: 'Sports Events',
       type: 'video',
-      date: '2024-12-05',
+      date: '2026-12-05',
       views: 2100,
       thumbnail: 'https://images.pexels.com/photos/163452/basketball-dunk-blue-game-163452.jpeg?auto=compress&cs=tinysrgb&w=800',
       description: 'Complete coverage of the thrilling cricket championship final match.'
@@ -43,7 +43,7 @@ const Gallery = () => {
       title: 'Cultural Festival Performances',
       category: 'Cultural Events',
       type: 'image',
-      date: '2024-11-28',
+      date: '2026-11-28',
       views: 1560,
       thumbnail: 'https://images.pexels.com/photos/1190298/pexels-photo-1190298.jpeg?auto=compress&cs=tinysrgb&w=800',
       description: 'Beautiful cultural performances showcasing the diverse talents of our youth clubs.'
@@ -53,7 +53,7 @@ const Gallery = () => {
       title: 'Community Clean-Up Drive',
       category: 'Community Service',
       type: 'image',
-      date: '2024-11-20',
+      date: '2026-11-20',
       views: 750,
       thumbnail: 'https://images.pexels.com/photos/2990644/pexels-photo-2990644.jpeg?auto=compress&cs=tinysrgb&w=800',
       description: 'Youth volunteers working together to clean and beautify community spaces.'
@@ -63,17 +63,17 @@ const Gallery = () => {
       title: 'Football Training Session',
       category: 'Training Sessions',
       type: 'video',
-      date: '2024-11-15',
+      date: '2026-11-15',
       views: 980,
       thumbnail: 'https://images.pexels.com/photos/114296/pexels-photo-114296.jpeg?auto=compress&cs=tinysrgb&w=800',
       description: 'Professional football coaching session with youth players.'
     },
     {
       id: 7,
-      title: 'Board Meeting December 2024',
+      title: 'Board Meeting November 2026',
       category: 'Meetings',
       type: 'image',
-      date: '2024-11-10',
+      date: '2026-11-10',
       views: 450,
       thumbnail: 'https://images.pexels.com/photos/1181396/pexels-photo-1181396.jpeg?auto=compress&cs=tinysrgb&w=800',
       description: 'Monthly board meeting discussing future plans and policy updates.'
@@ -83,7 +83,7 @@ const Gallery = () => {
       title: 'Swimming Competition Highlights',
       category: 'Sports Events',
       type: 'image',
-      date: '2024-11-05',
+      date: '2026-11-05',
       views: 1120,
       thumbnail: 'https://images.pexels.com/photos/863988/pexels-photo-863988.jpeg?auto=compress&cs=tinysrgb&w=800',
       description: 'Inter-club swimming competition with record-breaking performances.'

@@ -14,20 +14,20 @@ const HomePage = () => {
 
   const recentAnnouncements = [
     {
-      title: 'Annual Sports Meet 2025 Registration Open',
-      date: '2025-01-15',
+      title: 'Annual Sports Meet 2027 Registration Open',
+      date: '2026-12-23',
       type: 'Sports',
       urgent: true
     },
     {
-      title: 'Youth Leadership Workshop - February 2025',
-      date: '2025-01-12',
+      title: 'Youth Leadership Workshop - January 2027',
+      date: '2026-12-20',
       type: 'Training',
       urgent: false
     },
     {
       title: 'Monthly Board Meeting Minutes Available',
-      date: '2025-01-10',
+      date: '2026-12-18',
       type: 'Minutes',
       urgent: false
     }
@@ -79,7 +79,7 @@ const HomePage = () => {
                     <div className="w-16 h-16 bg-navy-900 rounded-full flex items-center justify-center mx-auto mb-4">
                       <Trophy className="text-sun-400" size={32} />
                     </div>
-                    <h3 className="text-2xl font-bold text-navy-900 mb-2">Annual Sports Meet 2025</h3>
+                    <h3 className="text-2xl font-bold text-navy-900 mb-2">Annual Sports Meet 2027</h3>
                     <p className="text-gray-600 mb-4">Join us for the biggest youth sports event of the year!</p>
                     <div className="text-sm text-brand-600 font-semibold">Registration Open Now</div>
                   </div>

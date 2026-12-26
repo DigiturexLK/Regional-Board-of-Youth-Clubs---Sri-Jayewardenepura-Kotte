@@ -66,7 +66,7 @@ const Footer = () => {
 
         <div className="border-t border-navy-700 mt-8 pt-8 text-center">
           <p className="text-navy-200">
-            © 2025 Regional Board of Youth Clubs - Sri Jayewardenepura Kotte. All rights reserved. Developed By DigiturexLK.
+            © {new Date().getFullYear()} Regional Board of Youth Clubs - Sri Jayewardenepura Kotte. All rights reserved. Developed By DigiturexLK.
           </p>
         </div>
       </div>
