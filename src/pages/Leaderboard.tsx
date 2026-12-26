@@ -43,12 +43,12 @@ const Leaderboard = () => {
         {data && (
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
             <div className="lg:col-span-2 bg-white rounded-lg shadow-md overflow-hidden">
-              <div className="bg-gradient-to-r from-blue-600 to-blue-700 text-white p-6">
+              <div className="bg-gradient-to-r from-brand-600 to-brand-700 text-white p-6">
                 <div className="flex items-center space-x-3">
                   <Trophy size={24} />
                   <h2 className="text-2xl font-bold">Standings</h2>
                 </div>
-                <p className="text-blue-100 mt-2">{statusText(data)}</p>
+                <p className="text-brand-100 mt-2">{statusText(data)}</p>
               </div>
               <table className="w-full text-left">
                 <thead className="bg-gray-50 text-sm text-gray-600">
@@ -83,7 +83,7 @@ const Leaderboard = () => {
                           )}
                         </td>
                         <td className="px-2 py-3 text-right text-gray-700">{club.events}</td>
-                        <td className="px-4 py-3 text-right text-lg font-bold text-blue-900">{club.marks}</td>
+                        <td className="px-4 py-3 text-right text-lg font-bold text-navy-900">{club.marks}</td>
                       </tr>
                     );
                   })}

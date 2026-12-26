@@ -122,7 +122,7 @@ const Gallery = () => {
                 onClick={() => setSelectedCategory(category)}
                 className={`px-4 py-2 rounded-lg transition-colors ${
                   selectedCategory === category
-                    ? 'bg-blue-600 text-white'
+                    ? 'bg-brand-600 text-white'
                     : 'bg-gray-200 text-gray-700 hover:bg-gray-300'
                 }`}
               >
@@ -135,7 +135,7 @@ const Gallery = () => {
         {/* Statistics */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-8">
           <div className="bg-white rounded-lg shadow-md p-6 text-center">
-            <div className="w-12 h-12 bg-blue-500 rounded-full flex items-center justify-center mx-auto mb-3">
+            <div className="w-12 h-12 bg-brand-500 rounded-full flex items-center justify-center mx-auto mb-3">
               <Image className="text-white" size={24} />
             </div>
             <div className="text-2xl font-bold text-gray-900 mb-1">
@@ -180,12 +180,12 @@ const Gallery = () => {
                 {item.type === 'video' && (
                   <div className="absolute inset-0 bg-black bg-opacity-30 flex items-center justify-center">
                     <div className="w-16 h-16 bg-white bg-opacity-90 rounded-full flex items-center justify-center">
-                      <Play className="text-blue-600 ml-1" size={24} />
+                      <Play className="text-brand-600 ml-1" size={24} />
                     </div>
                   </div>
                 )}
                 <div className="absolute top-3 left-3">
-                  <span className="bg-blue-600 text-white text-xs px-2 py-1 rounded-full">
+                  <span className="bg-brand-600 text-white text-xs px-2 py-1 rounded-full">
                     {item.type === 'video' ? 'Video' : 'Photo'}
                   </span>
                 </div>
@@ -264,7 +264,7 @@ const Gallery = () => {
                 </div>
                 
                 <div className="mt-6 flex justify-center">
-                  <button className="bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition-colors flex items-center space-x-2">
+                  <button className="bg-brand-600 text-white px-6 py-3 rounded-lg hover:bg-brand-700 transition-colors flex items-center space-x-2">
                     <Download size={18} />
                     <span>Download</span>
                   </button>

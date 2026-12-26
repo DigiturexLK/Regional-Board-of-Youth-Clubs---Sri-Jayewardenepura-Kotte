@@ -5,9 +5,9 @@ import { CLUB_COUNT } from '../../shared/clubs';
 
 const HomePage = () => {
   const quickLinks = [
-    { to: '/leaderboard', label: 'Club Leaderboard', icon: Medal, color: 'bg-yellow-500' },
+    { to: '/leaderboard', label: 'Club Leaderboard', icon: Medal, color: 'bg-sun-500' },
     { to: '/sports', label: 'Sports Results', icon: Trophy, color: 'bg-green-500' },
-    { to: '/events', label: 'Upcoming Events', icon: Calendar, color: 'bg-blue-500' },
+    { to: '/events', label: 'Upcoming Events', icon: Calendar, color: 'bg-brand-500' },
     { to: '/clubs', label: 'Club Directory', icon: Users, color: 'bg-purple-500' },
     { to: '/announcements', label: 'Announcements', icon: FileText, color: 'bg-orange-500' },
   ];
@@ -43,29 +43,29 @@ const HomePage = () => {
   return (
     <div className="min-h-screen">
       {/* Hero Section */}
-      <section className="bg-gradient-to-br from-blue-900 via-blue-800 to-blue-700 text-white py-20">
+      <section className="bg-gradient-to-br from-navy-900 via-navy-800 to-brand-600 text-white py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div>
               <h1 className="text-4xl md:text-6xl font-bold leading-tight mb-6">
                 Empowering<br />
-                <span className="text-yellow-400">Youth Communities</span>
+                <span className="text-sun-400">Youth Communities</span>
               </h1>
-              <p className="text-xl text-blue-100 mb-8 leading-relaxed">
+              <p className="text-xl text-brand-100 mb-8 leading-relaxed">
                 Welcome to the Regional Board of Youth Clubs of Sri Jayewardenepura Kotte. 
                 Building stronger communities through youth engagement, sports, and leadership development.
               </p>
               <div className="flex flex-col sm:flex-row gap-4">
                 <Link
                   to="/clubs"
-                  className="bg-yellow-500 text-blue-900 px-8 py-4 rounded-lg font-semibold hover:bg-yellow-400 transition-all duration-200 flex items-center justify-center space-x-2"
+                  className="bg-sun-500 text-navy-900 px-8 py-4 rounded-lg font-semibold hover:bg-sun-400 transition-all duration-200 flex items-center justify-center space-x-2"
                 >
                   <Users size={20} />
                   <span>Explore Youth Clubs</span>
                 </Link>
                 <Link
                   to="/events"
-                  className="border-2 border-white text-white px-8 py-4 rounded-lg font-semibold hover:bg-white hover:text-blue-900 transition-all duration-200 flex items-center justify-center space-x-2"
+                  className="border-2 border-white text-white px-8 py-4 rounded-lg font-semibold hover:bg-white hover:text-navy-900 transition-all duration-200 flex items-center justify-center space-x-2"
                 >
                   <Calendar size={20} />
                   <span>Upcoming Events</span>
@@ -73,15 +73,15 @@ const HomePage = () => {
               </div>
             </div>
             <div className="relative">
-              <div className="bg-gradient-to-br from-yellow-400 to-yellow-500 rounded-3xl p-8 transform rotate-3 shadow-2xl">
+              <div className="bg-gradient-to-br from-sun-400 to-sun-500 rounded-3xl p-8 transform rotate-3 shadow-2xl">
                 <div className="bg-white rounded-2xl p-6 transform -rotate-3">
                   <div className="text-center">
-                    <div className="w-16 h-16 bg-blue-900 rounded-full flex items-center justify-center mx-auto mb-4">
-                      <Trophy className="text-yellow-400" size={32} />
+                    <div className="w-16 h-16 bg-navy-900 rounded-full flex items-center justify-center mx-auto mb-4">
+                      <Trophy className="text-sun-400" size={32} />
                     </div>
-                    <h3 className="text-2xl font-bold text-blue-900 mb-2">Annual Sports Meet 2025</h3>
+                    <h3 className="text-2xl font-bold text-navy-900 mb-2">Annual Sports Meet 2025</h3>
                     <p className="text-gray-600 mb-4">Join us for the biggest youth sports event of the year!</p>
-                    <div className="text-sm text-blue-600 font-semibold">Registration Open Now</div>
+                    <div className="text-sm text-brand-600 font-semibold">Registration Open Now</div>
                   </div>
                 </div>
               </div>
@@ -101,13 +101,13 @@ const HomePage = () => {
                 <Link
                   key={link.to}
                   to={link.to}
-                  className="group bg-white rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 p-6 border border-gray-100 hover:border-blue-200"
+                  className="group bg-white rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 p-6 border border-gray-100 hover:border-brand-200"
                 >
                   <div className={`w-12 h-12 ${link.color} rounded-lg flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-200`}>
                     <Icon className="text-white" size={24} />
                   </div>
                   <h3 className="text-lg font-semibold text-gray-900 mb-2">{link.label}</h3>
-                  <div className="flex items-center text-blue-600 font-medium">
+                  <div className="flex items-center text-brand-600 font-medium">
                     <span>Access Now</span>
                     <ArrowRight size={16} className="ml-2 group-hover:translate-x-1 transition-transform duration-200" />
                   </div>
@@ -132,10 +132,10 @@ const HomePage = () => {
               const Icon = stat.icon;
               return (
                 <div key={index} className="text-center">
-                  <div className="w-16 h-16 bg-blue-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <div className="w-16 h-16 bg-brand-600 rounded-full flex items-center justify-center mx-auto mb-4">
                     <Icon className="text-white" size={28} />
                   </div>
-                  <div className="text-3xl font-bold text-blue-900 mb-2">{stat.number}</div>
+                  <div className="text-3xl font-bold text-navy-900 mb-2">{stat.number}</div>
                   <div className="text-gray-600 font-medium">{stat.label}</div>
                 </div>
               );
@@ -151,7 +151,7 @@ const HomePage = () => {
             <h2 className="text-3xl font-bold text-gray-900">Latest Announcements</h2>
             <Link
               to="/announcements"
-              className="text-blue-600 hover:text-blue-700 font-semibold flex items-center space-x-2"
+              className="text-brand-600 hover:text-brand-700 font-semibold flex items-center space-x-2"
             >
               <span>View All</span>
               <ArrowRight size={16} />
@@ -163,7 +163,7 @@ const HomePage = () => {
                 <div className="flex items-center justify-between mb-3">
                   <span className={`px-3 py-1 rounded-full text-xs font-semibold ${
                     announcement.type === 'Sports' ? 'bg-green-100 text-green-800' :
-                    announcement.type === 'Training' ? 'bg-blue-100 text-blue-800' :
+                    announcement.type === 'Training' ? 'bg-navy-100 text-navy-800' :
                     'bg-gray-100 text-gray-800'
                   }`}>
                     {announcement.type}
@@ -183,7 +183,7 @@ const HomePage = () => {
       </section>
 
       {/* Mission Section */}
-      <section className="py-16 bg-gradient-to-r from-blue-600 to-blue-700 text-white">
+      <section className="py-16 bg-gradient-to-r from-brand-600 to-brand-700 text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
             <div className="text-center">
@@ -191,7 +191,7 @@ const HomePage = () => {
                 <Target className="text-white" size={32} />
               </div>
               <h3 className="text-xl font-bold mb-4">Our Mission</h3>
-              <p className="text-blue-100">
+              <p className="text-brand-100">
                 To foster youth development through organized sports, educational programs, and community engagement initiatives.
               </p>
             </div>
@@ -200,7 +200,7 @@ const HomePage = () => {
                 <Star className="text-white" size={32} />
               </div>
               <h3 className="text-xl font-bold mb-4">Our Vision</h3>
-              <p className="text-blue-100">
+              <p className="text-brand-100">
                 Creating empowered, skilled, and responsible youth leaders who contribute positively to society.
               </p>
             </div>
@@ -209,7 +209,7 @@ const HomePage = () => {
                 <Heart className="text-white" size={32} />
               </div>
               <h3 className="text-xl font-bold mb-4">Our Values</h3>
-              <p className="text-blue-100">
+              <p className="text-brand-100">
                 Integrity, teamwork, excellence, and inclusivity in all our programs and interactions.
               </p>
             </div>

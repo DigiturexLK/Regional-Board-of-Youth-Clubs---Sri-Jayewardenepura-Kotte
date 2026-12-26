@@ -113,7 +113,7 @@ const Events = () => {
 
   const getCategoryColor = (category: string) => {
     switch (category) {
-      case 'Sports': return 'bg-blue-100 text-blue-800 border-blue-200';
+      case 'Sports': return 'bg-navy-100 text-navy-800 border-navy-200';
       case 'Training': return 'bg-purple-100 text-purple-800 border-purple-200';
       case 'Meetings': return 'bg-gray-100 text-gray-800 border-gray-200';
       case 'Cultural': return 'bg-pink-100 text-pink-800 border-pink-200';
@@ -148,7 +148,7 @@ const Events = () => {
               <select
                 value={selectedCategory}
                 onChange={(e) => setSelectedCategory(e.target.value)}
-                className="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                className="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-500 focus:border-transparent"
               >
                 {categories.map(category => (
                   <option key={category} value={category}>{category}</option>
@@ -159,7 +159,7 @@ const Events = () => {
               <button
                 onClick={() => setViewMode('list')}
                 className={`px-4 py-2 rounded-lg transition-colors ${
-                  viewMode === 'list' ? 'bg-blue-600 text-white' : 'bg-gray-200 text-gray-700 hover:bg-gray-300'
+                  viewMode === 'list' ? 'bg-brand-600 text-white' : 'bg-gray-200 text-gray-700 hover:bg-gray-300'
                 }`}
               >
                 List View
@@ -167,7 +167,7 @@ const Events = () => {
               <button
                 onClick={() => setViewMode('calendar')}
                 className={`px-4 py-2 rounded-lg transition-colors ${
-                  viewMode === 'calendar' ? 'bg-blue-600 text-white' : 'bg-gray-200 text-gray-700 hover:bg-gray-300'
+                  viewMode === 'calendar' ? 'bg-brand-600 text-white' : 'bg-gray-200 text-gray-700 hover:bg-gray-300'
                 }`}
               >
                 Calendar View
@@ -200,19 +200,19 @@ const Events = () => {
                         
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
                           <div className="flex items-center space-x-3">
-                            <Calendar size={18} className="text-blue-600" />
+                            <Calendar size={18} className="text-brand-600" />
                             <span className="text-gray-700">{event.date}</span>
                           </div>
                           <div className="flex items-center space-x-3">
-                            <Clock size={18} className="text-blue-600" />
+                            <Clock size={18} className="text-brand-600" />
                             <span className="text-gray-700">{event.time} ({event.duration})</span>
                           </div>
                           <div className="flex items-center space-x-3">
-                            <MapPin size={18} className="text-blue-600" />
+                            <MapPin size={18} className="text-brand-600" />
                             <span className="text-gray-700">{event.venue}</span>
                           </div>
                           <div className="flex items-center space-x-3">
-                            <Users size={18} className="text-blue-600" />
+                            <Users size={18} className="text-brand-600" />
                             <span className="text-gray-700">
                               {event.registeredParticipants}/{event.maxParticipants} registered
                             </span>
@@ -238,14 +238,14 @@ const Events = () => {
                             </div>
                             <div className="w-full bg-gray-200 rounded-full h-2">
                               <div 
-                                className="bg-blue-600 h-2 rounded-full transition-all duration-300"
+                                className="bg-brand-600 h-2 rounded-full transition-all duration-300"
                                 style={{ width: `${(event.registeredParticipants / event.maxParticipants) * 100}%` }}
                               ></div>
                             </div>
                           </div>
                           
                           {event.registrationOpen ? (
-                            <button className="w-full bg-blue-600 text-white py-3 px-4 rounded-lg hover:bg-blue-700 transition-colors font-semibold flex items-center justify-center space-x-2">
+                            <button className="w-full bg-brand-600 text-white py-3 px-4 rounded-lg hover:bg-brand-700 transition-colors font-semibold flex items-center justify-center space-x-2">
                               <Plus size={18} />
                               <span>Register Now</span>
                             </button>

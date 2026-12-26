@@ -99,7 +99,7 @@ const Announcements = () => {
 
   const getCategoryColor = (category: string) => {
     switch (category) {
-      case 'Sports': return 'bg-blue-100 text-blue-800';
+      case 'Sports': return 'bg-navy-100 text-navy-800';
       case 'Training': return 'bg-purple-100 text-purple-800';
       case 'Funding': return 'bg-green-100 text-green-800';
       case 'Policies': return 'bg-orange-100 text-orange-800';
@@ -132,7 +132,7 @@ const Announcements = () => {
               <select
                 value={selectedCategory}
                 onChange={(e) => setSelectedCategory(e.target.value)}
-                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-500 focus:border-transparent"
               >
                 {categories.map(category => (
                   <option key={category} value={category}>{category}</option>
@@ -144,7 +144,7 @@ const Announcements = () => {
               <select
                 value={selectedPriority}
                 onChange={(e) => setSelectedPriority(e.target.value)}
-                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-500 focus:border-transparent"
               >
                 {priorities.map(priority => (
                   <option key={priority} value={priority}>{priority}</option>
@@ -183,7 +183,7 @@ const Announcements = () => {
                   <div className="text-right ml-4">
                     <div className="text-sm text-gray-500 mb-2">{announcement.views} views</div>
                     {announcement.hasAttachment && (
-                      <button className="flex items-center space-x-2 text-blue-600 hover:text-blue-700 transition-colors">
+                      <button className="flex items-center space-x-2 text-brand-600 hover:text-brand-700 transition-colors">
                         <Download size={16} />
                         <span className="text-sm">Download</span>
                       </button>
@@ -200,13 +200,13 @@ const Announcements = () => {
                   <div className="mt-4 p-4 bg-gray-50 rounded-lg border border-gray-200">
                     <div className="flex items-center justify-between">
                       <div className="flex items-center space-x-3">
-                        <FileText size={20} className="text-blue-600" />
+                        <FileText size={20} className="text-brand-600" />
                         <div>
                           <p className="font-medium text-gray-900">{announcement.attachmentName}</p>
                           <p className="text-sm text-gray-600">PDF Document</p>
                         </div>
                       </div>
-                      <button className="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors flex items-center space-x-2">
+                      <button className="bg-brand-600 text-white px-4 py-2 rounded-lg hover:bg-brand-700 transition-colors flex items-center space-x-2">
                         <Download size={16} />
                         <span>Download</span>
                       </button>
@@ -227,12 +227,12 @@ const Announcements = () => {
         )}
 
         {/* Archive Notice */}
-        <div className="mt-12 bg-blue-50 border border-blue-200 rounded-lg p-6">
+        <div className="mt-12 bg-brand-50 border border-navy-200 rounded-lg p-6">
           <div className="flex items-center space-x-3">
-            <Info className="text-blue-600" size={24} />
+            <Info className="text-brand-600" size={24} />
             <div>
-              <h3 className="font-semibold text-blue-900">Looking for older announcements?</h3>
-              <p className="text-blue-700 mt-1">
+              <h3 className="font-semibold text-navy-900">Looking for older announcements?</h3>
+              <p className="text-brand-700 mt-1">
                 Archives of past announcements are available. Contact the board office for access to historical documents.
               </p>
             </div>

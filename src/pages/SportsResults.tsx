@@ -97,7 +97,7 @@ const SportsResults = () => {
             <select
               value={selectedSport}
               onChange={(e) => setSelectedSport(e.target.value)}
-              className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-500 focus:border-transparent"
             >
               {sports.map(sport => (
                 <option key={sport} value={sport}>{sport === 'All' ? 'All Sports' : sport}</option>
@@ -106,7 +106,7 @@ const SportsResults = () => {
             <select
               value={selectedTimeframe}
               onChange={(e) => setSelectedTimeframe(e.target.value)}
-              className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-500 focus:border-transparent"
             >
               <option value="current">Current Season</option>
               <option value="previous">Previous Season</option>
@@ -119,12 +119,12 @@ const SportsResults = () => {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-8">
           <div className="lg:col-span-2">
             <div className="bg-white rounded-lg shadow-md overflow-hidden">
-              <div className="bg-gradient-to-r from-blue-600 to-blue-700 text-white p-6">
+              <div className="bg-gradient-to-r from-brand-600 to-brand-700 text-white p-6">
                 <div className="flex items-center space-x-3">
                   <Trophy size={24} />
                   <h2 className="text-2xl font-bold">Overall Rankings</h2>
                 </div>
-                <p className="text-blue-100 mt-2">Current season standings</p>
+                <p className="text-brand-100 mt-2">Current season standings</p>
               </div>
               <div className="p-0">
                 {currentRankings.map((club, index) => (
@@ -134,7 +134,7 @@ const SportsResults = () => {
                         index === 0 ? 'bg-yellow-500' :
                         index === 1 ? 'bg-gray-400' :
                         index === 2 ? 'bg-orange-500' :
-                        'bg-blue-500'
+                        'bg-brand-500'
                       }`}>
                         {club.rank}
                       </div>
@@ -180,7 +180,7 @@ const SportsResults = () => {
                       <div className="text-sm text-gray-600">{stat.clubs} clubs participating</div>
                     </div>
                     <div className="text-right">
-                      <div className="text-lg font-bold text-blue-600">{stat.matches}</div>
+                      <div className="text-lg font-bold text-brand-600">{stat.matches}</div>
                       <div className="text-xs text-gray-500">matches played</div>
                     </div>
                   </div>
@@ -204,7 +204,7 @@ const SportsResults = () => {
               {recentResults.map((result, index) => (
                 <div key={index} className="p-4 border-b border-gray-100 last:border-b-0">
                   <div className="flex items-center justify-between mb-2">
-                    <span className="bg-blue-100 text-blue-800 text-xs font-semibold px-2 py-1 rounded-full">
+                    <span className="bg-navy-100 text-navy-800 text-xs font-semibold px-2 py-1 rounded-full">
                       {result.sport}
                     </span>
                     <span className="text-sm text-gray-500">{result.date}</span>

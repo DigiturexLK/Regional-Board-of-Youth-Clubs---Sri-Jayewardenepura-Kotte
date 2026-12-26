@@ -119,7 +119,7 @@ const Contact = () => {
               return (
                 <div key={index} className="bg-white rounded-lg shadow-md p-6">
                   <div className="flex items-center space-x-3 mb-4">
-                    <div className="w-10 h-10 bg-blue-600 rounded-full flex items-center justify-center">
+                    <div className="w-10 h-10 bg-brand-600 rounded-full flex items-center justify-center">
                       <Icon className="text-white" size={20} />
                     </div>
                     <h3 className="text-lg font-semibold text-gray-900">{info.title}</h3>
@@ -137,7 +137,7 @@ const Contact = () => {
             <div className="bg-white rounded-lg shadow-md p-6">
               <h3 className="text-lg font-semibold text-gray-900 mb-4">Follow Us</h3>
               <div className="flex space-x-4">
-                <a href="#" className="w-10 h-10 bg-blue-600 rounded-full flex items-center justify-center text-white hover:bg-blue-700 transition-colors">
+                <a href="#" className="w-10 h-10 bg-brand-600 rounded-full flex items-center justify-center text-white hover:bg-brand-700 transition-colors">
                   <Facebook size={20} />
                 </a>
                 <a href="#" className="w-10 h-10 bg-pink-600 rounded-full flex items-center justify-center text-white hover:bg-pink-700 transition-colors">
@@ -167,7 +167,7 @@ const Contact = () => {
                       value={formData.name}
                       onChange={handleInputChange}
                       required
-                      className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                      className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-500 focus:border-transparent"
                       placeholder="Your full name"
                     />
                   </div>
@@ -182,7 +182,7 @@ const Contact = () => {
                       value={formData.email}
                       onChange={handleInputChange}
                       required
-                      className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                      className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-500 focus:border-transparent"
                       placeholder="your.email@example.com"
                     />
                   </div>
@@ -199,7 +199,7 @@ const Contact = () => {
                       name="phone"
                       value={formData.phone}
                       onChange={handleInputChange}
-                      className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                      className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-500 focus:border-transparent"
                       placeholder="+94 77 123 4567"
                     />
                   </div>
@@ -212,7 +212,7 @@ const Contact = () => {
                       name="clubAffiliation"
                       value={formData.clubAffiliation}
                       onChange={handleInputChange}
-                      className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                      className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-500 focus:border-transparent"
                     >
                       <option value="">Select your club (optional)</option>
                       <option value="kotte-sports">Kotte Sports Club</option>
@@ -237,7 +237,7 @@ const Contact = () => {
                     value={formData.subject}
                     onChange={handleInputChange}
                     required
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-500 focus:border-transparent"
                     placeholder="Brief description of your inquiry"
                   />
                 </div>
@@ -253,14 +253,14 @@ const Contact = () => {
                     onChange={handleInputChange}
                     required
                     rows={6}
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent resize-none"
+                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-500 focus:border-transparent resize-none"
                     placeholder="Please provide details about your inquiry..."
                   />
                 </div>
 
                 <button
                   type="submit"
-                  className="w-full bg-blue-600 text-white py-3 px-6 rounded-lg hover:bg-blue-700 transition-colors font-semibold flex items-center justify-center space-x-2"
+                  className="w-full bg-brand-600 text-white py-3 px-6 rounded-lg hover:bg-brand-700 transition-colors font-semibold flex items-center justify-center space-x-2"
                 >
                   <Send size={18} />
                   <span>Send Message</span>
@@ -276,13 +276,13 @@ const Contact = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {boardMembers.map((member, index) => (
               <div key={index} className="text-center p-4 border border-gray-200 rounded-lg">
-                <div className="w-16 h-16 bg-gradient-to-br from-blue-600 to-blue-700 rounded-full flex items-center justify-center mx-auto mb-4">
+                <div className="w-16 h-16 bg-gradient-to-br from-brand-600 to-brand-700 rounded-full flex items-center justify-center mx-auto mb-4">
                   <span className="text-white font-bold text-lg">
                     {member.name.split(' ').map(n => n[0]).join('')}
                   </span>
                 </div>
                 <h3 className="font-semibold text-gray-900 mb-1">{member.name}</h3>
-                <p className="text-sm text-blue-600 font-medium mb-3">{member.position}</p>
+                <p className="text-sm text-brand-600 font-medium mb-3">{member.position}</p>
                 <div className="space-y-1 text-sm text-gray-600">
                   <div className="flex items-center justify-center space-x-1">
                     <Phone size={12} />
@@ -300,9 +300,9 @@ const Contact = () => {
 
         {/* Map Section */}
         <div className="mt-12 bg-white rounded-lg shadow-md overflow-hidden">
-          <div className="p-6 bg-gradient-to-r from-blue-600 to-blue-700 text-white">
+          <div className="p-6 bg-gradient-to-r from-brand-600 to-brand-700 text-white">
             <h2 className="text-2xl font-bold">Find Us</h2>
-            <p className="text-blue-100 mt-2">Visit our office in Sri Jayewardenepura Kotte</p>
+            <p className="text-brand-100 mt-2">Visit our office in Sri Jayewardenepura Kotte</p>
           </div>
           <div className="h-64 bg-gray-200 flex items-center justify-center">
             <div className="text-center">

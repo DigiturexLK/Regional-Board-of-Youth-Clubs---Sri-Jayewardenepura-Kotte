@@ -29,7 +29,7 @@ const BoardDashboard = ({ onLogout }: { onLogout: () => Promise<void> }) => {
 
   const leader = leaderboard.data?.standings[0];
   const dashboardStats = [
-    { label: 'Total Clubs', value: clubs.data?.length ?? '–', icon: Users, color: 'bg-blue-500' },
+    { label: 'Total Clubs', value: clubs.data?.length ?? '–', icon: Users, color: 'bg-brand-500' },
     { label: 'Recorded Events', value: events.data?.length ?? '–', icon: Calendar, color: 'bg-purple-500' },
     { label: 'Leading Club', value: leader && leader.marks > 0 ? leader.name : '–', icon: Trophy, color: 'bg-yellow-500' }
   ];
@@ -46,7 +46,7 @@ const BoardDashboard = ({ onLogout }: { onLogout: () => Promise<void> }) => {
             </div>
             <button
               onClick={handleLogout}
-              className="bg-red-600 text-white px-4 py-2 rounded-lg hover:bg-red-700 transition-colors"
+              className="bg-navy-800 text-white px-4 py-2 rounded-lg hover:bg-navy-900 transition-colors"
             >
               Logout
             </button>
@@ -95,7 +95,7 @@ const BoardDashboard = ({ onLogout }: { onLogout: () => Promise<void> }) => {
                     onClick={() => setActiveTab(tab.id)}
                     className={`py-4 px-1 border-b-2 font-medium text-sm flex items-center space-x-2 ${
                       activeTab === tab.id
-                        ? 'border-blue-500 text-blue-600'
+                        ? 'border-brand-500 text-brand-600'
                         : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'
                     }`}
                   >
@@ -134,7 +134,7 @@ const BoardDashboard = ({ onLogout }: { onLogout: () => Promise<void> }) => {
                 <div className="flex justify-between items-center mb-6">
                   <h3 className="text-lg font-semibold text-gray-900">Announcement Management</h3>
                   <div className="space-x-3">
-                    <button className="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors flex items-center space-x-2">
+                    <button className="bg-brand-600 text-white px-4 py-2 rounded-lg hover:bg-brand-700 transition-colors flex items-center space-x-2">
                       <Upload size={16} />
                       <span>Upload Memo</span>
                     </button>
@@ -157,7 +157,7 @@ const BoardDashboard = ({ onLogout }: { onLogout: () => Promise<void> }) => {
                   <div className="bg-gray-50 rounded-lg p-6">
                     <h4 className="font-semibold text-gray-900 mb-3">User Management</h4>
                     <p className="text-gray-600 mb-4">Manage board member accounts and permissions</p>
-                    <button className="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors">
+                    <button className="bg-brand-600 text-white px-4 py-2 rounded-lg hover:bg-brand-700 transition-colors">
                       Manage Users
                     </button>
                   </div>
@@ -203,7 +203,7 @@ const Dashboard = () => {
       <div className="max-w-md mx-auto px-4 sm:px-6 lg:px-8">
         <div className="bg-white rounded-lg shadow-md p-8">
           <div className="text-center mb-8">
-            <div className="w-16 h-16 bg-blue-600 rounded-full flex items-center justify-center mx-auto mb-4">
+            <div className="w-16 h-16 bg-brand-600 rounded-full flex items-center justify-center mx-auto mb-4">
               <Lock className="text-white" size={32} />
             </div>
             <h1 className="text-2xl font-bold text-gray-900 mb-2">Board Members Login</h1>
@@ -222,7 +222,7 @@ const Dashboard = () => {
                   id="password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                  className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-500 focus:border-transparent"
                   placeholder="Enter the board password"
                   autoComplete="current-password"
                   required
@@ -236,7 +236,7 @@ const Dashboard = () => {
 
             <button
               type="submit"
-              className="w-full bg-blue-600 text-white py-3 px-4 rounded-lg hover:bg-blue-700 transition-colors font-semibold"
+              className="w-full bg-brand-600 text-white py-3 px-4 rounded-lg hover:bg-brand-700 transition-colors font-semibold"
             >
               Login to Dashboard
             </button>

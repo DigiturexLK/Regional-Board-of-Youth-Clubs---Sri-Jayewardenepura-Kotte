@@ -3,7 +3,7 @@ import { api, errorMessage } from '../../api';
 import type { Club } from '../../../shared/clubs';
 
 const inputClass =
-  'w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent';
+  'w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-500 focus:border-transparent';
 
 const ClubRow = ({ club, onSaved }: { club: Club; onSaved: () => Promise<void> }) => {
   const [name, setName] = useState(club.name);
@@ -48,7 +48,7 @@ const ClubRow = ({ club, onSaved }: { club: Club; onSaved: () => Promise<void> }
         <button
           type="submit"
           disabled={!changed || saving}
-          className="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors disabled:bg-gray-300"
+          className="bg-brand-600 text-white px-4 py-2 rounded-lg hover:bg-brand-700 transition-colors disabled:bg-gray-300"
         >
           {saving ? 'Saving…' : 'Save'}
         </button>
