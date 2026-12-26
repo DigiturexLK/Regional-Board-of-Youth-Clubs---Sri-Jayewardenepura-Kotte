@@ -18,28 +18,28 @@ const SportsResults = () => {
 
   const recentResults = [
     {
-      date: '2025-01-14',
+      date: '2026-12-22',
       sport: 'Cricket',
       match: 'Victoria Sports Academy vs Kotte Sports Club',
       result: 'Victoria Sports Academy won by 45 runs',
       points: { victoria: '+15', kotte: '+5' }
     },
     {
-      date: '2025-01-13',
+      date: '2026-12-21',
       sport: 'Football',
       match: 'Unity Youth Center vs Future Champions Club',
       result: 'Unity Youth Center won 3-1',
       points: { unity: '+12', future: '+3' }
     },
     {
-      date: '2025-01-12',
+      date: '2026-12-20',
       sport: 'Volleyball',
       match: 'Jayewardenepura Athletic vs Panadura Youth FC',
       result: 'Jayewardenepura Athletic won 3-0',
       points: { jaye: '+10', panadura: '+2' }
     },
     {
-      date: '2025-01-11',
+      date: '2026-12-19',
       sport: 'Basketball',
       match: 'Kotte Sports Club vs Unity Youth Center',
       result: 'Unity Youth Center won 78-65',
@@ -49,21 +49,21 @@ const SportsResults = () => {
 
   const upcomingMatches = [
     {
-      date: '2025-01-16',
+      date: '2027-01-16',
       time: '15:00',
       sport: 'Cricket',
       match: 'Future Champions Club vs Victoria Sports Academy',
       venue: 'Kotte Cricket Ground'
     },
     {
-      date: '2025-01-17',
+      date: '2027-01-17',
       time: '16:30',
       sport: 'Football',
       match: 'Panadura Youth FC vs Jayewardenepura Athletic Club',
       venue: 'Municipal Football Field'
     },
     {
-      date: '2025-01-18',
+      date: '2027-01-18',
       time: '14:00',
       sport: 'Volleyball',
       match: 'Kotte Sports Club vs Unity Youth Center',
