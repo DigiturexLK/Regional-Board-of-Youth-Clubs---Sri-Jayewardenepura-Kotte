@@ -8,8 +8,8 @@ const Footer = () => {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           <div className="col-span-1 md:col-span-2">
             <div className="flex items-center space-x-3 mb-4">
-              <div className="w-12 h-12 bg-sun-500 rounded-full flex items-center justify-center">
-                <span className="text-navy-900 font-bold">RB</span>
+              <div className="w-14 h-14 flex-shrink-0 bg-white rounded-full flex items-center justify-center">
+                <img src="/logos/lion-mark.png" alt="" width={256} height={249} className="w-11 h-auto" />
               </div>
               <div>
                 <h3 className="font-bold text-lg">Regional Board of Youth Clubs</h3>
