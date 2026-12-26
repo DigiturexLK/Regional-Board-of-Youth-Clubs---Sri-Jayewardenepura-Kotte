@@ -27,11 +27,11 @@ const BoardDashboard = ({ onLogout }: { onLogout: () => Promise<void> }) => {
     }
   };
 
-  const leader = leaderboard.data?.standings[0];
+  const leaders = leaderboard.data?.standings.filter((s) => s.rank === 1 && s.marks > 0) ?? [];
   const dashboardStats = [
     { label: 'Total Clubs', value: clubs.data?.length ?? '–', icon: Users, color: 'bg-brand-500' },
     { label: 'Recorded Events', value: events.data?.length ?? '–', icon: Calendar, color: 'bg-purple-500' },
-    { label: 'Leading Club', value: leader && leader.marks > 0 ? leader.name : '–', icon: Trophy, color: 'bg-yellow-500' }
+    { label: leaders.length > 1 ? 'Leading Clubs (tied)' : 'Leading Club', value: leaders.map((s) => s.name).join(', ') || '–', icon: Trophy, color: 'bg-yellow-500' }
   ];
 
   return (

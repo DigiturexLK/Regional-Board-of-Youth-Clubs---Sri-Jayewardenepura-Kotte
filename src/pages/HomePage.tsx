@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Trophy, Users, Calendar, FileText, ArrowRight, Medal, Star, Target, Heart } from 'lucide-react';
-import { CLUB_COUNT } from '../../shared/clubs';
+import { DEFAULT_CLUBS } from '../../shared/clubs';
 
 const HomePage = () => {
   const quickLinks = [
@@ -34,7 +34,7 @@ const HomePage = () => {
   ];
 
   const stats = [
-    { number: String(CLUB_COUNT), label: 'Youth Clubs', icon: Users },
+    { number: String(DEFAULT_CLUBS.length), label: 'Youth Clubs', icon: Users },
     { number: '1,200+', label: 'Active Members', icon: Star },
     { number: '15', label: 'Sports Categories', icon: Trophy },
     { number: '50+', label: 'Annual Events', icon: Calendar },

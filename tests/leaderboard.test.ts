@@ -5,6 +5,7 @@ import type { Rules } from '../shared/rules';
 
 const rules: Rules = {
   marksPerEvent: 10,
+  marksForTakingPart: 5,
   seasonStart: '2027-01-01',
   seasonEnd: '2027-11-30',
   maxEventsPerMonth: 2,
@@ -44,6 +45,12 @@ describe('buildLeaderboard', () => {
     expect(marks([...events, event('2027-03-01', ['a'])]).a).toBe(30);
     expect(board(events).standings[0].overLimit).toBe(1);
     expect(marks(events, undefined, { ...rules, maxEventsPerMonth: null }).a).toBe(30);
+  });
+  it('gives 5 marks for taking part, and organized events use up the monthly limit first', () => {
+    const publicEvent = (date: string) => ({ ...event(date, []), participantIds: ['a'] });
+    expect(marks([publicEvent('2027-02-01'), event('2027-02-02', ['b'])])).toEqual({ a: 5, b: 10, c: 0 });
+    const february = [publicEvent('2027-02-01'), publicEvent('2027-02-02'), event('2027-02-20', ['a'])];
+    expect(board(february).standings[0]).toMatchObject({ clubId: 'a', marks: 15, events: 2, overLimit: 1 });
   });
   it('gives full or split marks for joint events', () => {
     const events = [event('2027-02-01', ['a', 'b'])];
