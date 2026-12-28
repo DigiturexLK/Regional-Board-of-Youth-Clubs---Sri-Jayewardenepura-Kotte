@@ -6,14 +6,14 @@ export const STARTING_EVENTS: ClubEvent[] = [
   // The board said "Poya Day". Unduvap Poya was on 23 December 2026.
   {
     id: 'start-ball-lions-poya',
-    title: 'Poya Day event by Ball Lions',
+    title: 'Poya Day event by War Lions Youth Club',
     date: '2026-12-23',
     category: 'Cultural',
     clubIds: ['club-01'],
   },
   {
     id: 'start-bandaranayakapura-lions-poya',
-    title: 'Poya Day event by Bandaranayakapura Lions',
+    title: 'Poya Day event by Lions Youth Club',
     date: '2026-12-23',
     category: 'Cultural',
     clubIds: ['club-05'],
