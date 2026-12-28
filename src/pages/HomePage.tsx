@@ -7,7 +7,7 @@ import { DEFAULT_CLUBS } from '../../shared/clubs';
 const HomePage = () => {
   const quickLinks = [
     { to: '/leaderboard', label: 'Club Leaderboard', icon: Medal, color: 'bg-sun-500' },
-    { to: '/sports', label: 'Sports Results', icon: Trophy, color: 'bg-green-500' },
+    { to: '/results', label: 'Results', icon: Trophy, color: 'bg-green-500' },
     { to: '/events', label: 'Upcoming Events', icon: Calendar, color: 'bg-brand-500' },
     { to: '/clubs', label: 'Club Directory', icon: Users, color: 'bg-purple-500' },
     { to: '/announcements', label: 'Announcements', icon: FileText, color: 'bg-orange-500' },

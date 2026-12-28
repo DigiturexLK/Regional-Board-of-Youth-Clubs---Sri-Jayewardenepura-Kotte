@@ -10,7 +10,7 @@ const Navbar = () => {
     { path: '/', label: 'Home', icon: null },
     { path: '/clubs', label: 'Youth Clubs', icon: Users },
     { path: '/leaderboard', label: 'Leaderboard', icon: Medal },
-    { path: '/sports', label: 'Sports Results', icon: Trophy },
+    { path: '/results', label: 'Results', icon: Trophy },
     { path: '/announcements', label: 'Announcements', icon: FileText },
     { path: '/events', label: 'Events', icon: Calendar },
     { path: '/gallery', label: 'Gallery', icon: Image },

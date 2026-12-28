@@ -1,5 +1,5 @@
 import React from 'react';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { BrowserRouter as Router, Navigate, Routes, Route } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import LogoStrip from './components/LogoStrip';
@@ -7,7 +7,7 @@ import ScrollToTop from './components/ScrollToTop';
 import HomePage from './pages/HomePage';
 import ClubsDirectory from './pages/ClubsDirectory';
 import Leaderboard from './pages/Leaderboard';
-import SportsResults from './pages/SportsResults';
+import Results from './pages/Results';
 import Announcements from './pages/Announcements';
 import Events from './pages/Events';
 import Gallery from './pages/Gallery';
@@ -25,7 +25,9 @@ function App() {
           <Route path="/" element={<HomePage />} />
           <Route path="/clubs" element={<ClubsDirectory />} />
           <Route path="/leaderboard" element={<Leaderboard />} />
-          <Route path="/sports" element={<SportsResults />} />
+          <Route path="/results" element={<Results />} />
+          {/* The page's old address. */}
+          <Route path="/sports" element={<Navigate to="/results" replace />} />
           <Route path="/announcements" element={<Announcements />} />
           <Route path="/events" element={<Events />} />
           <Route path="/gallery" element={<Gallery />} />
