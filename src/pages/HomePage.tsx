@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Trophy, Users, Calendar, FileText, ArrowRight, Medal, Star, Target, Heart } from 'lucide-react';
+import CountUp from '../components/CountUp';
 import { DEFAULT_CLUBS } from '../../shared/clubs';
 
 const HomePage = () => {
@@ -34,10 +35,10 @@ const HomePage = () => {
   ];
 
   const stats = [
-    { number: String(DEFAULT_CLUBS.length), label: 'Youth Clubs', icon: Users },
-    { number: '1,200+', label: 'Active Members', icon: Star },
-    { number: '15', label: 'Sports Categories', icon: Trophy },
-    { number: '50+', label: 'Annual Events', icon: Calendar },
+    { number: DEFAULT_CLUBS.length, label: 'Youth Clubs', icon: Users },
+    { number: 400, suffix: '+', label: 'Active Members', icon: Star },
+    { number: 15, label: 'Sports Categories', icon: Trophy },
+    { number: 50, suffix: '+', label: 'Annual Events', icon: Calendar },
   ];
 
   return (
@@ -135,7 +136,7 @@ const HomePage = () => {
                   <div className="w-16 h-16 bg-brand-600 rounded-full flex items-center justify-center mx-auto mb-4">
                     <Icon className="text-white" size={28} />
                   </div>
-                  <div className="text-3xl font-bold text-navy-900 mb-2">{stat.number}</div>
+                  <div className="text-3xl font-bold text-navy-900 mb-2"><CountUp value={stat.number} suffix={stat.suffix} /></div>
                   <div className="text-gray-600 font-medium">{stat.label}</div>
                 </div>
               );
