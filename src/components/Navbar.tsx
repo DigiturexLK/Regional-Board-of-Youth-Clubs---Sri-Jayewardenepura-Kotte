@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, X, Trophy, Medal, Users, Calendar, FileText, Image, PenLine } from 'lucide-react';
+import { Menu, X, Trophy, Medal, Users, Calendar, FileText, Image, PenLine, Award } from 'lucide-react';
 import { useLanguage } from '../language';
 
 const Navbar = () => {
@@ -17,19 +17,19 @@ const Navbar = () => {
     { path: '/events', label: 'Events', icon: Calendar },
     { path: '/gallery', label: 'Gallery', icon: Image },
     { path: '/blogs', label: 'Blogs', icon: PenLine },
+    { path: '/e-badges', label: 'E-Badges', icon: Award },
   ];
 
   // Sinhala labels are longer, so the full menu needs a wider screen.
   const full = language === 'si'
-    ? { menu: 'hidden 2xl:flex', item: 'px-1', button: '2xl:hidden', gap: 'ml-auto 2xl:ml-2' }
-    : { menu: 'hidden xl:flex', item: 'px-1.5', button: 'xl:hidden', gap: 'ml-auto xl:ml-2' };
+    ? { menu: 'hidden 2xl:flex', item: 'px-1', button: '2xl:hidden', corner: 'ml-auto 2xl:absolute 2xl:right-4', space: 'hidden 2xl:block w-[4.75rem]' }
+    : { menu: 'hidden xl:flex', item: 'px-1.5', button: 'xl:hidden', corner: 'ml-auto xl:absolute xl:right-4', space: 'hidden xl:block w-[4.4rem]' };
 
   const isActive = (path: string) => location.pathname === path;
 
   return (
     <nav className="bg-gradient-to-r from-brand-600 to-brand-700 shadow-lg sticky top-0 z-50">
-      {/* Full width, so the language button sits in the corner of the page */}
-      <div className="px-4 sm:px-6">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
           <div className="flex items-center space-x-3">
             <div className="w-12 h-12 flex-shrink-0 bg-white rounded-full flex items-center justify-center">
@@ -60,11 +60,14 @@ const Navbar = () => {
             })}
           </div>
 
+          {/* Next to the full menu, the language button moves to the corner of the page.
+              This keeps its old space, so the links stay in place and never run under it. */}
+          <div className={`${full.space} flex-shrink-0`} />
           <button
             type="button"
             lang={language === 'si' ? 'en' : 'si'}
             onClick={() => setLanguage(language === 'si' ? 'en' : 'si')}
-            className={`${full.gap} flex-shrink-0 border border-white/60 text-white text-sm font-semibold rounded-md px-2 py-1 hover:bg-white/15 transition-colors`}
+            className={`${full.corner} flex-shrink-0 border border-white/60 text-white text-sm font-semibold rounded-md px-2 py-1 hover:bg-white/15 transition-colors`}
           >
             {language === 'si' ? 'English' : 'සිංහල'}
           </button>

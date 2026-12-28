@@ -4,6 +4,7 @@ import { AWARDS } from '../src/awards';
 import { CALENDAR_EVENTS } from '../src/calendar';
 import { SINHALA } from '../src/sinhala';
 import { CULTURAL_RESULTS, CULTURAL_UPCOMING, RECENT_RESULTS, UPCOMING_MATCHES } from '../src/sportsMatches';
+import { ROLES } from '../shared/badges';
 import { POST_TYPES } from '../shared/posts';
 import { describeRules, fill, formatDate, MONTHS, RULES } from '../shared/rules';
 
@@ -36,6 +37,7 @@ it('has Sinhala for the text on the pages', () => {
     ...MONTHS,
     ...AWARDS,
     ...POST_TYPES,
+    ...ROLES,
     ...CALENDAR_EVENTS.flatMap((e) => [e.title, e.category, e.description, ...(e.when ? [e.when] : [])]),
     ...[...RECENT_RESULTS, ...UPCOMING_MATCHES, ...CULTURAL_RESULTS, ...CULTURAL_UPCOMING].map((m) => m.sport),
     ...[...UPCOMING_MATCHES, ...CULTURAL_UPCOMING].map((m) => m.venue),

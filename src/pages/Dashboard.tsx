@@ -1,10 +1,12 @@
 import { useState } from 'react';
-import { Lock, Key, BarChart3, Users, Calendar, FileText, Settings, Trophy, Upload, Download, PenLine } from 'lucide-react';
+import { Lock, Key, BarChart3, Users, Calendar, FileText, Settings, Trophy, Upload, Download, PenLine, Award } from 'lucide-react';
 import { api, errorMessage, useApi } from '../api';
 import ClubMarks from '../components/dashboard/ClubMarks';
+import ManageClaims from '../components/dashboard/ManageClaims';
 import ManageClubs from '../components/dashboard/ManageClubs';
 import ManageEvents from '../components/dashboard/ManageEvents';
 import ManagePosts from '../components/dashboard/ManagePosts';
+import type { Claim } from '../../shared/badges';
 import type { Club } from '../../shared/clubs';
 import { buildLeaderboard, todayInSriLanka, type ClubEvent } from '../../shared/leaderboard';
 import type { Post } from '../../shared/posts';
@@ -17,7 +19,9 @@ const BoardDashboard = ({ onLogout }: { onLogout: () => Promise<void> }) => {
   const clubs = useApi<Club[]>('clubs');
   const events = useApi<ClubEvent[]>('events');
   const posts = useApi<Post[]>('posts');
-  const loadError = error || clubs.error || events.error || posts.error;
+  const claims = useApi<Claim[]>('claims');
+  const waiting = claims.data?.filter((c) => c.status === 'pending').length ?? 0;
+  const loadError = error || clubs.error || events.error || posts.error || claims.error;
 
   const reloadAll = async () => {
     await Promise.all([clubs.reload(), events.reload()]);
@@ -94,6 +98,7 @@ const BoardDashboard = ({ onLogout }: { onLogout: () => Promise<void> }) => {
                 { id: 'events', label: 'Events', icon: Calendar },
                 { id: 'marks', label: 'Marks', icon: Trophy },
                 { id: 'blogs', label: 'Blogs', icon: PenLine },
+                { id: 'badges', label: waiting ? `E-Badges (${waiting})` : 'E-Badges', icon: Award },
                 { id: 'announcements', label: 'Announcements', icon: FileText },
                 { id: 'settings', label: 'Settings', icon: Settings }
               ].map((tab) => {
@@ -142,6 +147,10 @@ const BoardDashboard = ({ onLogout }: { onLogout: () => Promise<void> }) => {
 
             {activeTab === 'blogs' && clubs.data && posts.data && (
               <ManagePosts clubs={clubs.data} posts={posts.data} onChanged={posts.reload} />
+            )}
+
+            {activeTab === 'badges' && clubs.data && claims.data && (
+              <ManageClaims clubs={clubs.data} claims={claims.data} onChanged={claims.reload} />
             )}
 
             {activeTab === 'announcements' && (
