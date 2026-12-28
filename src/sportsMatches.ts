@@ -3,7 +3,7 @@ interface Match {
   sport: string;
   /** Ids from shared/clubs.ts, so a corrected club name shows here too. */
   clubIds: [string, string];
-  /** Shows a "Sample" label. Leave it out for a real match. */
+  /** Shows a "(Sample)" label. Leave it out for a real match. */
   sample?: boolean;
 }
 

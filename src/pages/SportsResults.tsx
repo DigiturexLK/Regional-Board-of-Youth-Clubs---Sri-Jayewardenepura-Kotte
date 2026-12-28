@@ -49,7 +49,7 @@ const MatchRow = ({ sport, when, title, sample, children }: {
       <span className="flex items-center gap-2 text-xs font-semibold">
         <span className="bg-navy-100 text-navy-800 px-2 py-1 rounded-full">{sport}</span>
         {sample && (
-          <span className="bg-yellow-100 text-yellow-800 border border-yellow-300 px-2 py-0.5 rounded-full">Sample</span>
+          <span className="bg-yellow-100 text-yellow-800 border border-yellow-300 px-2 py-0.5 rounded-full">(Sample)</span>
         )}
       </span>
       <span className="text-sm text-gray-500">{when}</span>
