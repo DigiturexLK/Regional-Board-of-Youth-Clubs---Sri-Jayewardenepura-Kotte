@@ -1,5 +1,6 @@
 import { DEFAULT_CLUBS, type Club } from '../shared/clubs.js';
 import type { ClubEvent } from '../shared/leaderboard.js';
+import { SAMPLE_POSTS, type Post } from '../shared/posts.js';
 import { STARTING_EVENTS } from '../shared/startingEvents.js';
 import { getStore, StoreNotConfigured } from './store.js';
 
@@ -31,4 +32,20 @@ export async function loadEvents(): Promise<ClubEvent[]> {
 export async function deleteEvent(id: string): Promise<void> {
   if (STARTING_EVENTS.some((e) => e.id === id)) await getStore().put('events', id, null);
   else await getStore().remove('events', id);
+}
+
+/** Newest first, with the samples last. */
+export async function loadPosts(): Promise<Post[]> {
+  const samples = Object.fromEntries(SAMPLE_POSTS.map((p) => [p.id, p]));
+  // null marks a sample that the board has deleted.
+  const records: Record<string, Post | null> = { ...samples, ...(await saved<Post | null>('posts')) };
+  return Object.values(records)
+    .filter((p): p is Post => p !== null)
+    .sort((a, b) => Number(a.sample ?? false) - Number(b.sample ?? false) || b.date.localeCompare(a.date));
+}
+
+export async function deletePost(id: string): Promise<void> {
+  if (SAMPLE_POSTS.some((p) => p.id === id)) return getStore().put('posts', id, null);
+  await getStore().remove('posts', id);
+  await getStore().remove('pictures', id);
 }

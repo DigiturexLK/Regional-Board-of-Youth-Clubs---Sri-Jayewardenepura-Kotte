@@ -21,13 +21,13 @@ const HomePage = () => {
       urgent: false
     },
     {
-      title: 'Annual Sports Meet 2027 Registration Open',
+      title: 'Annual Sports Meet - September 2027',
       date: '2026-12-23',
       type: 'Sports',
-      urgent: true
+      urgent: false
     },
     {
-      title: 'Youth Leadership Workshop - January 2027',
+      title: 'Leadership Building Camp - February 2027',
       date: '2026-12-20',
       type: 'Training',
       urgent: false
@@ -82,7 +82,7 @@ const HomePage = () => {
                     </div>
                     <h3 className="text-2xl font-bold text-navy-900 mb-2">Annual Sports Meet 2027</h3>
                     <p className="text-gray-600 mb-4">Join us for the biggest youth sports event of the year!</p>
-                    <div className="text-sm text-brand-600 font-semibold">Registration Open Now</div>
+                    <div className="text-sm text-brand-600 font-semibold">September 2027</div>
                   </div>
                 </div>
               </div>

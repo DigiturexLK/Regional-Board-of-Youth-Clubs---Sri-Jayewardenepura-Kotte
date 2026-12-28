@@ -11,6 +11,7 @@ import SportsResults from './pages/SportsResults';
 import Announcements from './pages/Announcements';
 import Events from './pages/Events';
 import Gallery from './pages/Gallery';
+import Blogs from './pages/Blogs';
 import Contact from './pages/Contact';
 import Dashboard from './pages/Dashboard';
 
@@ -28,6 +29,7 @@ function App() {
           <Route path="/announcements" element={<Announcements />} />
           <Route path="/events" element={<Events />} />
           <Route path="/gallery" element={<Gallery />} />
+          <Route path="/blogs" element={<Blogs />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/dashboard" element={<Dashboard />} />
         </Routes>

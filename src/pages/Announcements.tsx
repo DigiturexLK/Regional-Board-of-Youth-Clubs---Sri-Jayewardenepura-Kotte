@@ -37,27 +37,23 @@ const Announcements = () => {
     },
     {
       id: 1,
-      title: 'Annual Sports Meet 2027 - Registration Open',
+      title: 'Annual Sports Meet - September 2027',
       category: 'Sports',
-      priority: 'Urgent',
+      priority: 'Important',
       date: '2026-12-23',
-      summary: 'Registration is now open for the Annual Inter-Club Sports Meet 2027. All clubs must submit their participant lists by January 18th.',
-      content: 'The Annual Sports Meet will feature competitions in Cricket, Football, Volleyball, Basketball, Athletics, and Swimming. Each club can register up to 15 participants per sport category.',
-      hasAttachment: true,
-      attachmentName: 'sports-meet-2027-registration.pdf',
-      views: 245
+      summary: 'The annual sports meet between the youth clubs will be held in September 2027, organized by the Regional Board.',
+      content: 'The exact date, the place and how to register will be announced later.',
+      hasAttachment: false
     },
     {
       id: 2,
-      title: 'Youth Leadership Workshop - January 2027',
+      title: 'Leadership Building Camp - February 2027',
       category: 'Training',
       priority: 'Important',
       date: '2026-12-20',
-      summary: 'A comprehensive leadership development workshop for youth club leaders and committee members.',
-      content: 'This 3-day workshop will cover leadership skills, project management, team building, and communication techniques specifically designed for youth club environments.',
-      hasAttachment: true,
-      attachmentName: 'leadership-workshop-details.pdf',
-      views: 186
+      summary: 'A leadership building camp for youth club members will be held in February 2027, organized by the Regional Board.',
+      content: 'The exact date, the place and how to register will be announced later.',
+      hasAttachment: false
     },
     {
       id: 3,
