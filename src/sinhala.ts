@@ -19,7 +19,7 @@ export const SINHALA: Record<string, string> = {
   Gallery: 'ඡායාරූප',
   Blogs: 'බ්ලොග්',
   Contact: 'සම්බන්ධ වන්න',
-  Dashboard: 'පාලක පුවරුව',
+  'Admin login': 'පාලක පිවිසුම',
   'Regional Board of Youth Clubs': 'යෞවන සමාජ ප්‍රාදේශීය මණ්ඩලය',
   'Sri Jayewardenepura Kotte': 'ශ්‍රී ජයවර්ධනපුර කෝට්ටේ',
   'Empowering youth through sports, education, and community development. Building stronger communities through youth engagement and leadership.':
@@ -59,7 +59,7 @@ export const SINHALA: Record<string, string> = {
   'Explore Youth Clubs': 'යෞවන සමාජ බලන්න',
   'Annual Sports Meet 2027': 'වාර්ෂික ක්‍රීඩා උළෙල 2027',
   'Join us for the biggest youth sports event of the year!': 'වසරේ විශාලතම තරුණ ක්‍රීඩා උළෙලට එක්වන්න!',
-  'September 2027': '2027 සැප්තැම්බර්',
+  'August 2027': '2027 අගෝස්තු',
   'Quick Access': 'ඉක්මන් පිවිසුම',
   'Club Leaderboard': 'සමාජ ලකුණු පුවරුව',
   'Club Directory': 'සමාජ නාමාවලිය',
@@ -137,17 +137,6 @@ export const SINHALA: Record<string, string> = {
   Club: 'සමාජය',
   Marks: 'ලකුණු',
   Rules: 'නීති',
-  Reasons: 'හේතු',
-  'Reasons for the marks of {club}': '{club} ලකුණු ලැබීමට හේතු',
-  'Organized the event': 'උත්සවය සංවිධානය කළා',
-  'Took part in a public event': 'පොදු උත්සවයකට සහභාගී වුණා',
-  '1 member took part': 'එක් සාමාජිකයෙක් සහභාගී වුණා',
-  '{n} members took part': 'සාමාජිකයින් {n} දෙනෙක් සහභාගී වුණා',
-  'Poya Day event at their temple': 'ඔවුන්ගේ පන්සලේ පැවැත්වූ පොහොය දින උත්සවය',
-  'Poya Day Dansala program': 'පොහොය දින දන්සල් වැඩසටහන',
-  'Contribution to the school bag donation program in Ethul Kotte':
-    'ඇතුල් කෝට්ටේ පාසල් බෑග් පරිත්‍යාග වැඩසටහනට දායක වීම',
-  'Took part in the national youth Christmas event': 'ජාතික තරුණ නත්තල් උත්සවයට සහභාගී වීම',
   'A club earns {n} marks for each event it organizes.': 'සංවිධානය කරන සෑම උත්සවයකටම සමාජයකට ලකුණු {n}ක් හිමිවේ.',
   'A club earns {n} marks for taking part in a public event that someone else organizes.':
     'වෙනත් අයෙකු සංවිධානය කරන පොදු උත්සවයකට සහභාගී වීම සඳහා සමාජයකට ලකුණු {n}ක් හිමිවේ.',
@@ -170,9 +159,29 @@ export const SINHALA: Record<string, string> = {
     'තරග 2027 ජනවාරි මාසයේ ආරම්භ වේ. ස්ථාන සහ ලකුණු ඉන්පසු මෙහි පළ වේ.',
   'All clubs are level for now. Places will appear here after the first cultural contests.':
     'දැනට සියලුම සමාජ එකම මට්ටමේ සිටී. පළමු සංස්කෘතික තරගවලින් පසු ස්ථාන මෙහි පළ වේ.',
-  'Annual Youth Club Meet: Overall Winners': 'වාර්ෂික යෞවන සමාජ උළෙල: සමස්ත ජයග්‍රාහකයින්',
   '{year} Sri Jayewardenepura Kotte Annual Youth Club Meet Winners':
     '{year} ශ්‍රී ජයවර්ධනපුර කෝට්ටේ වාර්ෂික යෞවන සමාජ උළෙලේ ජයග්‍රාහකයින්',
+  Season: 'තරග වාරය',
+  'Current Season': 'වත්මන් තරග වාරය',
+  'Previous Season': 'පසුගිය තරග වාරය',
+  'All Time': 'සියලු කාලය',
+  'Overall Rankings': 'සමස්ත ශ්‍රේණිගත කිරීම්',
+  '{sport} Rankings': '{sport} ශ්‍රේණිගත කිරීම්',
+  'All clubs are level until the first real results.': 'පළමු සැබෑ ප්‍රතිඵල ලැබෙන තුරු සියලුම සමාජ එකම මට්ටමේ සිටී.',
+  Level: 'සම මට්ටම',
+  Winner: 'ජයග්‍රාහකයා',
+  vs: 'එදිරිව',
+  'Sports Statistics': 'ක්‍රීඩා සංඛ්‍යාලේඛන',
+  'Cultural Statistics': 'සංස්කෘතික සංඛ්‍යාලේඛන',
+  '{n} played': 'පැවැත්වූ {n}',
+  '{n} upcoming': 'ඉදිරි {n}',
+  Contest: 'තරගය',
+  'All Contests': 'සියලුම තරග',
+  'No results to show here yet.': 'මෙහි පෙන්වීමට තවම ප්‍රතිඵල නැත.',
+  'Nothing is planned here yet.': 'මෙහි තවම කිසිවක් සැලසුම් කර නැත.',
+  'by 7 points': 'ලකුණු 7කින්',
+  'by 4 points': 'ලකුණු 4කින්',
+  'Community Hall': 'ප්‍රජා ශාලාව',
   Sport: 'ක්‍රීඩාව',
   'All Sports': 'සියලුම ක්‍රීඩා',
   Cricket: 'ක්‍රිකට්',
@@ -189,12 +198,9 @@ export const SINHALA: Record<string, string> = {
   '(Sample)': '(නියැදිය)',
   'Recent Results': 'මෑත ප්‍රතිඵල',
   'Upcoming Matches': 'ඉදිරි තරග',
-  '{a} vs {b}': '{a} එදිරිව {b}',
   '{club} won {score}': 'ජය: {club} ({score})',
   'by 45 runs': 'ලකුණු 45කින්',
   '{date} at {time}': '{date}, {time}',
-  'No results in {sport} yet.': '{sport} සඳහා තවම ප්‍රතිඵල නැත.',
-  'No {sport} matches planned yet.': '{sport} සඳහා තවම තරග සැලසුම් කර නැත.',
   'Kotte Cricket Ground': 'කෝට්ටේ ක්‍රිකට් පිටිය',
   'Municipal Football Field': 'නාගරික පාපන්දු පිටිය',
   'Community Sports Center': 'ප්‍රජා ක්‍රීඩා මධ්‍යස්ථානය',
@@ -224,14 +230,14 @@ export const SINHALA: Record<string, string> = {
   'Looking for older announcements?': 'පැරණි නිවේදන සොයනවාද?',
   'Archives of past announcements are available. Contact the board office for access to historical documents.':
     'පසුගිය නිවේදන සංරක්ෂණය කර ඇත. පැරණි ලේඛන ලබා ගැනීමට මණ්ඩල කාර්යාලය අමතන්න.',
-  'Youth Club Award Ceremony - December 2027': 'යෞවන සමාජ සම්මාන උළෙල - 2027 දෙසැම්බර්',
-  'The yearly award ceremony for the youth clubs of Sri Jayewardenepura Kotte, organized by the Regional Board, will be held in the second week of December 2027.':
-    'ප්‍රාදේශීය මණ්ඩලය සංවිධානය කරන, ශ්‍රී ජයවර්ධනපුර කෝට්ටේ යෞවන සමාජවල වාර්ෂික සම්මාන උළෙල 2027 දෙසැම්බර් දෙවන සතියේ පැවැත්වේ.',
-  'The ceremony follows the end of the youth club competition on 30 November 2027. The exact date and place will be announced later.':
-    '2027 නොවැම්බර් 30 දින යෞවන සමාජ තරගාවලිය අවසන් වීමෙන් පසු උළෙල පැවැත්වේ. නිශ්චිත දිනය සහ ස්ථානය පසුව දැනුම් දෙනු ලැබේ.',
-  'Annual Sports Meet - September 2027': 'වාර්ෂික ක්‍රීඩා උළෙල - 2027 සැප්තැම්බර්',
-  'The annual sports meet between the youth clubs will be held in September 2027, organized by the Regional Board.':
-    'ප්‍රාදේශීය මණ්ඩලය සංවිධානය කරන, යෞවන සමාජ අතර වාර්ෂික ක්‍රීඩා උළෙල 2027 සැප්තැම්බර් මාසයේ පැවැත්වේ.',
+  'Youth Club Award Ceremony - October 2027': 'යෞවන සමාජ සම්මාන උළෙල - 2027 ඔක්තෝබර්',
+  'The yearly award ceremony for the youth clubs of Sri Jayewardenepura Kotte, organized by the Regional Board, will be held in the second week of October 2027.':
+    'ප්‍රාදේශීය මණ්ඩලය සංවිධානය කරන, ශ්‍රී ජයවර්ධනපුර කෝට්ටේ යෞවන සමාජවල වාර්ෂික සම්මාන උළෙල 2027 ඔක්තෝබර් දෙවන සතියේ පැවැත්වේ.',
+  'The ceremony follows the end of the youth club competition on 30 September 2027. The exact date and place will be announced later.':
+    '2027 සැප්තැම්බර් 30 දින යෞවන සමාජ තරගාවලිය අවසන් වීමෙන් පසු උළෙල පැවැත්වේ. නිශ්චිත දිනය සහ ස්ථානය පසුව දැනුම් දෙනු ලැබේ.',
+  'Annual Sports Meet - August 2027': 'වාර්ෂික ක්‍රීඩා උළෙල - 2027 අගෝස්තු',
+  'The annual sports meet between the youth clubs will be held in August 2027, organized by the Regional Board.':
+    'ප්‍රාදේශීය මණ්ඩලය සංවිධානය කරන, යෞවන සමාජ අතර වාර්ෂික ක්‍රීඩා උළෙල 2027 අගෝස්තු මාසයේ පැවැත්වේ.',
   'The exact date, the place and how to register will be announced later.':
     'නිශ්චිත දිනය, ස්ථානය සහ ලියාපදිංචි වන ආකාරය පසුව දැනුම් දෙනු ලැබේ.',
   'Leadership Building Camp - February 2027': 'නායකත්ව පුහුණු කඳවුර - 2027 පෙබරවාරි',
@@ -294,9 +300,11 @@ export const SINHALA: Record<string, string> = {
   'Annual Sports Meet': 'වාර්ෂික ක්‍රීඩා උළෙල',
   'The yearly sports meet between the youth clubs.': 'යෞවන සමාජ අතර වාර්ෂික ක්‍රීඩා උළෙල.',
   'Youth Club Award Ceremony': 'යෞවන සමාජ සම්මාන උළෙල',
-  'Second week of December 2027': '2027 දෙසැම්බර් දෙවන සතිය',
-  'The yearly award ceremony for the youth clubs, after the leaderboard closes on 30 November.':
-    'නොවැම්බර් 30 දින ලකුණු පුවරුව අවසන් වීමෙන් පසු පැවැත්වෙන යෞවන සමාජවල වාර්ෂික සම්මාන උළෙල.',
+  'Second week of October 2027': '2027 ඔක්තෝබර් දෙවන සතිය',
+  'The yearly award ceremony for the youth clubs, after the leaderboard closes on 30 September.':
+    'සැප්තැම්බර් 30 දින ලකුණු පුවරුව අවසන් වීමෙන් පසු පැවැත්වෙන යෞවන සමාජවල වාර්ෂික සම්මාන උළෙල.',
+  'Christmas Event': 'නත්තල් උත්සවය',
+  'The youth clubs of Kotte celebrate Christmas together.': 'කෝට්ටේ යෞවන සමාජ එක්ව නත්තල සමරයි.',
 
   // Gallery
   Photo: 'ඡායාරූපය',

@@ -1,12 +1,14 @@
 import { useState } from 'react';
 import { Lock, Key, BarChart3, Users, Calendar, FileText, Settings, Trophy, Upload, Download, PenLine } from 'lucide-react';
 import { api, errorMessage, useApi } from '../api';
+import ClubMarks from '../components/dashboard/ClubMarks';
 import ManageClubs from '../components/dashboard/ManageClubs';
 import ManageEvents from '../components/dashboard/ManageEvents';
 import ManagePosts from '../components/dashboard/ManagePosts';
 import type { Club } from '../../shared/clubs';
-import type { ClubEvent, Leaderboard } from '../../shared/leaderboard';
+import { buildLeaderboard, todayInSriLanka, type ClubEvent } from '../../shared/leaderboard';
 import type { Post } from '../../shared/posts';
+import { RULES } from '../../shared/rules';
 import { useLanguage } from '../language';
 
 const BoardDashboard = ({ onLogout }: { onLogout: () => Promise<void> }) => {
@@ -14,12 +16,11 @@ const BoardDashboard = ({ onLogout }: { onLogout: () => Promise<void> }) => {
   const [error, setError] = useState('');
   const clubs = useApi<Club[]>('clubs');
   const events = useApi<ClubEvent[]>('events');
-  const leaderboard = useApi<Leaderboard>('leaderboard');
   const posts = useApi<Post[]>('posts');
-  const loadError = error || clubs.error || events.error || posts.error || leaderboard.error;
+  const loadError = error || clubs.error || events.error || posts.error;
 
   const reloadAll = async () => {
-    await Promise.all([clubs.reload(), events.reload(), leaderboard.reload()]);
+    await Promise.all([clubs.reload(), events.reload()]);
   };
 
   const handleLogout = async () => {
@@ -31,7 +32,9 @@ const BoardDashboard = ({ onLogout }: { onLogout: () => Promise<void> }) => {
     }
   };
 
-  const leaders = leaderboard.data?.standings.filter((s) => s.rank === 1 && s.marks > 0) ?? [];
+  const standings =
+    clubs.data && events.data ? buildLeaderboard(clubs.data, events.data, RULES, todayInSriLanka()).standings : [];
+  const leaders = standings.filter((s) => s.rank === 1 && s.marks > 0);
   const dashboardStats = [
     { label: 'Total Clubs', value: clubs.data?.length ?? '–', icon: Users, color: 'bg-brand-500' },
     { label: 'Recorded Events', value: events.data?.length ?? '–', icon: Calendar, color: 'bg-purple-500' },
@@ -89,6 +92,7 @@ const BoardDashboard = ({ onLogout }: { onLogout: () => Promise<void> }) => {
                 { id: 'overview', label: 'Overview', icon: BarChart3 },
                 { id: 'clubs', label: 'Manage Clubs', icon: Users },
                 { id: 'events', label: 'Events', icon: Calendar },
+                { id: 'marks', label: 'Marks', icon: Trophy },
                 { id: 'blogs', label: 'Blogs', icon: PenLine },
                 { id: 'announcements', label: 'Announcements', icon: FileText },
                 { id: 'settings', label: 'Settings', icon: Settings }
@@ -133,6 +137,8 @@ const BoardDashboard = ({ onLogout }: { onLogout: () => Promise<void> }) => {
             {activeTab === 'events' && clubs.data && events.data && (
               <ManageEvents clubs={clubs.data} events={events.data} onChanged={reloadAll} />
             )}
+
+            {activeTab === 'marks' && standings.length > 0 && <ClubMarks standings={standings} />}
 
             {activeTab === 'blogs' && clubs.data && posts.data && (
               <ManagePosts clubs={clubs.data} posts={posts.data} onChanged={posts.reload} />

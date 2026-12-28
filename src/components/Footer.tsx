@@ -39,6 +39,7 @@ const Footer = () => {
               <li><a href="/results" className="text-navy-100 hover:text-white transition-colors">{t('Results')}</a></li>
               <li><a href="/events" className="text-navy-100 hover:text-white transition-colors">{t('Upcoming Events')}</a></li>
               <li><a href="/announcements" className="text-navy-100 hover:text-white transition-colors">{t('Announcements')}</a></li>
+              <li><a href="/contact" className="text-navy-100 hover:text-white transition-colors">{t('Contact')}</a></li>
             </ul>
           </div>
 
@@ -79,6 +80,9 @@ const Footer = () => {
             </a>
             .
           </p>
+          <a href="/dashboard" className="inline-block mt-3 text-sm text-navy-200 underline hover:text-white transition-colors">
+            {t('Admin login')}
+          </a>
         </div>
       </div>
     </footer>
