@@ -1,8 +1,10 @@
 import React, { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Menu, X, Trophy, Medal, Users, Calendar, FileText, Image, Phone, Settings, PenLine } from 'lucide-react';
+import { useLanguage } from '../language';
 
 const Navbar = () => {
+  const { language, setLanguage, t } = useLanguage();
   const [isOpen, setIsOpen] = useState(false);
   const location = useLocation();
 
@@ -19,6 +21,11 @@ const Navbar = () => {
     { path: '/dashboard', label: 'Dashboard', icon: Settings },
   ];
 
+  // Sinhala labels are longer, so the full menu needs a wider screen.
+  const full = language === 'si'
+    ? { menu: 'hidden 2xl:flex', item: 'px-1', button: '2xl:hidden', gap: 'ml-auto 2xl:ml-2' }
+    : { menu: 'hidden xl:flex', item: 'px-1.5', button: 'xl:hidden', gap: 'ml-auto xl:ml-2' };
+
   const isActive = (path: string) => location.pathname === path;
 
   return (
@@ -30,33 +37,45 @@ const Navbar = () => {
               <img src="/logos/lion-mark.png" alt="" width={256} height={249} className="w-9 h-auto" />
             </div>
             <div className="text-white">
-              <h1 className="font-bold text-lg">Regional Board</h1>
-              <p className="text-xs text-brand-100">Youth Clubs - Sri Jayewardenepura Kotte</p>
+              <h1 className="font-bold text-lg">{t('Regional Board')}</h1>
+              <p className="text-xs text-brand-100">{t('Youth Clubs - Sri Jayewardenepura Kotte')}</p>
             </div>
           </div>
 
           {/* Desktop Navigation */}
-          <div className="hidden xl:flex space-x-1">
+          <div className={`${full.menu} space-x-0.5 ml-auto`}>
             {navItems.map((item) => {
               return (
                 <Link
                   key={item.path}
                   to={item.path}
-                  className={`px-1.5 2xl:px-2 py-2 rounded-md text-sm whitespace-nowrap font-medium transition-all duration-200 ${
+                  className={`${full.item} py-2 rounded-md text-sm whitespace-nowrap font-medium transition-all duration-200 ${
                     isActive(item.path)
                       ? 'bg-navy-900 text-white'
                       : 'text-white hover:bg-white/15 hover:text-white'
                   }`}
                 >
-                  {item.label}
+                  {t(item.label)}
                 </Link>
               );
             })}
           </div>
 
+          <button
+            type="button"
+            lang={language === 'si' ? 'en' : 'si'}
+            onClick={() => setLanguage(language === 'si' ? 'en' : 'si')}
+            className={`${full.gap} flex-shrink-0 border border-white/60 text-white text-sm font-semibold rounded-md px-2 py-1 hover:bg-white/15 transition-colors`}
+          >
+            {language === 'si' ? 'English' : 'සිංහල'}
+          </button>
+
           {/* Mobile menu button */}
-          <div className="xl:hidden">
+          <div className={`${full.button} ml-3 flex items-center`}>
             <button
+              type="button"
+              aria-label={t(isOpen ? 'Close menu' : 'Open menu')}
+              aria-expanded={isOpen}
               onClick={() => setIsOpen(!isOpen)}
               className="text-white hover:text-brand-100 transition-colors"
             >
@@ -67,7 +86,7 @@ const Navbar = () => {
 
         {/* Mobile Navigation */}
         {isOpen && (
-          <div className="xl:hidden bg-brand-700 border-t border-brand-600">
+          <div className={`${full.button} bg-brand-700 border-t border-brand-600`}>
             <div className="px-2 pt-2 pb-3 space-y-1">
               {navItems.map((item) => {
                 const Icon = item.icon;
@@ -83,7 +102,7 @@ const Navbar = () => {
                     }`}
                   >
                     {Icon && <Icon size={18} />}
-                    <span>{item.label}</span>
+                    <span>{t(item.label)}</span>
                   </Link>
                 );
               })}

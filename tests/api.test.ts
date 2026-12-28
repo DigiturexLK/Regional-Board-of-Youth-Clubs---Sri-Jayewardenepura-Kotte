@@ -28,7 +28,7 @@ const request = (url: string, method = 'GET', body?: unknown, headers: Record<st
     headers: { cookie, ...headers },
     body: body === undefined ? undefined : JSON.stringify(body),
   });
-const newEvent = { title: 'Clean-up', date: '2027-02-10', category: 'Social', clubIds: ['club-01'] };
+const newEvent = { title: 'Clean-up', reason: 'Cleaned the lake side', date: '2027-02-10', category: 'Social', clubIds: ['club-01'] };
 
 it('refuses changes and the event list without a login', async () => {
   expect((await events.GET(request('events'))).status).toBe(401);
@@ -63,6 +63,8 @@ it('records, rejects and deletes events', async () => {
   expect((await events.POST(request('events', 'POST', newEvent))).status).toBe(409);
   for (const bad of [
     { title: ' ' },
+    { reason: ' ' },
+    { reason: undefined },
     { date: '2027-02-30' },
     { category: 'Party' },
     { clubIds: [] },
@@ -171,12 +173,13 @@ it('shows the starting events until the board deletes them', async () => {
   vi.useFakeTimers({ now: new Date('2026-12-26T06:00:00Z'), toFake: ['Date'] });
   expect(await top()).toEqual([
     // Tied clubs are listed by name: Lions, then War Lions.
-    ['club-05', 1, 10],
-    ['club-01', 1, 10],
+    ['club-05', 1, 16],
+    ['club-01', 1, 16],
     ['club-13', 3, 5],
+    ['club-02', 4, 2],
   ]);
   expect((await events.DELETE(request('events?id=start-golden-public-event', 'DELETE'))).status).toBe(200);
-  expect(await top()).toHaveLength(2);
+  expect(await top()).toHaveLength(3);
   vi.useRealTimers();
 });
 

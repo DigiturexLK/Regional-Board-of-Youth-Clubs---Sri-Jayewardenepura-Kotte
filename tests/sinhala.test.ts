@@ -1,0 +1,46 @@
+import { readdirSync, readFileSync } from 'node:fs';
+import { expect, it } from 'vitest';
+import { AWARDS } from '../src/awards';
+import { CALENDAR_EVENTS } from '../src/calendar';
+import { SINHALA } from '../src/sinhala';
+import { RECENT_RESULTS, UPCOMING_MATCHES } from '../src/sportsMatches';
+import { STARTING_EVENTS } from '../shared/startingEvents';
+import { POST_TYPES } from '../shared/posts';
+import { describeRules, fill, formatDate, MONTHS, RULES } from '../shared/rules';
+
+it('keeps every {gap} in the Sinhala text', () => {
+  const gaps = (text: string) => (text.match(/\{\w+\}/g) ?? []).sort();
+  for (const [english, sinhala] of Object.entries(SINHALA)) expect(gaps(sinhala), english).toEqual(gaps(english));
+});
+
+it('writes dates in both languages', () => {
+  expect(formatDate('2027-11-30')).toBe('30 November 2027');
+  expect(formatDate('2027-11-30', (text, values) => fill(SINHALA[text] ?? text, values))).toBe('2027 නොවැම්බර් 30');
+});
+
+it('has Sinhala for the text on the pages', () => {
+  const files = ['src/pages', 'src/components'].flatMap((dir) =>
+    readdirSync(dir).filter((name) => name.endsWith('.tsx')).map((name) => `${dir}/${name}`)
+  );
+  const used = files.flatMap((file) =>
+    [...readFileSync(file, 'utf8').matchAll(/\b(?:t\(|alt: )'([^']+)'/g)].map((match) => match[1])
+  );
+  expect(used.length).toBeGreaterThan(100);
+  const rules: string[] = [];
+  for (const jointEvents of ['full', 'split'] as const) {
+    describeRules({ ...RULES, jointEvents }, (text) => {
+      rules.push(text);
+      return text;
+    });
+  }
+  const data = [
+    ...STARTING_EVENTS.map((e) => e.reason ?? e.title),
+    ...MONTHS,
+    ...AWARDS,
+    ...POST_TYPES,
+    ...CALENDAR_EVENTS.flatMap((e) => [e.title, e.category, e.description, ...(e.when ? [e.when] : [])]),
+    ...[...RECENT_RESULTS, ...UPCOMING_MATCHES].map((m) => m.sport),
+    ...UPCOMING_MATCHES.map((m) => m.venue),
+  ];
+  expect([...used, ...rules, ...data].filter((text) => !(text in SINHALA))).toEqual([]);
+});

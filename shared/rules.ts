@@ -30,26 +30,35 @@ export const RULES: Rules = {
   jointEvents: 'full',
 };
 
-/** 2027-11-30 as "30 November 2027". */
-export const formatDate = (date: string) =>
-  new Date(`${date}T00:00:00Z`).toLocaleDateString('en-GB', {
-    day: 'numeric',
-    month: 'long',
-    year: 'numeric',
-    timeZone: 'UTC',
-  });
+/** Puts values into a text: fill('{n} clubs', { n: 20 }) is "20 clubs". */
+export const fill = (text: string, values: Record<string, string | number> = {}) =>
+  text.replace(/\{(\w+)\}/g, (gap, name: string) => String(values[name] ?? gap));
 
-/** The rules in plain words, built from the values so the two cannot disagree. */
-export function describeRules(rules: Rules): string[] {
+export const MONTHS = [
+  'January', 'February', 'March', 'April', 'May', 'June',
+  'July', 'August', 'September', 'October', 'November', 'December',
+];
+
+/** 2027-11-30 as "30 November 2027". Pass `t` to translate it: browsers often lack Sinhala month names. */
+export function formatDate(date: string, t: typeof fill = fill): string {
+  const [year, month, day] = date.split('-').map(Number);
+  return t('{day} {month} {year}', { day, month: t(MONTHS[month - 1]), year });
+}
+
+/** The rules in plain words, built from the values so the two cannot disagree. Pass `t` to translate them. */
+export function describeRules(rules: Rules, t: typeof fill = fill): string[] {
   return [
-    `A club earns ${rules.marksPerEvent} marks for each event it organizes.`,
-    `A club earns ${rules.marksForTakingPart} marks for taking part in a public event that someone else organizes.`,
-    `For a national or district program, a club earns ${rules.marksPerMember} marks for each of its members who takes part.`,
-    `Only events held from ${formatDate(rules.seasonStart)} to ${formatDate(rules.seasonEnd)} count, and only after they have taken place.`,
-    'Only events recorded by the Regional Board count.',
+    t('A club earns {n} marks for each event it organizes.', { n: rules.marksPerEvent }),
+    t('A club earns {n} marks for taking part in a public event that someone else organizes.', { n: rules.marksForTakingPart }),
+    t('For a national or district program, a club earns {n} marks for each of its members who takes part.', { n: rules.marksPerMember }),
+    t('Only events held from {start} to {end} count, and only after they have taken place.', {
+      start: formatDate(rules.seasonStart, t),
+      end: formatDate(rules.seasonEnd, t),
+    }),
+    t('Only events recorded by the Regional Board count.'),
     rules.jointEvents === 'full'
-      ? 'When clubs organize an event together, each club earns the full marks.'
-      : 'When clubs organize an event together, the marks are shared equally between them.',
-    'If clubs have equal marks, the club with more kinds of event ranks higher. If they are still equal, they share the rank.',
+      ? t('When clubs organize an event together, each club earns the full marks.')
+      : t('When clubs organize an event together, the marks are shared equally between them.'),
+    t('If clubs have equal marks, the club with more kinds of event ranks higher. If they are still equal, they share the rank.'),
   ];
 }

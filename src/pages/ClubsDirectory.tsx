@@ -3,8 +3,10 @@ import { Search, MapPin, Users } from 'lucide-react';
 import AboutYouthClubs from '../components/AboutYouthClubs';
 import { useApi } from '../api';
 import { DEFAULT_CLUBS, type Club } from '../../shared/clubs';
+import { useLanguage } from '../language';
 
 const ClubsDirectory = () => {
+  const { t } = useLanguage();
   const [searchTerm, setSearchTerm] = useState('');
   // Until the saved names arrive, or if they can't, show the default list.
   const clubs = useApi<Club[]>('clubs').data ?? DEFAULT_CLUBS;
@@ -19,12 +21,12 @@ const ClubsDirectory = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="text-center mb-12">
-          <h1 className="text-4xl font-bold text-gray-900 mb-4">Youth Clubs Directory</h1>
+          <h1 className="text-4xl font-bold text-gray-900 mb-4">{t('Youth Clubs Directory')}</h1>
           <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-            The {clubs.length} youth clubs of Sri Jayewardenepura Kotte, one in each area
+            {t('The {n} youth clubs of Sri Jayewardenepura Kotte, one in each area', { n: clubs.length })}
           </p>
           <a href="#about-youth-clubs" className="inline-block mt-4 font-semibold text-brand-600 hover:underline">
-            How youth clubs work and how to join
+            {t('How youth clubs work and how to join')}
           </a>
         </div>
 
@@ -34,8 +36,8 @@ const ClubsDirectory = () => {
             <Search className="absolute left-3 top-3 text-gray-400" size={20} />
             <input
               type="text"
-              aria-label="Search clubs"
-              placeholder="Search by club, area or area number..."
+              aria-label={t('Search clubs')}
+              placeholder={t('Search by club, area or area number...')}
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-500 focus:border-transparent"
@@ -67,8 +69,8 @@ const ClubsDirectory = () => {
         {filteredClubs.length === 0 && (
           <div className="text-center py-12">
             <Users size={48} className="text-gray-400 mx-auto mb-4" />
-            <h3 className="text-xl font-semibold text-gray-600 mb-2">No clubs found</h3>
-            <p className="text-gray-500">Try adjusting your search criteria</p>
+            <h3 className="text-xl font-semibold text-gray-600 mb-2">{t('No clubs found')}</h3>
+            <p className="text-gray-500">{t('Try adjusting your search criteria')}</p>
           </div>
         )}
 

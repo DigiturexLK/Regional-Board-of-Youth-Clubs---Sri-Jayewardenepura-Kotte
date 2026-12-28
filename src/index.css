@@ -1,3 +1,8 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* Sinhala letters are taller than Latin ones, so large headings need more room between lines. */
+html[lang='si'] :is(h1, h2, h3) {
+  line-height: 1.4;
+}

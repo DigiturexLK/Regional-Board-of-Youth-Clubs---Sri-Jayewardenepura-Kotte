@@ -4,7 +4,7 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['Poppins', 'system-ui', 'sans-serif'],
+        sans: ['Poppins', '"Noto Sans Sinhala"', 'system-ui', 'sans-serif'],
       },
       // Based on the National Youth Services Council site (nysc.lk).
       colors: {
