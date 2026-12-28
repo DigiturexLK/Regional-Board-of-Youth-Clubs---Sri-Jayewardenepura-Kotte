@@ -1,3 +1,4 @@
+import type { Claim } from '../shared/badges.js';
 import { DEFAULT_CLUBS, type Club } from '../shared/clubs.js';
 import type { ClubEvent } from '../shared/leaderboard.js';
 import { SAMPLE_POSTS, type Post } from '../shared/posts.js';
@@ -32,6 +33,11 @@ export async function loadEvents(): Promise<ClubEvent[]> {
 export async function deleteEvent(id: string): Promise<void> {
   if (STARTING_EVENTS.some((e) => e.id === id)) await getStore().put('events', id, null);
   else await getStore().remove('events', id);
+}
+
+/** Badge claims, newest first. They hold personal details: only for board members. */
+export async function loadClaims(): Promise<Claim[]> {
+  return Object.values(await saved<Claim>('claims')).sort((a, b) => b.date.localeCompare(a.date) || a.name.localeCompare(b.name));
 }
 
 /** Newest first, with the samples last. */

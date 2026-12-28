@@ -1,13 +1,16 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 
-/** Named collections of JSON records, plus an expiring counter. */
+/** Named collections of JSON records, plus counters. */
 export interface Store {
   all<T>(collection: string): Promise<Record<string, T>>;
   get<T>(collection: string, id: string): Promise<T | null>;
   put(collection: string, id: string, value: unknown): Promise<void>;
   remove(collection: string, id: string): Promise<void>;
+  /** Counts within a time limit, then starts again. */
   increment(key: string, ttlSeconds: number): Promise<number>;
+  /** 1, 2, 3 and so on. Never gives the same number twice. */
+  next(counter: string): Promise<number>;
 }
 
 export class StoreNotConfigured extends Error {}
@@ -53,6 +56,10 @@ export function redisStore(url: string, token: string): Store {
         ['SET', PREFIX + key, 0, 'EX', ttlSeconds, 'NX'],
         ['INCR', PREFIX + key]
       );
+      return Number(count);
+    },
+    async next(counter) {
+      const [count] = await run(['HINCRBY', `${PREFIX}counters`, counter, 1]);
       return Number(count);
     },
   };
@@ -108,6 +115,15 @@ export function fileStore(file: string): Store {
       entry.count++;
       counters.set(key, entry);
       return entry.count;
+    },
+    async next(counter) {
+      let count = 0;
+      await change((data) => {
+        const counters = (data.counters ??= {});
+        count = Number(counters[counter] ?? 0) + 1;
+        counters[counter] = count;
+      });
+      return count;
     },
   };
 }
