@@ -7,6 +7,7 @@ import { RULES } from '../../shared/rules';
 import {
   CULTURAL_RESULTS,
   CULTURAL_UPCOMING,
+  FIRST_CLUBS,
   RECENT_RESULTS,
   UPCOMING_MATCHES,
   type Match,
@@ -17,7 +18,6 @@ import { useLanguage } from '../language';
 
 const SPORTS = ['Cricket', 'Football', 'Volleyball', 'Basketball', 'Athletics', 'Swimming'];
 const CULTURAL = ['Dancing', 'Singing', 'Debating'];
-const CLUBS_SHOWN = 6;
 
 const selectClass =
   'w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-500 focus:border-transparent';
@@ -136,7 +136,7 @@ const Competition = ({ clubs, contests, results, upcoming, labels }: Competition
             <p className="text-brand-100 mt-2">{t('All clubs are level until the first real results.')}</p>
           </div>
           <ul className="divide-y divide-gray-100">
-            {(showAll ? clubs : clubs.slice(0, CLUBS_SHOWN)).map((club) => (
+            {(showAll ? clubs : clubs.slice(0, FIRST_CLUBS.length)).map((club) => (
               <li key={club.id} className="flex items-center justify-between gap-4 p-4">
                 <div className="flex items-center gap-4 min-w-0">
                   <ClubBadge club={club} />
@@ -224,7 +224,11 @@ const Results = () => {
   const [params, setParams] = useSearchParams();
   const tab = params.get('tab') === 'cultural' ? 'cultural' : 'sports';
   // Until the saved names arrive, or if they can't, show the default list.
-  const clubs = useApi<Club[]>('clubs').data ?? DEFAULT_CLUBS;
+  const allClubs = useApi<Club[]>('clubs').data ?? DEFAULT_CLUBS;
+  const clubs = [
+    ...FIRST_CLUBS.flatMap((id) => allClubs.filter((club) => club.id === id)),
+    ...allClubs.filter((club) => !FIRST_CLUBS.includes(club.id)),
+  ];
 
   return (
     <div className="min-h-screen bg-gray-50 py-8">
