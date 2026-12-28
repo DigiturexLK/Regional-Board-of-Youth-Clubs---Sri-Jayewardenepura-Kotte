@@ -118,8 +118,9 @@ it('shows the starting events until the board deletes them', async () => {
   };
   vi.useFakeTimers({ now: new Date('2026-12-26T06:00:00Z'), toFake: ['Date'] });
   expect(await top()).toEqual([
-    ['club-01', 1, 10],
+    // Tied clubs are listed by name: Lions, then War Lions.
     ['club-05', 1, 10],
+    ['club-01', 1, 10],
     ['club-13', 3, 5],
   ]);
   expect((await events.DELETE(request('events?id=start-golden-public-event', 'DELETE'))).status).toBe(200);
