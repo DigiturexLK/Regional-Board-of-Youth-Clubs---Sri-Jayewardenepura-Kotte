@@ -28,22 +28,22 @@ const Announcements = () => {
   const announcements: Announcement[] = [
     {
       id: 7,
-      title: 'Youth Club Award Ceremony - December 2027',
+      title: 'Youth Club Award Ceremony - October 2027',
       category: 'Events',
       priority: 'Important',
       date: '2026-12-28',
-      summary: 'The yearly award ceremony for the youth clubs of Sri Jayewardenepura Kotte, organized by the Regional Board, will be held in the second week of December 2027.',
-      content: 'The ceremony follows the end of the youth club competition on 30 November 2027. The exact date and place will be announced later.',
+      summary: 'The yearly award ceremony for the youth clubs of Sri Jayewardenepura Kotte, organized by the Regional Board, will be held in the second week of October 2027.',
+      content: 'The ceremony follows the end of the youth club competition on 30 September 2027. The exact date and place will be announced later.',
       awards: AWARDS,
       hasAttachment: false
     },
     {
       id: 1,
-      title: 'Annual Sports Meet - September 2027',
+      title: 'Annual Sports Meet - August 2027',
       category: 'Sports',
       priority: 'Important',
       date: '2026-12-23',
-      summary: 'The annual sports meet between the youth clubs will be held in September 2027, organized by the Regional Board.',
+      summary: 'The annual sports meet between the youth clubs will be held in August 2027, organized by the Regional Board.',
       content: 'The exact date, the place and how to register will be announced later.',
       hasAttachment: false
     },

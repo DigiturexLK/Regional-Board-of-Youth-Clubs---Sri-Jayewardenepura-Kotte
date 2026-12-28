@@ -1,7 +1,9 @@
 import React, { useState } from 'react';
 import { Search, MapPin, Users } from 'lucide-react';
 import AboutYouthClubs from '../components/AboutYouthClubs';
+import WinnerStars from '../components/WinnerStars';
 import { useApi } from '../api';
+import { MEET_WINS } from '../../shared/annualMeet';
 import { DEFAULT_CLUBS, type Club } from '../../shared/clubs';
 import { useLanguage } from '../language';
 
@@ -55,8 +57,11 @@ const ClubsDirectory = () => {
               {club.logo && (
                 <img src={club.logo} alt="" width={64} height={64} className="w-16 h-16 flex-shrink-0 rounded-lg" />
               )}
-              <div>
-                <h3 className="text-xl font-bold text-gray-900 mb-2">{club.name}</h3>
+              <div className="relative flex-1 min-w-0">
+                <div className="flex items-center gap-1 mb-2">
+                  <h3 className="text-xl font-bold text-gray-900">{club.name}</h3>
+                  <WinnerStars years={MEET_WINS.filter((win) => win.clubId === club.id).map((win) => win.year)} />
+                </div>
                 <p className="flex items-center gap-2 text-sm text-gray-600">
                   <MapPin size={16} className="text-gray-400 flex-shrink-0" aria-hidden="true" />
                   {club.location}

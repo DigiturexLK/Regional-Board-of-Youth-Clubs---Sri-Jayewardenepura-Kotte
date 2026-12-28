@@ -17,13 +17,13 @@ const HomePage = () => {
 
   const recentAnnouncements = [
     {
-      title: 'Youth Club Award Ceremony - December 2027',
+      title: 'Youth Club Award Ceremony - October 2027',
       date: '2026-12-28',
       type: 'Events',
       urgent: false
     },
     {
-      title: 'Annual Sports Meet - September 2027',
+      title: 'Annual Sports Meet - August 2027',
       date: '2026-12-23',
       type: 'Sports',
       urgent: false
@@ -83,7 +83,7 @@ const HomePage = () => {
                     </div>
                     <h3 className="text-2xl font-bold text-navy-900 mb-2">{t('Annual Sports Meet 2027')}</h3>
                     <p className="text-gray-600 mb-4">{t('Join us for the biggest youth sports event of the year!')}</p>
-                    <div className="text-sm text-brand-600 font-semibold">{t('September 2027')}</div>
+                    <div className="text-sm text-brand-600 font-semibold">{t('August 2027')}</div>
                   </div>
                 </div>
               </div>

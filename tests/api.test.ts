@@ -140,6 +140,12 @@ it('renames a club everywhere and refuses duplicate names', async () => {
   expect(standings.map((s) => s.name)).toContain('Rajagiriya Youth Club');
 });
 
+it('keeps reasons and event counts out of the public leaderboard', async () => {
+  const body = await (await leaderboard.GET(request('leaderboard', 'GET', undefined, { cookie: '' }))).text();
+  expect(body).toContain('"marks"');
+  expect(body).not.toMatch(/"(entries|reason|events|categories)"|Dansala/);
+});
+
 it('limits login attempts per address', async () => {
   const attempt = () =>
     session.POST(request('session', 'POST', { password: 'wrong' }, { 'x-forwarded-for': '192.0.2.1' }));

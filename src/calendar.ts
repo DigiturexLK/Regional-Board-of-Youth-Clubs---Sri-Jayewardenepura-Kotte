@@ -34,14 +34,20 @@ export const CALENDAR_EVENTS: CalendarEvent[] = [
   {
     title: 'Annual Sports Meet',
     category: 'Sports',
-    month: 9,
+    month: 8,
     description: 'The yearly sports meet between the youth clubs.',
   },
   {
     title: 'Youth Club Award Ceremony',
     category: 'Awards',
+    month: 10,
+    when: 'Second week of October 2027',
+    description: 'The yearly award ceremony for the youth clubs, after the leaderboard closes on 30 September.',
+  },
+  {
+    title: 'Christmas Event',
+    category: 'Religious',
     month: 12,
-    when: 'Second week of December 2027',
-    description: 'The yearly award ceremony for the youth clubs, after the leaderboard closes on 30 November.',
+    description: 'The youth clubs of Kotte celebrate Christmas together.',
   },
 ];

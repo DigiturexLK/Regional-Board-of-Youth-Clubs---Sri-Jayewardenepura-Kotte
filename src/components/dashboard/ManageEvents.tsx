@@ -144,7 +144,7 @@ const ManageEvents = ({ clubs, events, onChanged }: Props) => {
           </label>
         </div>
         <label className="block text-sm font-medium text-gray-700">
-          Reason for the marks (visitors see this on the leaderboard)
+          Reason for the marks (only board members see this)
           <input
             value={form.reason}
             onChange={(e) => setForm({ ...form, reason: e.target.value })}

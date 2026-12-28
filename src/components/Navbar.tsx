@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, X, Trophy, Medal, Users, Calendar, FileText, Image, Phone, Settings, PenLine } from 'lucide-react';
+import { Menu, X, Trophy, Medal, Users, Calendar, FileText, Image, PenLine } from 'lucide-react';
 import { useLanguage } from '../language';
 
 const Navbar = () => {
@@ -17,8 +17,6 @@ const Navbar = () => {
     { path: '/events', label: 'Events', icon: Calendar },
     { path: '/gallery', label: 'Gallery', icon: Image },
     { path: '/blogs', label: 'Blogs', icon: PenLine },
-    { path: '/contact', label: 'Contact', icon: Phone },
-    { path: '/dashboard', label: 'Dashboard', icon: Settings },
   ];
 
   // Sinhala labels are longer, so the full menu needs a wider screen.

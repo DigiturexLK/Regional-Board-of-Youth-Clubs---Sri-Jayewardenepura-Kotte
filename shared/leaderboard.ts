@@ -4,7 +4,7 @@ import type { EventCategory, Rules } from './rules.js';
 export interface ClubEvent {
   id: string;
   title: string;
-  /** Why the clubs earned these marks. Visitors see it on the leaderboard. */
+  /** Why the clubs earned these marks. Only the board sees it. */
   reason?: string;
   /** YYYY-MM-DD */
   date: string;
@@ -49,6 +49,18 @@ export interface Leaderboard {
   /** Set once the season is over. More than one name means a tie. */
   winners: string[];
 }
+
+/** What visitors get: no reasons or event counts, which are for the board. */
+export interface PublicLeaderboard extends Omit<Leaderboard, 'standings'> {
+  standings: Omit<Standing, 'events' | 'categories' | 'entries'>[];
+}
+
+export const forVisitors = (board: Leaderboard): PublicLeaderboard => ({
+  ...board,
+  standings: board.standings.map(({ rank, clubId, name, location, logo, marks }) => ({
+    rank, clubId, name, location, logo, marks,
+  })),
+});
 
 /** Today's date in Sri Lanka as YYYY-MM-DD. */
 export function todayInSriLanka(now = new Date()): string {

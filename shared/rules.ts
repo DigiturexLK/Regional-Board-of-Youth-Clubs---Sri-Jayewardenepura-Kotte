@@ -26,7 +26,7 @@ export const RULES: Rules = {
   marksForTakingPart: 5,
   marksPerMember: 2,
   seasonStart: '2026-12-01',
-  seasonEnd: '2027-11-30',
+  seasonEnd: '2027-09-30',
   jointEvents: 'full',
 };
 
@@ -39,7 +39,7 @@ export const MONTHS = [
   'July', 'August', 'September', 'October', 'November', 'December',
 ];
 
-/** 2027-11-30 as "30 November 2027". Pass `t` to translate it: browsers often lack Sinhala month names. */
+/** 2027-09-30 as "30 September 2027". Pass `t` to translate it: browsers often lack Sinhala month names. */
 export function formatDate(date: string, t: typeof fill = fill): string {
   const [year, month, day] = date.split('-').map(Number);
   return t('{day} {month} {year}', { day, month: t(MONTHS[month - 1]), year });
