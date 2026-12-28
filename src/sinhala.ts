@@ -137,6 +137,17 @@ export const SINHALA: Record<string, string> = {
   Club: 'සමාජය',
   Marks: 'ලකුණු',
   Rules: 'නීති',
+  Reasons: 'හේතු',
+  'Reasons for the marks of {club}': '{club} ලකුණු ලැබීමට හේතු',
+  'Organized the event': 'උත්සවය සංවිධානය කළා',
+  'Took part in a public event': 'පොදු උත්සවයකට සහභාගී වුණා',
+  '1 member took part': 'එක් සාමාජිකයෙක් සහභාගී වුණා',
+  '{n} members took part': 'සාමාජිකයින් {n} දෙනෙක් සහභාගී වුණා',
+  'Poya Day event at their temple': 'ඔවුන්ගේ පන්සලේ පැවැත්වූ පොහොය දින උත්සවය',
+  'Poya Day Dansala program': 'පොහොය දින දන්සල් වැඩසටහන',
+  'Contribution to the school bag donation program in Ethul Kotte':
+    'ඇතුල් කෝට්ටේ පාසල් බෑග් පරිත්‍යාග වැඩසටහනට දායක වීම',
+  'Took part in the national youth Christmas event': 'ජාතික තරුණ නත්තල් උත්සවයට සහභාගී වීම',
   'A club earns {n} marks for each event it organizes.': 'සංවිධානය කරන සෑම උත්සවයකටම සමාජයකට ලකුණු {n}ක් හිමිවේ.',
   'A club earns {n} marks for taking part in a public event that someone else organizes.':
     'වෙනත් අයෙකු සංවිධානය කරන පොදු උත්සවයකට සහභාගී වීම සඳහා සමාජයකට ලකුණු {n}ක් හිමිවේ.',

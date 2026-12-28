@@ -1,6 +1,7 @@
-import { Trophy, Medal, ScrollText } from 'lucide-react';
+import { Fragment, useState } from 'react';
+import { ChevronDown, Trophy, Medal, ScrollText } from 'lucide-react';
 import { useApi } from '../api';
-import type { Leaderboard as LeaderboardData } from '../../shared/leaderboard';
+import type { Leaderboard as LeaderboardData, MarkEntry } from '../../shared/leaderboard';
 import { describeRules, fill, formatDate } from '../../shared/rules';
 import { useLanguage } from '../language';
 
@@ -21,9 +22,16 @@ function statusText({ status, rules, winners }: LeaderboardData, t: typeof fill)
     : t('The competition ended in a tie between {clubs}.', { clubs: winners.join(t(' and ')) });
 }
 
+function roleText({ role, members }: MarkEntry, t: typeof fill): string {
+  if (role === 'organized') return t('Organized the event');
+  if (role === 'tookPart') return t('Took part in a public event');
+  return members === 1 ? t('1 member took part') : t('{n} members took part', { n: members });
+}
+
 const Leaderboard = () => {
   const { t } = useLanguage();
   const { data, error } = useApi<LeaderboardData>('leaderboard');
+  const [openClub, setOpenClub] = useState('');
 
   return (
     <div className="min-h-screen bg-gray-50 py-8">
@@ -64,31 +72,63 @@ const Leaderboard = () => {
                 <tbody>
                   {data.standings.map((club) => {
                     const medal = club.marks > 0 ? medalColors[club.rank] : undefined;
+                    const open = openClub === club.clubId;
                     return (
-                      <tr key={club.clubId} className={`border-t border-gray-100 ${medal ? 'bg-yellow-50' : ''}`}>
-                        <td className="px-2 sm:px-4 py-3">
-                          <span
-                            className={`inline-flex w-8 h-8 rounded-full items-center justify-center font-bold ${
-                              medal ? `${medal} text-white` : 'bg-gray-100 text-gray-700'
-                            }`}
-                          >
-                            {club.marks > 0 ? club.rank : '–'}
-                          </span>
-                        </td>
-                        <td className="px-2 py-3">
-                          <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-3">
-                            {club.logo && (
-                              <img src={club.logo} alt="" width={40} height={40} className="w-10 h-10 flex-shrink-0 rounded-lg" />
-                            )}
-                            <div>
-                              <div className="font-semibold text-gray-900 text-sm sm:text-base [overflow-wrap:anywhere]">{club.name}</div>
-                              <div className="text-xs sm:text-sm text-gray-600">{club.location}</div>
+                      <Fragment key={club.clubId}>
+                        <tr className={`border-t border-gray-100 ${medal ? 'bg-yellow-50' : ''}`}>
+                          <td className="px-2 sm:px-4 py-3">
+                            <span
+                              className={`inline-flex w-8 h-8 rounded-full items-center justify-center font-bold ${
+                                medal ? `${medal} text-white` : 'bg-gray-100 text-gray-700'
+                              }`}
+                            >
+                              {club.marks > 0 ? club.rank : '–'}
+                            </span>
+                          </td>
+                          <td className="px-2 py-3">
+                            <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-3">
+                              {club.logo && (
+                                <img src={club.logo} alt="" width={40} height={40} className="w-10 h-10 flex-shrink-0 rounded-lg" />
+                              )}
+                              <div>
+                                <div className="font-semibold text-gray-900 text-sm sm:text-base [overflow-wrap:anywhere]">{club.name}</div>
+                                <div className="text-xs sm:text-sm text-gray-600">{club.location}</div>
+                                {club.entries.length > 0 && (
+                                  <button
+                                    type="button"
+                                    aria-expanded={open}
+                                    aria-label={t('Reasons for the marks of {club}', { club: club.name })}
+                                    onClick={() => setOpenClub(open ? '' : club.clubId)}
+                                    className="mt-1 inline-flex items-center gap-1 py-1 text-sm font-medium text-brand-700 hover:underline"
+                                  >
+                                    {t('Reasons')}
+                                    <ChevronDown size={16} aria-hidden="true" className={open ? 'rotate-180' : ''} />
+                                  </button>
+                                )}
+                              </div>
                             </div>
-                          </div>
-                        </td>
-                        <td className="px-2 py-3 text-right text-gray-700">{club.events}</td>
-                        <td className="px-2 sm:px-4 py-3 text-right text-lg font-bold text-navy-900">{club.marks}</td>
-                      </tr>
+                          </td>
+                          <td className="px-2 py-3 text-right text-gray-700">{club.events}</td>
+                          <td className="px-2 sm:px-4 py-3 text-right text-lg font-bold text-navy-900">{club.marks}</td>
+                        </tr>
+                        {open && (
+                          <tr className={medal ? 'bg-yellow-50' : ''}>
+                            <td colSpan={4} className="px-2 sm:px-4 pb-4">
+                              <ul className="bg-white border border-gray-200 rounded-lg divide-y divide-gray-100">
+                                {club.entries.map((entry) => (
+                                  <li key={entry.eventId} className="flex items-start justify-between gap-4 p-3">
+                                    <div>
+                                      <p className="text-gray-900 [overflow-wrap:anywhere]">{t(entry.reason)}</p>
+                                      <p className="text-sm text-gray-600">{roleText(entry, t)}</p>
+                                    </div>
+                                    <span className="font-bold text-navy-900">+{entry.marks}</span>
+                                  </li>
+                                ))}
+                              </ul>
+                            </td>
+                          </tr>
+                        )}
+                      </Fragment>
                     );
                   })}
                 </tbody>

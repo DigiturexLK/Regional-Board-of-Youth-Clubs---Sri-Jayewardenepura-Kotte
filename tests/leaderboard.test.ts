@@ -52,6 +52,16 @@ describe('buildLeaderboard', () => {
     const program = { ...event('2027-02-01', []), memberCounts: { a: 5, b: 1 } };
     expect(marks([program, event('2027-02-02', ['b'])])).toEqual({ a: 10, b: 12, c: 0 });
   });
+  it('lists the reason for all the marks', () => {
+    const program = { ...event('2027-02-01', []), reason: 'Youth camp', memberCounts: { a: 3 } };
+    const { marks: total, entries } = board([program, event('2027-02-02', ['a']), event('2027-09-01', ['a'])]).standings[0];
+    expect(entries).toMatchObject([
+      { reason: 'Youth camp', role: 'members', members: 3, marks: 6 },
+      // Without a reason, the event's name is shown.
+      { reason: 'Event', role: 'organized', marks: 10 },
+    ]);
+    expect(total).toBe(16);
+  });
   it('gives full or split marks for joint events', () => {
     const events = [event('2027-02-01', ['a', 'b'])];
     expect(marks(events)).toMatchObject({ a: 10, b: 10 });

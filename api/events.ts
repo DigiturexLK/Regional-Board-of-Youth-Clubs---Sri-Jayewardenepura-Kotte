@@ -39,6 +39,7 @@ export const POST = handle(async (request) => {
   requireBoardMember(request);
   const body = await readJson(request);
   const title = text(body.title, 'Event name');
+  const reason = text(body.reason, 'Reason for the marks');
   const date = validDate(body.date);
   const category = EVENT_CATEGORIES.find((c) => c === body.category);
   if (!category) throw new HttpError(400, 'Choose a kind of event.');
@@ -68,7 +69,7 @@ export const POST = handle(async (request) => {
   );
   if (duplicate) throw new HttpError(409, 'An event with that name and date is already recorded.');
 
-  const event: ClubEvent = { id: randomUUID(), title, date, category, clubIds, participantIds, ...(isProgram && { memberCounts }) };
+  const event: ClubEvent = { id: randomUUID(), title, reason, date, category, clubIds, participantIds, ...(isProgram && { memberCounts }) };
   await getStore().put('events', event.id, event);
   return json(event, { status: 201 });
 });

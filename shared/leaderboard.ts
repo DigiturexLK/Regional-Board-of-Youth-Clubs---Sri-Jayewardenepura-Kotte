@@ -4,6 +4,8 @@ import type { EventCategory, Rules } from './rules.js';
 export interface ClubEvent {
   id: string;
   title: string;
+  /** Why the clubs earned these marks. Visitors see it on the leaderboard. */
+  reason?: string;
   /** YYYY-MM-DD */
   date: string;
   category: EventCategory;
@@ -13,6 +15,16 @@ export interface ClubEvent {
   participantIds?: string[];
   /** For a national or district program: how many members of each club took part. */
   memberCounts?: Record<string, number>;
+}
+
+/** One reason a club has marks. */
+export interface MarkEntry {
+  eventId: string;
+  reason: string;
+  role: 'organized' | 'tookPart' | 'members';
+  /** How many members took part, for the role 'members'. */
+  members: number;
+  marks: number;
 }
 
 export interface Standing {
@@ -26,6 +38,8 @@ export interface Standing {
   events: number;
   /** Different kinds of event among those that earned marks. */
   categories: number;
+  /** Where the marks came from, in the order of the events given. */
+  entries: MarkEntry[];
 }
 
 export interface Leaderboard {
@@ -41,13 +55,17 @@ export function todayInSriLanka(now = new Date()): string {
   return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Colombo' }).format(now);
 }
 
-/** Marks an event is worth to a club. */
-function marksFor(clubId: string, event: ClubEvent, rules: Rules): number {
+const round = (marks: number) => Math.round(marks * 100) / 100;
+
+/** What a club did at an event and the marks for it. */
+function earned(clubId: string, event: ClubEvent, rules: Rules): Pick<MarkEntry, 'role' | 'members' | 'marks'> {
   if (event.clubIds.includes(clubId)) {
-    return rules.jointEvents === 'split' ? rules.marksPerEvent / event.clubIds.length : rules.marksPerEvent;
+    const marks = rules.jointEvents === 'split' ? rules.marksPerEvent / event.clubIds.length : rules.marksPerEvent;
+    return { role: 'organized', members: 0, marks };
   }
-  if (event.participantIds?.includes(clubId)) return rules.marksForTakingPart;
-  return (event.memberCounts?.[clubId] ?? 0) * rules.marksPerMember;
+  if (event.participantIds?.includes(clubId)) return { role: 'tookPart', members: 0, marks: rules.marksForTakingPart };
+  const members = event.memberCounts?.[clubId] ?? 0;
+  return { role: 'members', members, marks: members * rules.marksPerMember };
 }
 
 export function buildLeaderboard(
@@ -62,15 +80,15 @@ export function buildLeaderboard(
 
   const rows = clubs.map((club) => {
     const categories = new Set<EventCategory>();
+    const entries: MarkEntry[] = [];
     let marks = 0;
-    let scored = 0;
 
     for (const event of counted) {
-      const worth = marksFor(club.id, event, rules);
-      if (worth === 0) continue;
+      const worth = earned(club.id, event, rules);
+      if (worth.marks === 0) continue;
       categories.add(event.category);
-      scored++;
-      marks += worth;
+      marks += worth.marks;
+      entries.push({ eventId: event.id, reason: event.reason || event.title, ...worth, marks: round(worth.marks) });
     }
 
     return {
@@ -78,9 +96,10 @@ export function buildLeaderboard(
       name: club.name,
       location: club.location,
       logo: club.logo,
-      marks: Math.round(marks * 100) / 100,
-      events: scored,
+      marks: round(marks),
+      events: entries.length,
       categories: categories.size,
+      entries,
     };
   });
 

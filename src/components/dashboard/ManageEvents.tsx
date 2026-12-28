@@ -10,6 +10,7 @@ const inputClass =
 
 const emptyForm = {
   title: '',
+  reason: '',
   date: '',
   category: EVENT_CATEGORIES[0] as string,
   isProgram: false,
@@ -51,11 +52,11 @@ const ManageEvents = ({ clubs, events, onChanged }: Props) => {
 
   const add = async (e: React.FormEvent) => {
     e.preventDefault();
-    const { title, date, category, isProgram, clubIds, participantIds } = form;
+    const { title, reason, date, category, isProgram, clubIds, participantIds } = form;
     const details = isProgram
       ? { memberCounts: Object.fromEntries(memberEntries.map(([id, count]) => [id, Number(count)])) }
       : { clubIds, participantIds };
-    if (await run(() => api('events', 'POST', { title, date, category, ...details }))) setForm(emptyForm);
+    if (await run(() => api('events', 'POST', { title, reason, date, category, ...details }))) setForm(emptyForm);
   };
 
   const remove = (event: ClubEvent) => {
@@ -142,6 +143,17 @@ const ManageEvents = ({ clubs, events, onChanged }: Props) => {
             </select>
           </label>
         </div>
+        <label className="block text-sm font-medium text-gray-700">
+          Reason for the marks (visitors see this on the leaderboard)
+          <input
+            value={form.reason}
+            onChange={(e) => setForm({ ...form, reason: e.target.value })}
+            maxLength={120}
+            placeholder="For example: Organized a Dansala at the temple on Poya Day"
+            required
+            className={inputClass}
+          />
+        </label>
         <fieldset>
           <legend className="text-sm font-medium text-gray-700 mb-2">
             {form.isProgram
@@ -195,6 +207,7 @@ const ManageEvents = ({ clubs, events, onChanged }: Props) => {
           <div key={event.id} className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
             <div>
               <p className="font-medium text-gray-900">{event.title}</p>
+              {event.reason && <p className="text-sm text-gray-700">Reason: {event.reason}</p>}
               <p className="text-sm text-gray-600">
                 {event.date} · {event.category} · {describeClubs(event)}
               </p>

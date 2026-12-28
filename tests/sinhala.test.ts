@@ -4,6 +4,7 @@ import { AWARDS } from '../src/awards';
 import { CALENDAR_EVENTS } from '../src/calendar';
 import { SINHALA } from '../src/sinhala';
 import { RECENT_RESULTS, UPCOMING_MATCHES } from '../src/sportsMatches';
+import { STARTING_EVENTS } from '../shared/startingEvents';
 import { POST_TYPES } from '../shared/posts';
 import { describeRules, fill, formatDate, MONTHS, RULES } from '../shared/rules';
 
@@ -33,6 +34,7 @@ it('has Sinhala for the text on the pages', () => {
     });
   }
   const data = [
+    ...STARTING_EVENTS.map((e) => e.reason ?? e.title),
     ...MONTHS,
     ...AWARDS,
     ...POST_TYPES,
