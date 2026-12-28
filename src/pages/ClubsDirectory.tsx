@@ -51,7 +51,7 @@ const ClubsDirectory = () => {
               className="bg-white rounded-lg shadow-md hover:shadow-lg transition-shadow duration-200 p-6 flex items-center gap-4"
             >
               {club.logo && (
-                <img src={club.logo} alt="" width={64} height={64} className="w-16 h-16 flex-shrink-0" />
+                <img src={club.logo} alt="" width={64} height={64} className="w-16 h-16 flex-shrink-0 rounded-lg" />
               )}
               <div>
                 <h3 className="text-xl font-bold text-gray-900 mb-2">{club.name}</h3>
