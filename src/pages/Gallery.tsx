@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { X } from 'lucide-react';
+import { useLanguage } from '../language';
 
 interface Photo {
   /** A picture in public/ or a full address. */
@@ -27,6 +28,7 @@ const PHOTOS: Photo[] = [
 const SIZES = { big: 'col-span-2 row-span-2', wide: 'col-span-2', tall: 'row-span-2' };
 
 const Gallery = () => {
+  const { t } = useLanguage();
   const [open, setOpen] = useState<Photo | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
 
@@ -37,7 +39,7 @@ const Gallery = () => {
   return (
     <div className="min-h-screen bg-gray-50 py-8">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h1 className="text-4xl font-bold text-gray-900 text-center mb-8">Gallery</h1>
+        <h1 className="text-4xl font-bold text-gray-900 text-center mb-8">{t('Gallery')}</h1>
 
         <div className="grid grid-cols-2 md:grid-cols-4 grid-flow-dense auto-rows-[10rem] md:auto-rows-[13rem] lg:auto-rows-[17rem] gap-2 sm:gap-4">
           {PHOTOS.map((photo) => (
@@ -49,7 +51,7 @@ const Gallery = () => {
             >
               <img
                 src={photo.src}
-                alt={photo.alt}
+                alt={t(photo.alt)}
                 className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
               />
             </button>
@@ -60,15 +62,15 @@ const Gallery = () => {
       {open && (
         <dialog
           ref={dialog}
-          aria-label="Photo"
+          aria-label={t('Photo')}
           onClose={() => setOpen(null)}
           onClick={() => dialog.current?.close()}
           className="bg-transparent p-0 m-auto max-w-[95vw] max-h-[90vh] backdrop:bg-black/80"
         >
-          <img src={open.src} alt={open.alt} className="max-w-[95vw] max-h-[90vh] rounded-lg" />
+          <img src={open.src} alt={t(open.alt)} className="max-w-[95vw] max-h-[90vh] rounded-lg" />
           <button
             type="button"
-            aria-label="Close"
+            aria-label={t('Close photo')}
             className="absolute top-2 right-2 p-2 rounded-full bg-black/60 text-white hover:bg-black/80"
           >
             <X size={24} aria-hidden="true" />

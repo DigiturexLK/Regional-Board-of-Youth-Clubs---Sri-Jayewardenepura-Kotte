@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Award, FileText, Calendar, Download, AlertCircle, Info, Star, Filter } from 'lucide-react';
 import { AWARDS } from '../awards';
+import { useLanguage } from '../language';
 
 interface Announcement {
   id: number;
@@ -17,6 +18,7 @@ interface Announcement {
 }
 
 const Announcements = () => {
+  const { t } = useLanguage();
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [selectedPriority, setSelectedPriority] = useState('All');
 
@@ -136,9 +138,9 @@ const Announcements = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="text-center mb-12">
-          <h1 className="text-4xl font-bold text-gray-900 mb-4">Official Announcements</h1>
+          <h1 className="text-4xl font-bold text-gray-900 mb-4">{t('Official Announcements')}</h1>
           <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-            Stay updated with the latest memos, circulars, and important notices from the board
+            {t('Stay updated with the latest memos, circulars, and important notices from the board')}
           </p>
         </div>
 
@@ -146,30 +148,30 @@ const Announcements = () => {
         <div className="bg-white rounded-lg shadow-md p-6 mb-8">
           <div className="flex items-center space-x-4 mb-4">
             <Filter size={20} className="text-gray-500" />
-            <h3 className="text-lg font-semibold text-gray-900">Filter Announcements</h3>
+            <h3 className="text-lg font-semibold text-gray-900">{t('Filter Announcements')}</h3>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">Category</label>
+              <label className="block text-sm font-medium text-gray-700 mb-2">{t('Category')}</label>
               <select
                 value={selectedCategory}
                 onChange={(e) => setSelectedCategory(e.target.value)}
                 className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-500 focus:border-transparent"
               >
                 {categories.map(category => (
-                  <option key={category} value={category}>{category}</option>
+                  <option key={category} value={category}>{t(category)}</option>
                 ))}
               </select>
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">Priority</label>
+              <label className="block text-sm font-medium text-gray-700 mb-2">{t('Priority')}</label>
               <select
                 value={selectedPriority}
                 onChange={(e) => setSelectedPriority(e.target.value)}
                 className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-500 focus:border-transparent"
               >
                 {priorities.map(priority => (
-                  <option key={priority} value={priority}>{priority}</option>
+                  <option key={priority} value={priority}>{t(priority)}</option>
                 ))}
               </select>
             </div>
@@ -186,30 +188,30 @@ const Announcements = () => {
                   <div className="flex-1">
                     <div className="flex flex-wrap items-center gap-2 sm:gap-3 mb-3">
                       <span className={`px-3 py-1 rounded-full text-xs font-semibold ${getCategoryColor(announcement.category)}`}>
-                        {announcement.category}
+                        {t(announcement.category)}
                       </span>
                       <span className={`px-3 py-1 rounded-full text-xs font-semibold border ${getPriorityColor(announcement.priority)}`}>
                         {announcement.priority === 'Urgent' && <AlertCircle size={12} className="inline mr-1" />}
                         {announcement.priority === 'Important' && <Star size={12} className="inline mr-1" />}
                         {announcement.priority === 'Normal' && <Info size={12} className="inline mr-1" />}
-                        {announcement.priority}
+                        {t(announcement.priority)}
                       </span>
                       <div className="flex items-center space-x-1 text-sm text-gray-500">
                         <Calendar size={14} />
                         <span>{announcement.date}</span>
                       </div>
                     </div>
-                    <h2 className="text-xl font-bold text-gray-900 mb-2">{announcement.title}</h2>
-                    <p className="text-gray-600">{announcement.summary}</p>
+                    <h2 className="text-xl font-bold text-gray-900 mb-2">{t(announcement.title)}</h2>
+                    <p className="text-gray-600">{t(announcement.summary)}</p>
                   </div>
                   <div className="text-right ml-4">
                     {announcement.views !== undefined && (
-                      <div className="text-sm text-gray-500 mb-2">{announcement.views} views</div>
+                      <div className="text-sm text-gray-500 mb-2">{t('{n} views', { n: announcement.views })}</div>
                     )}
                     {announcement.hasAttachment && (
                       <button className="flex items-center space-x-2 text-brand-600 hover:text-brand-700 transition-colors">
                         <Download size={16} />
-                        <span className="text-sm">Download</span>
+                        <span className="text-sm">{t('Download')}</span>
                       </button>
                     )}
                   </div>
@@ -218,20 +220,20 @@ const Announcements = () => {
 
               {/* Content */}
               <div className="p-6">
-                <p className="text-gray-700 leading-relaxed">{announcement.content}</p>
+                <p className="text-gray-700 leading-relaxed">{t(announcement.content)}</p>
 
                 {announcement.awards && (
                   <div className="mt-4">
-                    <h3 className="font-semibold text-gray-900 mb-3">Awards</h3>
+                    <h3 className="font-semibold text-gray-900 mb-3">{t('Awards')}</h3>
                     <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
                       {announcement.awards.map((award) => (
                         <li key={award} className="flex items-start gap-2 text-gray-700">
                           <Award size={18} className="text-yellow-500 mt-0.5 flex-shrink-0" aria-hidden="true" />
-                          {award}
+                          {t(award)}
                         </li>
                       ))}
                     </ul>
-                    <p className="mt-4 text-sm text-gray-500">This list of awards may change before the ceremony.</p>
+                    <p className="mt-4 text-sm text-gray-500">{t('This list of awards may change before the ceremony.')}</p>
                   </div>
                 )}
                 
@@ -242,12 +244,12 @@ const Announcements = () => {
                         <FileText size={20} className="text-brand-600 flex-shrink-0" />
                         <div className="min-w-0">
                           <p className="font-medium text-gray-900 break-words">{announcement.attachmentName}</p>
-                          <p className="text-sm text-gray-600">PDF Document</p>
+                          <p className="text-sm text-gray-600">{t('PDF Document')}</p>
                         </div>
                       </div>
                       <button className="bg-brand-600 text-white px-4 py-2 rounded-lg hover:bg-brand-700 transition-colors flex items-center space-x-2">
                         <Download size={16} />
-                        <span>Download</span>
+                        <span>{t('Download')}</span>
                       </button>
                     </div>
                   </div>
@@ -260,8 +262,8 @@ const Announcements = () => {
         {filteredAnnouncements.length === 0 && (
           <div className="text-center py-12">
             <FileText size={48} className="text-gray-400 mx-auto mb-4" />
-            <h3 className="text-xl font-semibold text-gray-600 mb-2">No announcements found</h3>
-            <p className="text-gray-500">Try adjusting your filter criteria</p>
+            <h3 className="text-xl font-semibold text-gray-600 mb-2">{t('No announcements found')}</h3>
+            <p className="text-gray-500">{t('Try adjusting your filter criteria')}</p>
           </div>
         )}
 
@@ -270,9 +272,9 @@ const Announcements = () => {
           <div className="flex items-center space-x-3">
             <Info className="text-brand-600" size={24} />
             <div>
-              <h3 className="font-semibold text-navy-900">Looking for older announcements?</h3>
+              <h3 className="font-semibold text-navy-900">{t('Looking for older announcements?')}</h3>
               <p className="text-brand-700 mt-1">
-                Archives of past announcements are available. Contact the board office for access to historical documents.
+                {t('Archives of past announcements are available. Contact the board office for access to historical documents.')}
               </p>
             </div>
           </div>

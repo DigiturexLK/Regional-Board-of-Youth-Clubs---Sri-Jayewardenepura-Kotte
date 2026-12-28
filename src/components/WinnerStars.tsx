@@ -1,10 +1,13 @@
 import { useState } from 'react';
 import { Star } from 'lucide-react';
-import { meetWinText } from '../../shared/annualMeet';
+import { useLanguage } from '../language';
 
 /** One star for each year won. Hovering over, tapping or focusing a star says which year. */
 const WinnerStars = ({ years }: { years: number[] }) => {
+  const { t } = useLanguage();
   const [openYear, setOpenYear] = useState<number | null>(null);
+
+  const winText = (year: number) => t('{year} Sri Jayewardenepura Kotte Annual Youth Club Meet Winners', { year });
 
   return (
     <div className="relative flex justify-center" onMouseLeave={() => setOpenYear(null)}>
@@ -12,7 +15,7 @@ const WinnerStars = ({ years }: { years: number[] }) => {
         <button
           key={year}
           type="button"
-          aria-label={meetWinText(year)}
+          aria-label={winText(year)}
           className="p-1.5 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
           onMouseEnter={() => setOpenYear(year)}
           onFocus={() => setOpenYear(year)}
@@ -28,7 +31,7 @@ const WinnerStars = ({ years }: { years: number[] }) => {
           aria-hidden="true"
           className="absolute bottom-full left-1/2 -translate-x-1/2 mb-1 w-64 rounded-lg bg-navy-900 text-white text-sm font-medium text-center px-3 py-2 shadow-lg z-10 pointer-events-none"
         >
-          {meetWinText(openYear)}
+          {winText(openYear)}
         </div>
       )}
     </div>

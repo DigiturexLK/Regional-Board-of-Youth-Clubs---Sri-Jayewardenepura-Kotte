@@ -7,6 +7,7 @@ import ManagePosts from '../components/dashboard/ManagePosts';
 import type { Club } from '../../shared/clubs';
 import type { ClubEvent, Leaderboard } from '../../shared/leaderboard';
 import type { Post } from '../../shared/posts';
+import { useLanguage } from '../language';
 
 const BoardDashboard = ({ onLogout }: { onLogout: () => Promise<void> }) => {
   const [activeTab, setActiveTab] = useState('overview');
@@ -188,6 +189,7 @@ const BoardDashboard = ({ onLogout }: { onLogout: () => Promise<void> }) => {
 };
 
 const Dashboard = () => {
+  const { t } = useLanguage();
   const session = useApi<{ loggedIn: boolean }>('session');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
@@ -214,14 +216,14 @@ const Dashboard = () => {
             <div className="w-16 h-16 bg-brand-600 rounded-full flex items-center justify-center mx-auto mb-4">
               <Lock className="text-white" size={32} />
             </div>
-            <h1 className="text-2xl font-bold text-gray-900 mb-2">Board Members Login</h1>
-            <p className="text-gray-600">Access the administrative dashboard</p>
+            <h1 className="text-2xl font-bold text-gray-900 mb-2">{t('Board Members Login')}</h1>
+            <p className="text-gray-600">{t('Access the administrative dashboard')}</p>
           </div>
 
           <form onSubmit={handleLogin} className="space-y-6">
             <div>
               <label htmlFor="password" className="block text-sm font-medium text-gray-700 mb-2">
-                Password
+                {t('Password')}
               </label>
               <div className="relative">
                 <Key className="absolute left-3 top-3 text-gray-400" size={20} />
@@ -231,7 +233,7 @@ const Dashboard = () => {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-500 focus:border-transparent"
-                  placeholder="Enter the board password"
+                  placeholder={t('Enter the board password')}
                   autoComplete="current-password"
                   required
                 />
@@ -246,7 +248,7 @@ const Dashboard = () => {
               type="submit"
               className="w-full bg-brand-600 text-white py-3 px-4 rounded-lg hover:bg-brand-700 transition-colors font-semibold"
             >
-              Login to Dashboard
+              {t('Login to Dashboard')}
             </button>
           </form>
         </div>

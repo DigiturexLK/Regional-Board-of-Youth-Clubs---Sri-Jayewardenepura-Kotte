@@ -45,8 +45,3 @@ export const CALENDAR_EVENTS: CalendarEvent[] = [
     description: 'The yearly award ceremony for the youth clubs, after the leaderboard closes on 30 November.',
   },
 ];
-
-export const monthName = (month: number) =>
-  new Date(Date.UTC(CALENDAR_YEAR, month - 1, 1)).toLocaleDateString('en-GB', { month: 'long', timeZone: 'UTC' });
-
-export const eventDate = (event: CalendarEvent) => event.when ?? `${monthName(event.month)} ${CALENDAR_YEAR}`;

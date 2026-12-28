@@ -3,8 +3,10 @@ import { Link } from 'react-router-dom';
 import { Trophy, Users, Calendar, FileText, ArrowRight, Medal, Star, Target, Heart } from 'lucide-react';
 import CountUp from '../components/CountUp';
 import { DEFAULT_CLUBS } from '../../shared/clubs';
+import { useLanguage } from '../language';
 
 const HomePage = () => {
+  const { t } = useLanguage();
   const quickLinks = [
     { to: '/leaderboard', label: 'Club Leaderboard', icon: Medal, color: 'bg-sun-500' },
     { to: '/results', label: 'Results', icon: Trophy, color: 'bg-green-500' },
@@ -49,12 +51,11 @@ const HomePage = () => {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div>
               <h1 className="text-4xl md:text-6xl font-bold leading-tight mb-6">
-                Empowering<br />
-                <span className="text-sun-400">Youth Communities</span>
+                {t('Empowering')}<br />
+                <span className="text-sun-400">{t('Youth Communities')}</span>
               </h1>
               <p className="text-xl text-brand-100 mb-8 leading-relaxed">
-                Welcome to the Regional Board of Youth Clubs of Sri Jayewardenepura Kotte. 
-                Building stronger communities through youth engagement, sports, and leadership development.
+                {t('Welcome to the Regional Board of Youth Clubs of Sri Jayewardenepura Kotte. Building stronger communities through youth engagement, sports, and leadership development.')}
               </p>
               <div className="flex flex-col sm:flex-row gap-4">
                 <Link
@@ -62,14 +63,14 @@ const HomePage = () => {
                   className="bg-sun-500 text-navy-900 px-8 py-4 rounded-lg font-semibold hover:bg-sun-400 transition-all duration-200 flex items-center justify-center space-x-2"
                 >
                   <Users size={20} />
-                  <span>Explore Youth Clubs</span>
+                  <span>{t('Explore Youth Clubs')}</span>
                 </Link>
                 <Link
                   to="/events"
                   className="border-2 border-white text-white px-8 py-4 rounded-lg font-semibold hover:bg-white hover:text-navy-900 transition-all duration-200 flex items-center justify-center space-x-2"
                 >
                   <Calendar size={20} />
-                  <span>Upcoming Events</span>
+                  <span>{t('Upcoming Events')}</span>
                 </Link>
               </div>
             </div>
@@ -80,9 +81,9 @@ const HomePage = () => {
                     <div className="w-16 h-16 bg-navy-900 rounded-full flex items-center justify-center mx-auto mb-4">
                       <Trophy className="text-sun-400" size={32} />
                     </div>
-                    <h3 className="text-2xl font-bold text-navy-900 mb-2">Annual Sports Meet 2027</h3>
-                    <p className="text-gray-600 mb-4">Join us for the biggest youth sports event of the year!</p>
-                    <div className="text-sm text-brand-600 font-semibold">September 2027</div>
+                    <h3 className="text-2xl font-bold text-navy-900 mb-2">{t('Annual Sports Meet 2027')}</h3>
+                    <p className="text-gray-600 mb-4">{t('Join us for the biggest youth sports event of the year!')}</p>
+                    <div className="text-sm text-brand-600 font-semibold">{t('September 2027')}</div>
                   </div>
                 </div>
               </div>
@@ -94,7 +95,7 @@ const HomePage = () => {
       {/* Quick Links */}
       <section className="py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-3xl font-bold text-center text-gray-900 mb-12">Quick Access</h2>
+          <h2 className="text-3xl font-bold text-center text-gray-900 mb-12">{t('Quick Access')}</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">
             {quickLinks.map((link) => {
               const Icon = link.icon;
@@ -107,9 +108,9 @@ const HomePage = () => {
                   <div className={`w-12 h-12 ${link.color} rounded-lg flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-200`}>
                     <Icon className="text-white" size={24} />
                   </div>
-                  <h3 className="text-lg font-semibold text-gray-900 mb-2">{link.label}</h3>
+                  <h3 className="text-lg font-semibold text-gray-900 mb-2">{t(link.label)}</h3>
                   <div className="flex items-center text-brand-600 font-medium">
-                    <span>Access Now</span>
+                    <span>{t('Access Now')}</span>
                     <ArrowRight size={16} className="ml-2 group-hover:translate-x-1 transition-transform duration-200" />
                   </div>
                 </Link>
@@ -123,9 +124,9 @@ const HomePage = () => {
       <section className="py-16 bg-gray-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-gray-900 mb-4">Our Impact</h2>
+            <h2 className="text-3xl font-bold text-gray-900 mb-4">{t('Our Impact')}</h2>
             <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-              Supporting youth development across Sri Jayewardenepura Kotte with comprehensive programs and activities
+              {t('Supporting youth development across Sri Jayewardenepura Kotte with comprehensive programs and activities')}
             </p>
           </div>
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-8">
@@ -137,7 +138,7 @@ const HomePage = () => {
                     <Icon className="text-white" size={28} />
                   </div>
                   <div className="text-3xl font-bold text-navy-900 mb-2"><CountUp value={stat.number} suffix={stat.suffix} /></div>
-                  <div className="text-gray-600 font-medium">{stat.label}</div>
+                  <div className="text-gray-600 font-medium">{t(stat.label)}</div>
                 </div>
               );
             })}
@@ -149,12 +150,12 @@ const HomePage = () => {
       <section className="py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between mb-12">
-            <h2 className="text-3xl font-bold text-gray-900">Latest Announcements</h2>
+            <h2 className="text-3xl font-bold text-gray-900">{t('Latest Announcements')}</h2>
             <Link
               to="/announcements"
               className="text-brand-600 hover:text-brand-700 font-semibold flex items-center space-x-2"
             >
-              <span>View All</span>
+              <span>{t('View All')}</span>
               <ArrowRight size={16} />
             </Link>
           </div>
@@ -167,15 +168,15 @@ const HomePage = () => {
                     announcement.type === 'Training' ? 'bg-navy-100 text-navy-800' :
                     'bg-gray-100 text-gray-800'
                   }`}>
-                    {announcement.type}
+                    {t(announcement.type)}
                   </span>
                   {announcement.urgent && (
                     <span className="px-2 py-1 bg-red-100 text-red-800 text-xs font-semibold rounded-full">
-                      Urgent
+                      {t('Urgent')}
                     </span>
                   )}
                 </div>
-                <h3 className="font-semibold text-gray-900 mb-2 line-clamp-2">{announcement.title}</h3>
+                <h3 className="font-semibold text-gray-900 mb-2 line-clamp-2">{t(announcement.title)}</h3>
                 <p className="text-sm text-gray-500">{announcement.date}</p>
               </div>
             ))}
@@ -191,27 +192,27 @@ const HomePage = () => {
               <div className="w-16 h-16 bg-white bg-opacity-20 rounded-full flex items-center justify-center mx-auto mb-4">
                 <Target className="text-white" size={32} />
               </div>
-              <h3 className="text-xl font-bold mb-4">Our Mission</h3>
+              <h3 className="text-xl font-bold mb-4">{t('Our Mission')}</h3>
               <p className="text-brand-100">
-                To foster youth development through organized sports, educational programs, and community engagement initiatives.
+                {t('To foster youth development through organized sports, educational programs, and community engagement initiatives.')}
               </p>
             </div>
             <div className="text-center">
               <div className="w-16 h-16 bg-white bg-opacity-20 rounded-full flex items-center justify-center mx-auto mb-4">
                 <Star className="text-white" size={32} />
               </div>
-              <h3 className="text-xl font-bold mb-4">Our Vision</h3>
+              <h3 className="text-xl font-bold mb-4">{t('Our Vision')}</h3>
               <p className="text-brand-100">
-                Creating empowered, skilled, and responsible youth leaders who contribute positively to society.
+                {t('Creating empowered, skilled, and responsible youth leaders who contribute positively to society.')}
               </p>
             </div>
             <div className="text-center">
               <div className="w-16 h-16 bg-white bg-opacity-20 rounded-full flex items-center justify-center mx-auto mb-4">
                 <Heart className="text-white" size={32} />
               </div>
-              <h3 className="text-xl font-bold mb-4">Our Values</h3>
+              <h3 className="text-xl font-bold mb-4">{t('Our Values')}</h3>
               <p className="text-brand-100">
-                Integrity, teamwork, excellence, and inclusivity in all our programs and interactions.
+                {t('Integrity, teamwork, excellence, and inclusivity in all our programs and interactions.')}
               </p>
             </div>
           </div>
