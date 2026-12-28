@@ -6,9 +6,9 @@ import type { Rules } from '../shared/rules';
 const rules: Rules = {
   marksPerEvent: 10,
   marksForTakingPart: 5,
+  marksPerMember: 2,
   seasonStart: '2027-01-01',
   seasonEnd: '2027-11-30',
-  maxEventsPerMonth: 2,
   jointEvents: 'full',
 };
 const clubs: Club[] = ['a', 'b', 'c'].map((id) => ({ id, name: id.toUpperCase(), location: 'Kotte' }));
@@ -40,17 +40,17 @@ describe('buildLeaderboard', () => {
     const events = [event('2027-06-15', ['a']), event('2027-06-16', ['b'])];
     expect(marks(events)).toMatchObject({ a: 10, b: 0 });
   });
-  it('applies the monthly limit per club, and can be turned off', () => {
-    const events = [1, 2, 3].map((d) => event(`2027-02-0${d}`, ['a']));
-    expect(marks([...events, event('2027-03-01', ['a'])]).a).toBe(30);
-    expect(board(events).standings[0].overLimit).toBe(1);
-    expect(marks(events, undefined, { ...rules, maxEventsPerMonth: null }).a).toBe(30);
+  it('gives marks for every event in a month, without a limit', () => {
+    const events = [1, 2, 3, 4, 5, 6].map((d) => event(`2027-02-0${d}`, ['a']));
+    expect(board(events).standings[0]).toMatchObject({ clubId: 'a', marks: 60, events: 6 });
   });
-  it('gives 5 marks for taking part, and organized events use up the monthly limit first', () => {
-    const publicEvent = (date: string) => ({ ...event(date, []), participantIds: ['a'] });
-    expect(marks([publicEvent('2027-02-01'), event('2027-02-02', ['b'])])).toEqual({ a: 5, b: 10, c: 0 });
-    const february = [publicEvent('2027-02-01'), publicEvent('2027-02-02'), event('2027-02-20', ['a'])];
-    expect(board(february).standings[0]).toMatchObject({ clubId: 'a', marks: 15, events: 2, overLimit: 1 });
+  it('gives 5 marks for taking part', () => {
+    const publicEvent = { ...event('2027-02-01', []), participantIds: ['a'] };
+    expect(marks([publicEvent, event('2027-02-02', ['b'])])).toEqual({ a: 5, b: 10, c: 0 });
+  });
+  it('gives 2 marks for each member at a national or district program', () => {
+    const program = { ...event('2027-02-01', []), memberCounts: { a: 5, b: 1 } };
+    expect(marks([program, event('2027-02-02', ['b'])])).toEqual({ a: 10, b: 12, c: 0 });
   });
   it('gives full or split marks for joint events', () => {
     const events = [event('2027-02-01', ['a', 'b'])];

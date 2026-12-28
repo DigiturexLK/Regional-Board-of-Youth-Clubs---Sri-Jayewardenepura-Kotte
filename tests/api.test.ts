@@ -5,6 +5,8 @@ import { afterAll, beforeAll, expect, it, vi } from 'vitest';
 import * as clubs from '../api/clubs';
 import * as events from '../api/events';
 import * as leaderboard from '../api/leaderboard';
+import * as picture from '../api/picture';
+import * as posts from '../api/posts';
 import * as session from '../api/session';
 import { redisStore } from '../server/store';
 
@@ -67,6 +69,11 @@ it('records, rejects and deletes events', async () => {
     { clubIds: ['nope'] },
     { participantIds: ['nope'] },
     { participantIds: ['club-01'] },
+    { memberCounts: { 'club-02': 3 } },
+    { clubIds: [], memberCounts: { nope: 3 } },
+    { clubIds: [], memberCounts: { 'club-02': 1.5 } },
+    { clubIds: [], memberCounts: { 'club-02': -1 } },
+    { clubIds: [], memberCounts: { 'club-02': '3' } },
   ]) {
     expect((await events.POST(request('events', 'POST', { ...newEvent, title: 'Other', ...bad }))).status).toBe(400);
   }
@@ -74,6 +81,50 @@ it('records, rejects and deletes events', async () => {
   expect(await count()).toBe(before + 1);
   await events.DELETE(request(`events?id=${id}`, 'DELETE'));
   expect(await count()).toBe(before);
+
+  const program = await events.POST(
+    request('events', 'POST', { ...newEvent, clubIds: [], memberCounts: { 'club-05': 3 } })
+  );
+  expect(program.status).toBe(201);
+  const saved = (await program.json()) as { id: string; memberCounts: unknown };
+  expect(saved.memberCounts).toEqual({ 'club-05': 3 });
+  await events.DELETE(request(`events?id=${saved.id}`, 'DELETE'));
+});
+
+it('posts and deletes work on the Blogs page, only for the board', async () => {
+  const list = async () => (await (await posts.GET(request('posts'))).json()) as { id: string; title: string }[];
+  const poem = { title: 'Rain', type: 'Poem', author: 'A member', clubId: 'club-05', text: 'Rain on tin' };
+  const post = (body: unknown, headers = {}) => posts.POST(request('posts', 'POST', body, headers));
+  expect((await post(poem, { cookie: '' })).status).toBe(401);
+  expect((await posts.DELETE(request('posts?id=sample-poem', 'DELETE', undefined, { cookie: '' }))).status).toBe(401);
+  for (const bad of [
+    { type: 'Film' },
+    { author: '' },
+    { clubId: 'nope' },
+    { text: '' },
+    { link: 'javascript:alert(1)' },
+    { link: 'http://example.com' },
+    { type: 'Art' },
+    { type: 'Song', text: '' },
+    { picture: Buffer.from('<svg onload="alert(1)">').toString('base64') },
+    { picture: `/9j/${'A'.repeat(800_000)}` },
+  ]) {
+    expect((await post({ ...poem, ...bad })).status).toBe(400);
+  }
+
+  const jpeg = Buffer.from([0xff, 0xd8, 0xff, 0xe0, 1, 2]);
+  const created = await post({ ...poem, type: 'Art', picture: jpeg.toString('base64') });
+  expect(created.status).toBe(201);
+  const { id } = (await created.json()) as { id: string };
+  expect((await list())[0].title).toBe('Rain');
+  const image = await picture.GET(request(`picture?id=${id}`, 'GET', undefined, { cookie: '' }));
+  expect(image.headers.get('content-type')).toBe('image/jpeg');
+  expect(Buffer.from(await image.arrayBuffer())).toEqual(jpeg);
+
+  await posts.DELETE(request(`posts?id=${id}`, 'DELETE'));
+  expect((await picture.GET(request(`picture?id=${id}`))).status).toBe(404);
+  await posts.DELETE(request('posts?id=sample-poem', 'DELETE'));
+  expect((await list()).map((p) => p.id)).toEqual(['sample-blog', 'sample-art', 'sample-song']);
 });
 
 it('renames a club everywhere and refuses duplicate names', async () => {
@@ -98,12 +149,13 @@ it('talks to Redis in the shape the REST API uses', async () => {
   const fetchMock = vi.fn(async (_url: string, init: RequestInit) => {
     const commands = JSON.parse(String(init.body)) as string[][];
     return Response.json(
-      commands.map(([name]) => ({ result: name === 'HGETALL' ? ['a', '{"x":1}'] : name === 'INCR' ? 3 : 'OK' }))
+      commands.map(([name]) => ({ result: name === 'HGETALL' ? ['a', '{"x":1}'] : name === 'HGET' ? '"b"' : name === 'INCR' ? 3 : 'OK' }))
     );
   });
   vi.stubGlobal('fetch', fetchMock);
   const store = redisStore('https://redis.test/', 'token');
   expect(await store.all('events')).toEqual({ a: { x: 1 } });
+  expect(await store.get('pictures', 'a')).toBe('b');
   expect(await store.increment('login:x', 60)).toBe(3);
   expect(fetchMock.mock.calls[0][0]).toBe('https://redis.test/multi-exec');
   vi.unstubAllGlobals();

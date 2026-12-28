@@ -1,10 +1,12 @@
 import { useState } from 'react';
-import { Lock, Key, BarChart3, Users, Calendar, FileText, Settings, Trophy, Upload, Download } from 'lucide-react';
+import { Lock, Key, BarChart3, Users, Calendar, FileText, Settings, Trophy, Upload, Download, PenLine } from 'lucide-react';
 import { api, errorMessage, useApi } from '../api';
 import ManageClubs from '../components/dashboard/ManageClubs';
 import ManageEvents from '../components/dashboard/ManageEvents';
+import ManagePosts from '../components/dashboard/ManagePosts';
 import type { Club } from '../../shared/clubs';
 import type { ClubEvent, Leaderboard } from '../../shared/leaderboard';
+import type { Post } from '../../shared/posts';
 
 const BoardDashboard = ({ onLogout }: { onLogout: () => Promise<void> }) => {
   const [activeTab, setActiveTab] = useState('overview');
@@ -12,7 +14,8 @@ const BoardDashboard = ({ onLogout }: { onLogout: () => Promise<void> }) => {
   const clubs = useApi<Club[]>('clubs');
   const events = useApi<ClubEvent[]>('events');
   const leaderboard = useApi<Leaderboard>('leaderboard');
-  const loadError = error || clubs.error || events.error || leaderboard.error;
+  const posts = useApi<Post[]>('posts');
+  const loadError = error || clubs.error || events.error || posts.error || leaderboard.error;
 
   const reloadAll = async () => {
     await Promise.all([clubs.reload(), events.reload(), leaderboard.reload()]);
@@ -80,11 +83,12 @@ const BoardDashboard = ({ onLogout }: { onLogout: () => Promise<void> }) => {
         {/* Navigation Tabs */}
         <div className="bg-white rounded-lg shadow-md mb-8">
           <div className="border-b border-gray-200">
-            <nav className="flex space-x-8 px-6">
+            <nav className="flex space-x-8 px-6 overflow-x-auto">
               {[
                 { id: 'overview', label: 'Overview', icon: BarChart3 },
                 { id: 'clubs', label: 'Manage Clubs', icon: Users },
                 { id: 'events', label: 'Events', icon: Calendar },
+                { id: 'blogs', label: 'Blogs', icon: PenLine },
                 { id: 'announcements', label: 'Announcements', icon: FileText },
                 { id: 'settings', label: 'Settings', icon: Settings }
               ].map((tab) => {
@@ -127,6 +131,10 @@ const BoardDashboard = ({ onLogout }: { onLogout: () => Promise<void> }) => {
 
             {activeTab === 'events' && clubs.data && events.data && (
               <ManageEvents clubs={clubs.data} events={events.data} onChanged={reloadAll} />
+            )}
+
+            {activeTab === 'blogs' && clubs.data && posts.data && (
+              <ManagePosts clubs={clubs.data} posts={posts.data} onChanged={posts.reload} />
             )}
 
             {activeTab === 'announcements' && (

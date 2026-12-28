@@ -1,5 +1,20 @@
 import React, { useState } from 'react';
-import { FileText, Calendar, Download, AlertCircle, Info, Star, Filter } from 'lucide-react';
+import { Award, FileText, Calendar, Download, AlertCircle, Info, Star, Filter } from 'lucide-react';
+import { AWARDS } from '../awards';
+
+interface Announcement {
+  id: number;
+  title: string;
+  category: string;
+  priority: string;
+  date: string;
+  summary: string;
+  content: string;
+  awards?: string[];
+  hasAttachment: boolean;
+  attachmentName?: string;
+  views?: number;
+}
 
 const Announcements = () => {
   const [selectedCategory, setSelectedCategory] = useState('All');
@@ -8,30 +23,37 @@ const Announcements = () => {
   const categories = ['All', 'Sports', 'Training', 'Funding', 'Policies', 'Events', 'Minutes'];
   const priorities = ['All', 'Urgent', 'Important', 'Normal'];
 
-  const announcements = [
+  const announcements: Announcement[] = [
+    {
+      id: 7,
+      title: 'Youth Club Award Ceremony - December 2027',
+      category: 'Events',
+      priority: 'Important',
+      date: '2026-12-28',
+      summary: 'The yearly award ceremony for the youth clubs of Sri Jayewardenepura Kotte, organized by the Regional Board, will be held in the second week of December 2027.',
+      content: 'The ceremony follows the end of the youth club competition on 30 November 2027. The exact date and place will be announced later.',
+      awards: AWARDS,
+      hasAttachment: false
+    },
     {
       id: 1,
-      title: 'Annual Sports Meet 2027 - Registration Open',
+      title: 'Annual Sports Meet - September 2027',
       category: 'Sports',
-      priority: 'Urgent',
+      priority: 'Important',
       date: '2026-12-23',
-      summary: 'Registration is now open for the Annual Inter-Club Sports Meet 2027. All clubs must submit their participant lists by January 18th.',
-      content: 'The Annual Sports Meet will feature competitions in Cricket, Football, Volleyball, Basketball, Athletics, and Swimming. Each club can register up to 15 participants per sport category.',
-      hasAttachment: true,
-      attachmentName: 'sports-meet-2027-registration.pdf',
-      views: 245
+      summary: 'The annual sports meet between the youth clubs will be held in September 2027, organized by the Regional Board.',
+      content: 'The exact date, the place and how to register will be announced later.',
+      hasAttachment: false
     },
     {
       id: 2,
-      title: 'Youth Leadership Workshop - January 2027',
+      title: 'Leadership Building Camp - February 2027',
       category: 'Training',
       priority: 'Important',
       date: '2026-12-20',
-      summary: 'A comprehensive leadership development workshop for youth club leaders and committee members.',
-      content: 'This 3-day workshop will cover leadership skills, project management, team building, and communication techniques specifically designed for youth club environments.',
-      hasAttachment: true,
-      attachmentName: 'leadership-workshop-details.pdf',
-      views: 186
+      summary: 'A leadership building camp for youth club members will be held in February 2027, organized by the Regional Board.',
+      content: 'The exact date, the place and how to register will be announced later.',
+      hasAttachment: false
     },
     {
       id: 3,
@@ -162,7 +184,7 @@ const Announcements = () => {
               <div className="p-6 border-b border-gray-200">
                 <div className="flex items-start justify-between">
                   <div className="flex-1">
-                    <div className="flex items-center space-x-3 mb-3">
+                    <div className="flex flex-wrap items-center gap-2 sm:gap-3 mb-3">
                       <span className={`px-3 py-1 rounded-full text-xs font-semibold ${getCategoryColor(announcement.category)}`}>
                         {announcement.category}
                       </span>
@@ -181,7 +203,9 @@ const Announcements = () => {
                     <p className="text-gray-600">{announcement.summary}</p>
                   </div>
                   <div className="text-right ml-4">
-                    <div className="text-sm text-gray-500 mb-2">{announcement.views} views</div>
+                    {announcement.views !== undefined && (
+                      <div className="text-sm text-gray-500 mb-2">{announcement.views} views</div>
+                    )}
                     {announcement.hasAttachment && (
                       <button className="flex items-center space-x-2 text-brand-600 hover:text-brand-700 transition-colors">
                         <Download size={16} />
@@ -195,14 +219,29 @@ const Announcements = () => {
               {/* Content */}
               <div className="p-6">
                 <p className="text-gray-700 leading-relaxed">{announcement.content}</p>
+
+                {announcement.awards && (
+                  <div className="mt-4">
+                    <h3 className="font-semibold text-gray-900 mb-3">Awards</h3>
+                    <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                      {announcement.awards.map((award) => (
+                        <li key={award} className="flex items-start gap-2 text-gray-700">
+                          <Award size={18} className="text-yellow-500 mt-0.5 flex-shrink-0" aria-hidden="true" />
+                          {award}
+                        </li>
+                      ))}
+                    </ul>
+                    <p className="mt-4 text-sm text-gray-500">This list of awards may change before the ceremony.</p>
+                  </div>
+                )}
                 
                 {announcement.hasAttachment && (
                   <div className="mt-4 p-4 bg-gray-50 rounded-lg border border-gray-200">
-                    <div className="flex items-center justify-between">
-                      <div className="flex items-center space-x-3">
-                        <FileText size={20} className="text-brand-600" />
-                        <div>
-                          <p className="font-medium text-gray-900">{announcement.attachmentName}</p>
+                    <div className="flex flex-wrap items-center justify-between gap-3">
+                      <div className="flex items-center space-x-3 min-w-0">
+                        <FileText size={20} className="text-brand-600 flex-shrink-0" />
+                        <div className="min-w-0">
+                          <p className="font-medium text-gray-900 break-words">{announcement.attachmentName}</p>
                           <p className="text-sm text-gray-600">PDF Document</p>
                         </div>
                       </div>

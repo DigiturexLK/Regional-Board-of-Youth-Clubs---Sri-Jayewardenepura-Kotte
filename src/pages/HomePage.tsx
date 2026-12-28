@@ -1,12 +1,13 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Trophy, Users, Calendar, FileText, ArrowRight, Medal, Star, Target, Heart } from 'lucide-react';
+import CountUp from '../components/CountUp';
 import { DEFAULT_CLUBS } from '../../shared/clubs';
 
 const HomePage = () => {
   const quickLinks = [
     { to: '/leaderboard', label: 'Club Leaderboard', icon: Medal, color: 'bg-sun-500' },
-    { to: '/sports', label: 'Sports Results', icon: Trophy, color: 'bg-green-500' },
+    { to: '/results', label: 'Results', icon: Trophy, color: 'bg-green-500' },
     { to: '/events', label: 'Upcoming Events', icon: Calendar, color: 'bg-brand-500' },
     { to: '/clubs', label: 'Club Directory', icon: Users, color: 'bg-purple-500' },
     { to: '/announcements', label: 'Announcements', icon: FileText, color: 'bg-orange-500' },
@@ -14,30 +15,30 @@ const HomePage = () => {
 
   const recentAnnouncements = [
     {
-      title: 'Annual Sports Meet 2027 Registration Open',
-      date: '2026-12-23',
-      type: 'Sports',
-      urgent: true
-    },
-    {
-      title: 'Youth Leadership Workshop - January 2027',
-      date: '2026-12-20',
-      type: 'Training',
+      title: 'Youth Club Award Ceremony - December 2027',
+      date: '2026-12-28',
+      type: 'Events',
       urgent: false
     },
     {
-      title: 'Monthly Board Meeting Minutes Available',
-      date: '2026-12-18',
-      type: 'Minutes',
+      title: 'Annual Sports Meet - September 2027',
+      date: '2026-12-23',
+      type: 'Sports',
+      urgent: false
+    },
+    {
+      title: 'Leadership Building Camp - February 2027',
+      date: '2026-12-20',
+      type: 'Training',
       urgent: false
     }
   ];
 
   const stats = [
-    { number: String(DEFAULT_CLUBS.length), label: 'Youth Clubs', icon: Users },
-    { number: '1,200+', label: 'Active Members', icon: Star },
-    { number: '15', label: 'Sports Categories', icon: Trophy },
-    { number: '50+', label: 'Annual Events', icon: Calendar },
+    { number: DEFAULT_CLUBS.length, label: 'Youth Clubs', icon: Users },
+    { number: 400, suffix: '+', label: 'Active Members', icon: Star },
+    { number: 15, label: 'Sports Categories', icon: Trophy },
+    { number: 50, suffix: '+', label: 'Annual Events', icon: Calendar },
   ];
 
   return (
@@ -81,7 +82,7 @@ const HomePage = () => {
                     </div>
                     <h3 className="text-2xl font-bold text-navy-900 mb-2">Annual Sports Meet 2027</h3>
                     <p className="text-gray-600 mb-4">Join us for the biggest youth sports event of the year!</p>
-                    <div className="text-sm text-brand-600 font-semibold">Registration Open Now</div>
+                    <div className="text-sm text-brand-600 font-semibold">September 2027</div>
                   </div>
                 </div>
               </div>
@@ -135,7 +136,7 @@ const HomePage = () => {
                   <div className="w-16 h-16 bg-brand-600 rounded-full flex items-center justify-center mx-auto mb-4">
                     <Icon className="text-white" size={28} />
                   </div>
-                  <div className="text-3xl font-bold text-navy-900 mb-2">{stat.number}</div>
+                  <div className="text-3xl font-bold text-navy-900 mb-2"><CountUp value={stat.number} suffix={stat.suffix} /></div>
                   <div className="text-gray-600 font-medium">{stat.label}</div>
                 </div>
               );

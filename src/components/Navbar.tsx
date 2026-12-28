@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, X, Trophy, Medal, Users, Calendar, FileText, Image, Phone, Settings } from 'lucide-react';
+import { Menu, X, Trophy, Medal, Users, Calendar, FileText, Image, Phone, Settings, PenLine } from 'lucide-react';
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -10,10 +10,11 @@ const Navbar = () => {
     { path: '/', label: 'Home', icon: null },
     { path: '/clubs', label: 'Youth Clubs', icon: Users },
     { path: '/leaderboard', label: 'Leaderboard', icon: Medal },
-    { path: '/sports', label: 'Sports Results', icon: Trophy },
+    { path: '/results', label: 'Results', icon: Trophy },
     { path: '/announcements', label: 'Announcements', icon: FileText },
     { path: '/events', label: 'Events', icon: Calendar },
     { path: '/gallery', label: 'Gallery', icon: Image },
+    { path: '/blogs', label: 'Blogs', icon: PenLine },
     { path: '/contact', label: 'Contact', icon: Phone },
     { path: '/dashboard', label: 'Dashboard', icon: Settings },
   ];
@@ -41,7 +42,7 @@ const Navbar = () => {
                 <Link
                   key={item.path}
                   to={item.path}
-                  className={`px-2 py-2 rounded-md text-sm whitespace-nowrap font-medium transition-all duration-200 ${
+                  className={`px-1.5 2xl:px-2 py-2 rounded-md text-sm whitespace-nowrap font-medium transition-all duration-200 ${
                     isActive(item.path)
                       ? 'bg-navy-900 text-white'
                       : 'text-white hover:bg-white/15 hover:text-white'

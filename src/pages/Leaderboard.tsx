@@ -83,11 +83,6 @@ const Leaderboard = () => {
                               <div className="text-xs sm:text-sm text-gray-600">{club.location}</div>
                             </div>
                           </div>
-                          {club.overLimit > 0 && (
-                            <div className="text-xs text-gray-500">
-                              {club.overLimit} more over the monthly limit
-                            </div>
-                          )}
                         </td>
                         <td className="px-2 py-3 text-right text-gray-700">{club.events}</td>
                         <td className="px-2 sm:px-4 py-3 text-right text-lg font-bold text-navy-900">{club.marks}</td>

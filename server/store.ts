@@ -4,6 +4,7 @@ import path from 'node:path';
 /** Named collections of JSON records, plus an expiring counter. */
 export interface Store {
   all<T>(collection: string): Promise<Record<string, T>>;
+  get<T>(collection: string, id: string): Promise<T | null>;
   put(collection: string, id: string, value: unknown): Promise<void>;
   remove(collection: string, id: string): Promise<void>;
   increment(key: string, ttlSeconds: number): Promise<number>;
@@ -36,6 +37,10 @@ export function redisStore(url: string, token: string): Store {
       const records: Record<string, T> = {};
       for (let i = 0; i < flat.length; i += 2) records[flat[i]] = JSON.parse(flat[i + 1]) as T;
       return records;
+    },
+    async get<T>(collection: string, id: string) {
+      const [value] = await run(['HGET', PREFIX + collection, id]);
+      return typeof value === 'string' ? (JSON.parse(value) as T) : null;
     },
     async put(collection, id, value) {
       await run(['HSET', PREFIX + collection, id, JSON.stringify(value)]);
@@ -82,6 +87,10 @@ export function fileStore(file: string): Store {
     async all<T>(collection: string) {
       await queue;
       return ((await load())[collection] ?? {}) as Record<string, T>;
+    },
+    async get<T>(collection: string, id: string) {
+      await queue;
+      return ((await load())[collection]?.[id] ?? null) as T | null;
     },
     put: (collection, id, value) =>
       change((data) => {

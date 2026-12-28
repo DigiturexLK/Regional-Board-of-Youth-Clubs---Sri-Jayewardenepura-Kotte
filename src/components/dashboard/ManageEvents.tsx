@@ -3,12 +3,21 @@ import { Trash2 } from 'lucide-react';
 import { api, errorMessage } from '../../api';
 import type { Club } from '../../../shared/clubs';
 import type { ClubEvent } from '../../../shared/leaderboard';
-import { EVENT_CATEGORIES, RULES } from '../../../shared/rules';
+import { EVENT_CATEGORIES, MAX_MEMBERS, RULES } from '../../../shared/rules';
 
 const inputClass =
   'w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-500 focus:border-transparent';
 
-const emptyForm = { title: '', date: '', category: EVENT_CATEGORIES[0] as string, clubIds: [] as string[], participantIds: [] as string[] };
+const emptyForm = {
+  title: '',
+  date: '',
+  category: EVENT_CATEGORIES[0] as string,
+  isProgram: false,
+  clubIds: [] as string[],
+  participantIds: [] as string[],
+  /** Members per club, as typed. Only for a national or district program. */
+  members: {} as Record<string, string>,
+};
 
 interface Props {
   clubs: Club[];
@@ -37,9 +46,16 @@ const ManageEvents = ({ clubs, events, onChanged }: Props) => {
     }
   };
 
+  const memberEntries = Object.entries(form.members).filter(([, count]) => Number(count) > 0);
+  const hasClub = form.isProgram ? memberEntries.length > 0 : form.clubIds.length + form.participantIds.length > 0;
+
   const add = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (await run(() => api('events', 'POST', form))) setForm(emptyForm);
+    const { title, date, category, isProgram, clubIds, participantIds } = form;
+    const details = isProgram
+      ? { memberCounts: Object.fromEntries(memberEntries.map(([id, count]) => [id, Number(count)])) }
+      : { clubIds, participantIds };
+    if (await run(() => api('events', 'POST', { title, date, category, ...details }))) setForm(emptyForm);
   };
 
   const remove = (event: ClubEvent) => {
@@ -57,10 +73,14 @@ const ManageEvents = ({ clubs, events, onChanged }: Props) => {
   const roleOf = (id: string) =>
     form.clubIds.includes(id) ? 'organized' : form.participantIds.includes(id) ? 'tookPart' : '';
 
-  const describeClubs = ({ clubIds, participantIds = [] }: ClubEvent) =>
+  const describeClubs = ({ clubIds, participantIds = [], memberCounts = {} }: ClubEvent) =>
     [
       clubIds.length > 0 && `Organized by ${clubIds.map(clubName).join(', ')}`,
       participantIds.length > 0 && `Took part: ${participantIds.map(clubName).join(', ')}`,
+      Object.keys(memberCounts).length > 0 &&
+        `National or district program, members: ${Object.entries(memberCounts)
+          .map(([id, count]) => `${clubName(id)} ${count}`)
+          .join(', ')}`,
     ]
       .filter(Boolean)
       .join(' · ');
@@ -70,11 +90,12 @@ const ManageEvents = ({ clubs, events, onChanged }: Props) => {
       <h3 className="text-lg font-semibold text-gray-900 mb-2">Record a club event</h3>
       <p className="text-gray-600 mb-6">
         A club gets {RULES.marksPerEvent} marks for organizing an event and {RULES.marksForTakingPart} for taking part in a
-        public event. Marks appear on the leaderboard once the date has come.
+        public event. For a national or district program, it gets {RULES.marksPerMember} marks for each member who takes
+        part. Marks appear on the leaderboard once the date has come.
       </p>
 
       <form onSubmit={add} className="bg-gray-50 rounded-lg p-4 mb-8 space-y-4">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <label className="text-sm font-medium text-gray-700">
             Event name
             <input
@@ -109,22 +130,50 @@ const ManageEvents = ({ clubs, events, onChanged }: Props) => {
               ))}
             </select>
           </label>
+          <label className="text-sm font-medium text-gray-700">
+            Run by
+            <select
+              value={form.isProgram ? 'program' : 'club'}
+              onChange={(e) => setForm({ ...form, isProgram: e.target.value === 'program' })}
+              className={inputClass}
+            >
+              <option value="club">Clubs or public event</option>
+              <option value="program">National or district program</option>
+            </select>
+          </label>
         </div>
         <fieldset>
-          <legend className="text-sm font-medium text-gray-700 mb-2">What each club did (leave the others blank)</legend>
+          <legend className="text-sm font-medium text-gray-700 mb-2">
+            {form.isProgram
+              ? `Members who took part from each club, ${RULES.marksPerMember} marks each (leave the others blank)`
+              : 'What each club did (leave the others blank)'}
+          </legend>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-2">
             {clubs.map((club) => (
               <label key={club.id} className="flex items-center justify-between gap-2 text-sm text-gray-700">
                 <span>{club.name}</span>
-                <select
-                  value={roleOf(club.id)}
-                  onChange={(e) => setRole(club.id, e.target.value)}
-                  className="border border-gray-300 rounded-lg px-2 py-1 flex-shrink-0"
-                >
-                  <option value="">–</option>
-                  <option value="organized">Organized ({RULES.marksPerEvent})</option>
-                  <option value="tookPart">Took part ({RULES.marksForTakingPart})</option>
-                </select>
+                {form.isProgram ? (
+                  <input
+                    type="number"
+                    min={0}
+                    max={MAX_MEMBERS}
+                    step={1}
+                    placeholder="0"
+                    value={form.members[club.id] ?? ''}
+                    onChange={(e) => setForm({ ...form, members: { ...form.members, [club.id]: e.target.value } })}
+                    className="w-20 border border-gray-300 rounded-lg px-2 py-1 flex-shrink-0"
+                  />
+                ) : (
+                  <select
+                    value={roleOf(club.id)}
+                    onChange={(e) => setRole(club.id, e.target.value)}
+                    className="border border-gray-300 rounded-lg px-2 py-1 flex-shrink-0"
+                  >
+                    <option value="">–</option>
+                    <option value="organized">Organized ({RULES.marksPerEvent})</option>
+                    <option value="tookPart">Took part ({RULES.marksForTakingPart})</option>
+                  </select>
+                )}
               </label>
             ))}
           </div>
@@ -132,7 +181,7 @@ const ManageEvents = ({ clubs, events, onChanged }: Props) => {
         {error && <p role="alert" className="text-sm text-red-700">{error}</p>}
         <button
           type="submit"
-          disabled={busy || form.clubIds.length + form.participantIds.length === 0}
+          disabled={busy || !hasClub}
           className="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition-colors disabled:bg-gray-300"
         >
           Add event

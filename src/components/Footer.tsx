@@ -35,7 +35,7 @@ const Footer = () => {
             <ul className="space-y-2">
               <li><a href="/clubs" className="text-navy-100 hover:text-white transition-colors">Youth Clubs</a></li>
               <li><a href="/leaderboard" className="text-navy-100 hover:text-white transition-colors">Leaderboard</a></li>
-              <li><a href="/sports" className="text-navy-100 hover:text-white transition-colors">Sports Results</a></li>
+              <li><a href="/results" className="text-navy-100 hover:text-white transition-colors">Results</a></li>
               <li><a href="/events" className="text-navy-100 hover:text-white transition-colors">Upcoming Events</a></li>
               <li><a href="/announcements" className="text-navy-100 hover:text-white transition-colors">Announcements</a></li>
             </ul>
@@ -66,7 +66,16 @@ const Footer = () => {
 
         <div className="border-t border-navy-700 mt-8 pt-8 text-center">
           <p className="text-navy-200">
-            © {new Date().getFullYear()} Regional Board of Youth Clubs - Sri Jayewardenepura Kotte. All rights reserved. Developed By DigiturexLK.
+            © {new Date().getFullYear()} Regional Board of Youth Clubs - Sri Jayewardenepura Kotte. All rights reserved. Developed by Kalana Anupama,{' '}
+            <a
+              href="https://www.codemuselk.live/"
+              target="_blank"
+              rel="noopener"
+              className="underline hover:text-white transition-colors"
+            >
+              CODEMUSELK
+            </a>
+            .
           </p>
         </div>
       </div>
