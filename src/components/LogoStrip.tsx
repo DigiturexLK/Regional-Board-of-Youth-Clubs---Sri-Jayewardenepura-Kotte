@@ -1,11 +1,11 @@
 import { useLanguage } from '../language';
 
-// The Youth Club and NYSC files are small, so keep them at about this
+// The files are small, so keep them at about this
 // size until larger files are available.
 const logos = [
-  { src: '/logos/local-board.png', alt: 'Youth clubs local board', width: 400, height: 400, className: 'h-28 rounded-lg' },
   { src: '/logos/youth-club.png', alt: 'Youth Club', width: 142, height: 91, className: 'h-16' },
   { src: '/logos/nysc.png', alt: 'National Youth Services Council (NYSC)', width: 192, height: 170, className: 'h-20' },
+  { src: '/logos/youth-clubs-emblem.png', alt: 'Youth clubs emblem', width: 137, height: 277, className: 'h-24' },
 ];
 
 const LogoStrip = () => {

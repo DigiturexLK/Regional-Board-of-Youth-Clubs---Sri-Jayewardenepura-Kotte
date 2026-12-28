@@ -33,7 +33,7 @@ export const SINHALA: Record<string, string> = {
   'Developed by': 'නිර්මාණය',
   'Youth Club': 'යෞවන සමාජය',
   'National Youth Services Council (NYSC)': 'ජාතික තරුණ සේවා සභාව (NYSC)',
-  'Youth clubs local board': 'යෞවන සමාජ ප්‍රාදේශීය මණ්ඩලය',
+  'Youth clubs emblem': 'යෞවන සමාජ ලාංඡනය',
 
   // Dates
   '{day} {month} {year}': '{year} {month} {day}',
