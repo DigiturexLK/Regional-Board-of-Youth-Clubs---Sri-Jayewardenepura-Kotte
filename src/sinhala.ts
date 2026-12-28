@@ -31,7 +31,6 @@ export const SINHALA: Record<string, string> = {
   'Sri Lanka': 'ශ්‍රී ලංකාව',
   'All rights reserved.': 'සියලුම හිමිකම් ඇවිරිණි.',
   'Developed by': 'නිර්මාණය',
-  'Divisional Youth Federation, Kotte': 'ප්‍රාදේශීය යෞවන සම්මේලනය, කෝට්ටේ',
   'Youth Club': 'යෞවන සමාජය',
   'National Youth Services Council (NYSC)': 'ජාතික තරුණ සේවා සභාව (NYSC)',
   'Youth clubs emblem': 'යෞවන සමාජ ලාංඡනය',

@@ -30,8 +30,8 @@ const AnimatedBadge = () => {
   }, [label, pauseLabel, playLabel]);
 
   return (
-    <div className="max-w-sm mx-auto aspect-square">
-      {!ready && <img src="/badges/e-badge.webp" alt={label} width={640} height={640} className="w-full h-auto" />}
+    <div className="relative max-w-sm mx-auto aspect-square">
+      {!ready && <img src="/badges/e-badge.webp" alt={label} width={640} height={640} className="absolute inset-0 w-full h-full" />}
       <div ref={place} />
     </div>
   );

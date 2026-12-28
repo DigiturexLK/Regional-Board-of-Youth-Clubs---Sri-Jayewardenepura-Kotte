@@ -32,9 +32,7 @@ const Navbar = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
           <div className="flex items-center space-x-3">
-            <div className="w-12 h-12 flex-shrink-0 bg-white rounded-full flex items-center justify-center">
-              <img src="/logos/lion-mark.png" alt="" width={256} height={249} className="w-9 h-auto" />
-            </div>
+            <img src="/logos/local-board.png" alt="" width={400} height={400} className="w-12 h-12 flex-shrink-0 rounded-full" />
             <div className="text-white">
               <h1 className="font-bold text-lg">{t('Regional Board')}</h1>
               <p className="text-xs text-brand-100">{t('Youth Clubs - Sri Jayewardenepura Kotte')}</p>
