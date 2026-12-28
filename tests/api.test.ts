@@ -67,6 +67,11 @@ it('records, rejects and deletes events', async () => {
     { clubIds: ['nope'] },
     { participantIds: ['nope'] },
     { participantIds: ['club-01'] },
+    { memberCounts: { 'club-02': 3 } },
+    { clubIds: [], memberCounts: { nope: 3 } },
+    { clubIds: [], memberCounts: { 'club-02': 1.5 } },
+    { clubIds: [], memberCounts: { 'club-02': -1 } },
+    { clubIds: [], memberCounts: { 'club-02': '3' } },
   ]) {
     expect((await events.POST(request('events', 'POST', { ...newEvent, title: 'Other', ...bad }))).status).toBe(400);
   }
@@ -74,6 +79,14 @@ it('records, rejects and deletes events', async () => {
   expect(await count()).toBe(before + 1);
   await events.DELETE(request(`events?id=${id}`, 'DELETE'));
   expect(await count()).toBe(before);
+
+  const program = await events.POST(
+    request('events', 'POST', { ...newEvent, clubIds: [], memberCounts: { 'club-05': 3 } })
+  );
+  expect(program.status).toBe(201);
+  const saved = (await program.json()) as { id: string; memberCounts: unknown };
+  expect(saved.memberCounts).toEqual({ 'club-05': 3 });
+  await events.DELETE(request(`events?id=${saved.id}`, 'DELETE'));
 });
 
 it('renames a club everywhere and refuses duplicate names', async () => {

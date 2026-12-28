@@ -11,6 +11,8 @@ export interface ClubEvent {
   clubIds: string[];
   /** Clubs that took part without organizing. */
   participantIds?: string[];
+  /** For a national or district program: how many members of each club took part. */
+  memberCounts?: Record<string, number>;
 }
 
 export interface Standing {
@@ -22,8 +24,6 @@ export interface Standing {
   marks: number;
   /** Events that earned marks. */
   events: number;
-  /** Events held in the season that went over the monthly limit. */
-  overLimit: number;
   /** Different kinds of event among those that earned marks. */
   categories: number;
 }
@@ -41,12 +41,13 @@ export function todayInSriLanka(now = new Date()): string {
   return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Colombo' }).format(now);
 }
 
-/** Marks an event is worth to a club, before the monthly limit. */
+/** Marks an event is worth to a club. */
 function marksFor(clubId: string, event: ClubEvent, rules: Rules): number {
   if (event.clubIds.includes(clubId)) {
     return rules.jointEvents === 'split' ? rules.marksPerEvent / event.clubIds.length : rules.marksPerEvent;
   }
-  return event.participantIds?.includes(clubId) ? rules.marksForTakingPart : 0;
+  if (event.participantIds?.includes(clubId)) return rules.marksForTakingPart;
+  return (event.memberCounts?.[clubId] ?? 0) * rules.marksPerMember;
 }
 
 export function buildLeaderboard(
@@ -60,28 +61,13 @@ export function buildLeaderboard(
   );
 
   const rows = clubs.map((club) => {
-    const perMonth = new Map<string, number>();
     const categories = new Set<EventCategory>();
     let marks = 0;
     let scored = 0;
-    let overLimit = 0;
 
-    // Most marks first, then date order, to decide which events in a month score.
-    const own = counted
-      .map((event) => ({ event, worth: marksFor(club.id, event, rules) }))
-      .filter(({ worth }) => worth > 0)
-      .sort(
-        (a, b) =>
-          b.worth - a.worth || a.event.date.localeCompare(b.event.date) || a.event.id.localeCompare(b.event.id)
-      );
-    for (const { event, worth } of own) {
-      const month = event.date.slice(0, 7);
-      const used = perMonth.get(month) ?? 0;
-      if (rules.maxEventsPerMonth !== null && used >= rules.maxEventsPerMonth) {
-        overLimit++;
-        continue;
-      }
-      perMonth.set(month, used + 1);
+    for (const event of counted) {
+      const worth = marksFor(club.id, event, rules);
+      if (worth === 0) continue;
       categories.add(event.category);
       scored++;
       marks += worth;
@@ -94,7 +80,6 @@ export function buildLeaderboard(
       logo: club.logo,
       marks: Math.round(marks * 100) / 100,
       events: scored,
-      overLimit,
       categories: categories.size,
     };
   });

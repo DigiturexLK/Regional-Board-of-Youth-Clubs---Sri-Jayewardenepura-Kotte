@@ -4,7 +4,7 @@ import { deleteEvent, loadClubs, loadEvents } from '../server/data.js';
 import { handle, HttpError, idParam, json, readJson, text } from '../server/http.js';
 import { getStore } from '../server/store.js';
 import type { ClubEvent } from '../shared/leaderboard.js';
-import { EVENT_CATEGORIES } from '../shared/rules.js';
+import { EVENT_CATEGORIES, MAX_MEMBERS } from '../shared/rules.js';
 
 function validDate(value: unknown): string {
   const date = text(value, 'Date');
@@ -14,6 +14,20 @@ function validDate(value: unknown): string {
     throw new HttpError(400, 'Date must be a real date in the form YYYY-MM-DD.');
   }
   return date;
+}
+
+/** Members per club at a national or district program, such as { "club-05": 3 }. */
+function validMemberCounts(value: unknown, known: Set<string>): Record<string, number> {
+  const entries = value && typeof value === 'object' ? Object.entries(value as Record<string, unknown>) : [];
+  return Object.fromEntries(
+    entries.map(([id, count]) => {
+      if (!known.has(id)) throw new HttpError(400, 'One of the chosen clubs does not exist.');
+      if (typeof count !== 'number' || !Number.isInteger(count) || count < 1 || count > MAX_MEMBERS) {
+        throw new HttpError(400, `The number of members must be a whole number from 1 to ${MAX_MEMBERS}.`);
+      }
+      return [id, count];
+    })
+  );
 }
 
 export const GET = handle(async (request) => {
@@ -39,7 +53,12 @@ export const POST = handle(async (request) => {
   };
   const clubIds = chosen(body.clubIds);
   const participantIds = chosen(body.participantIds);
-  if (clubIds.length + participantIds.length === 0) throw new HttpError(400, 'Choose at least one club.');
+  const memberCounts = validMemberCounts(body.memberCounts, known);
+  const isProgram = Object.keys(memberCounts).length > 0;
+  if (isProgram && clubIds.length + participantIds.length > 0) {
+    throw new HttpError(400, 'A national or district program only takes the number of members from each club.');
+  }
+  if (!isProgram && clubIds.length + participantIds.length === 0) throw new HttpError(400, 'Choose at least one club.');
   if (participantIds.some((id) => clubIds.includes(id))) {
     throw new HttpError(400, 'A club cannot both organize an event and take part in it.');
   }
@@ -49,7 +68,7 @@ export const POST = handle(async (request) => {
   );
   if (duplicate) throw new HttpError(409, 'An event with that name and date is already recorded.');
 
-  const event: ClubEvent = { id: randomUUID(), title, date, category, clubIds, participantIds };
+  const event: ClubEvent = { id: randomUUID(), title, date, category, clubIds, participantIds, ...(isProgram && { memberCounts }) };
   await getStore().put('events', event.id, event);
   return json(event, { status: 201 });
 });
