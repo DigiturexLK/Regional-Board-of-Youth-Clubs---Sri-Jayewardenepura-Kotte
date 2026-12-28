@@ -76,7 +76,7 @@ const Leaderboard = () => {
                         <td className="px-2 py-3">
                           <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-3">
                             {club.logo && (
-                              <img src={club.logo} alt="" width={40} height={40} className="w-10 h-10 flex-shrink-0" />
+                              <img src={club.logo} alt="" width={40} height={40} className="w-10 h-10 flex-shrink-0 rounded-lg" />
                             )}
                             <div>
                               <div className="font-semibold text-gray-900 text-sm sm:text-base [overflow-wrap:anywhere]">{club.name}</div>
