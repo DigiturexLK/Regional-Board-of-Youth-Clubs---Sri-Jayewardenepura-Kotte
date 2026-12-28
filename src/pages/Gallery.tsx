@@ -3,7 +3,7 @@ import { X } from 'lucide-react';
 import { useLanguage } from '../language';
 
 interface Photo {
-  /** A picture in public/ or a full address. */
+  /** A picture in public/. */
   src: string;
   /** What the picture shows. Not visible: screen readers read it out. */
   alt: string;
@@ -13,9 +13,6 @@ interface Photo {
   keepLeft?: boolean;
 }
 
-const pexels = (id: string, file = `pexels-photo-${id}`) =>
-  `https://images.pexels.com/photos/${id}/${file}.jpeg?auto=compress&cs=tinysrgb&w=1200`;
-
 const PHOTOS: Photo[] = [
   { src: '/gallery/group-selfie.jpg', alt: 'Ten young people smiling for a group selfie on a sunny street, some in blue hair nets', size: 'big' },
   { src: '/gallery/sharing-drinks.jpg', alt: 'Young man handing out drinks in colourful cups from a tray', size: 'tall', keepLeft: true },
@@ -23,15 +20,6 @@ const PHOTOS: Photo[] = [
   { src: '/gallery/evening-selfie.jpg', alt: 'Five friends, most in red shirts, smiling for a selfie in the evening' },
   { src: '/gallery/outdoor-group.jpg', alt: 'Large group in blazers and sports shirts smiling for a selfie on a tree-lined path', size: 'big' },
   { src: '/gallery/indoor-group.jpg', alt: 'Group photo in a hall, with seven people seated and nine standing behind them', size: 'big' },
-
-  // Stock pictures.
-  { src: pexels('863988'), alt: 'Swimmer crossing a pool, seen from above', size: 'big' },
-  { src: pexels('163452', 'basketball-dunk-blue-game-163452'), alt: 'Player jumping towards a basketball hoop', size: 'tall' },
-  { src: pexels('1190298'), alt: 'Crowd with raised hands watching fireworks at a concert' },
-  { src: pexels('209969'), alt: 'Athlete stretching on a gym floor' },
-  { src: pexels('1181533'), alt: 'Two women writing on a glass board' },
-  { src: pexels('114296'), alt: 'Football on a grass pitch at sunset', size: 'wide' },
-  { src: pexels('1181396'), alt: 'People meeting around a long table' },
 ];
 
 const SIZES = { big: 'col-span-2 row-span-2', wide: 'col-span-2', tall: 'row-span-2' };

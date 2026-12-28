@@ -28,7 +28,8 @@ const Navbar = () => {
 
   return (
     <nav className="bg-gradient-to-r from-brand-600 to-brand-700 shadow-lg sticky top-0 z-50">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      {/* Full width, so the language button sits in the corner of the page */}
+      <div className="px-4 sm:px-6">
         <div className="flex justify-between items-center h-16">
           <div className="flex items-center space-x-3">
             <div className="w-12 h-12 flex-shrink-0 bg-white rounded-full flex items-center justify-center">

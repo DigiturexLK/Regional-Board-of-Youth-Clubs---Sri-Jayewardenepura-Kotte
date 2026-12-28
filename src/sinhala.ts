@@ -320,13 +320,6 @@ export const SINHALA: Record<string, string> = {
     'ගස් සෙවණ ඇති මාවතක සෙල්ෆියකට සිනාසෙන විශාල පිරිසක්, කබා සහ ක්‍රීඩා කමිස ඇඳ සිටිති',
   'Group photo in a hall, with seven people seated and nine standing behind them':
     'ශාලාවක ගත් සමූහ ඡායාරූපයක්, හත් දෙනෙක් වාඩි වී සිටින අතර නව දෙනෙක් පිටුපසින් සිටගෙන සිටිති',
-  'Swimmer crossing a pool, seen from above': 'පිහිනුම් තටාකයක පිහිනන්නෙක්, ඉහළින් පෙනෙන අයුරු',
-  'Player jumping towards a basketball hoop': 'පැසිපන්දු කූඩය වෙත පනින ක්‍රීඩකයෙක්',
-  'Crowd with raised hands watching fireworks at a concert': 'සංගීත ප්‍රසංගයක ගිනිකෙළි නරඹන පිරිසක්',
-  'Athlete stretching on a gym floor': 'ව්‍යායාම ශාලාවක ශරීරය නම්‍ය කරන ක්‍රීඩකයෙක්',
-  'Two women writing on a glass board': 'වීදුරු පුවරුවක ලියන කාන්තාවන් දෙදෙනෙක්',
-  'Football on a grass pitch at sunset': 'හිරු බසින වේලාවේ තණ පිටියක ඇති පාපන්දුවක්',
-  'People meeting around a long table': 'දිගු මේසයක් වටා රැස්වූ පිරිසක්',
 
   // Blogs. The posts themselves stay in the language they were written in.
   'Poems, art, songs and stories by the members of our youth clubs':
