@@ -15,6 +15,12 @@ const HomePage = () => {
 
   const recentAnnouncements = [
     {
+      title: 'Youth Club Award Ceremony - December 2027',
+      date: '2026-12-28',
+      type: 'Events',
+      urgent: false
+    },
+    {
       title: 'Annual Sports Meet 2027 Registration Open',
       date: '2026-12-23',
       type: 'Sports',
@@ -24,12 +30,6 @@ const HomePage = () => {
       title: 'Youth Leadership Workshop - January 2027',
       date: '2026-12-20',
       type: 'Training',
-      urgent: false
-    },
-    {
-      title: 'Monthly Board Meeting Minutes Available',
-      date: '2026-12-18',
-      type: 'Minutes',
       urgent: false
     }
   ];
