@@ -22,7 +22,7 @@ it('has Sinhala for the text on the pages', () => {
     readdirSync(dir).filter((name) => name.endsWith('.tsx')).map((name) => `${dir}/${name}`)
   );
   const used = files.flatMap((file) =>
-    [...readFileSync(file, 'utf8').matchAll(/\bt\('([^']+)'/g)].map((match) => match[1])
+    [...readFileSync(file, 'utf8').matchAll(/\b(?:t\(|alt: )'([^']+)'/g)].map((match) => match[1])
   );
   expect(used.length).toBeGreaterThan(100);
   const rules: string[] = [];

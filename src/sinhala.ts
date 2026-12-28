@@ -290,6 +290,17 @@ export const SINHALA: Record<string, string> = {
   // Gallery
   Photo: 'ඡායාරූපය',
   'Close photo': 'ඡායාරූපය වසන්න',
+  'Ten young people smiling for a group selfie on a sunny street, some in blue hair nets':
+    'හිරු එළිය වැටුණු පාරක සෙල්ෆියකට සිනාසෙන තරුණ තරුණියන් දස දෙනෙක්, සමහරු නිල් පැහැති හිස් වැසුම් පැළඳ සිටිති',
+  'Young man handing out drinks in colourful cups from a tray': 'වර්ණවත් කෝප්පවලින් බීම බෙදා දෙන තරුණයෙක්',
+  'Young people, many in red shirts, standing together at a service':
+    'ආගමික වතාවතකදී එක්ව සිටගෙන සිටින තරුණ පිරිසක්, බොහෝ දෙනෙක් රතු කමිස ඇඳ සිටිති',
+  'Five friends, most in red shirts, smiling for a selfie in the evening':
+    'සවස් කාලයේ සෙල්ෆියකට සිනාසෙන මිතුරන් පස් දෙනෙක්, බොහෝ දෙනෙක් රතු කමිස ඇඳ සිටිති',
+  'Large group in blazers and sports shirts smiling for a selfie on a tree-lined path':
+    'ගස් සෙවණ ඇති මාවතක සෙල්ෆියකට සිනාසෙන විශාල පිරිසක්, කබා සහ ක්‍රීඩා කමිස ඇඳ සිටිති',
+  'Group photo in a hall, with seven people seated and nine standing behind them':
+    'ශාලාවක ගත් සමූහ ඡායාරූපයක්, හත් දෙනෙක් වාඩි වී සිටින අතර නව දෙනෙක් පිටුපසින් සිටගෙන සිටිති',
   'Swimmer crossing a pool, seen from above': 'පිහිනුම් තටාකයක පිහිනන්නෙක්, ඉහළින් පෙනෙන අයුරු',
   'Player jumping towards a basketball hoop': 'පැසිපන්දු කූඩය වෙත පනින ක්‍රීඩකයෙක්',
   'Crowd with raised hands watching fireworks at a concert': 'සංගීත ප්‍රසංගයක ගිනිකෙළි නරඹන පිරිසක්',
