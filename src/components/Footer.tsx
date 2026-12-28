@@ -66,7 +66,16 @@ const Footer = () => {
 
         <div className="border-t border-navy-700 mt-8 pt-8 text-center">
           <p className="text-navy-200">
-            © {new Date().getFullYear()} Regional Board of Youth Clubs - Sri Jayewardenepura Kotte. All rights reserved. Developed by Kalana Anupama.
+            © {new Date().getFullYear()} Regional Board of Youth Clubs - Sri Jayewardenepura Kotte. All rights reserved. Developed by Kalana Anupama,{' '}
+            <a
+              href="https://www.codemuselk.live/"
+              target="_blank"
+              rel="noopener"
+              className="underline hover:text-white transition-colors"
+            >
+              CODEMUSELK
+            </a>
+            .
           </p>
         </div>
       </div>
