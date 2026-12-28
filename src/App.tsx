@@ -3,6 +3,7 @@ import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import LogoStrip from './components/LogoStrip';
+import ScrollToTop from './components/ScrollToTop';
 import HomePage from './pages/HomePage';
 import ClubsDirectory from './pages/ClubsDirectory';
 import Leaderboard from './pages/Leaderboard';
@@ -16,6 +17,7 @@ import Dashboard from './pages/Dashboard';
 function App() {
   return (
     <Router>
+      <ScrollToTop />
       <div className="min-h-screen bg-gray-50">
         <Navbar />
         <Routes>
