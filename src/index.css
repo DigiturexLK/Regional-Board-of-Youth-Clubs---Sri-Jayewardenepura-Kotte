@@ -6,3 +6,20 @@
 html[lang='si'] :is(h1, h2, h3) {
   line-height: 1.4;
 }
+
+/* The longest words in the page titles do not fit very narrow phones at full size. */
+@media (max-width: 359px) {
+  h1.text-4xl {
+    font-size: 1.875rem;
+    line-height: 2.25rem;
+  }
+}
+
+/* iPhones zoom in on a form field when its text is smaller than 16px. */
+@media (max-width: 767px) {
+  input,
+  select,
+  textarea {
+    font-size: 1rem !important;
+  }
+}

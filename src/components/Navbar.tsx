@@ -31,11 +31,15 @@ const Navbar = () => {
     <nav className="bg-gradient-to-r from-brand-600 to-brand-700 shadow-lg sticky top-0 z-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
-          <div className="flex items-center space-x-3">
-            <img src="/logos/local-board.png" alt="" width={400} height={400} className="w-12 h-12 flex-shrink-0 rounded-full" />
+          <div className="flex items-center space-x-2 min-[360px]:space-x-3 mr-2">
+            <img src="/logos/local-board.png" alt="" width={400} height={400} className="w-10 h-10 min-[360px]:w-12 min-[360px]:h-12 flex-shrink-0 rounded-full" />
             <div className="text-white">
-              <h1 className="font-bold text-lg">{t('Regional Board')}</h1>
-              <p className="text-xs text-brand-100">{t('Youth Clubs - Sri Jayewardenepura Kotte')}</p>
+              <h1
+                className={`font-bold whitespace-nowrap ${
+                  language === 'si' ? 'text-sm min-[420px]:text-lg' : 'leading-tight text-base min-[360px]:text-lg'
+                }`}
+              >{t('Regional Board')}</h1>
+              <p className="leading-tight text-[0.6875rem] min-[360px]:text-xs text-brand-100">{t('Youth Clubs - Sri Jayewardenepura Kotte')}</p>
             </div>
           </div>
 
@@ -71,13 +75,13 @@ const Navbar = () => {
           </button>
 
           {/* Mobile menu button */}
-          <div className={`${full.button} ml-3 flex items-center`}>
+          <div className={`${full.button} ml-1 -mr-2 flex items-center`}>
             <button
               type="button"
               aria-label={t(isOpen ? 'Close menu' : 'Open menu')}
               aria-expanded={isOpen}
               onClick={() => setIsOpen(!isOpen)}
-              className="text-white hover:text-brand-100 transition-colors"
+              className="p-2 text-white hover:text-brand-100 transition-colors"
             >
               {isOpen ? <X size={24} /> : <Menu size={24} />}
             </button>
@@ -86,7 +90,8 @@ const Navbar = () => {
 
         {/* Mobile Navigation */}
         {isOpen && (
-          <div className={`${full.button} bg-brand-700 border-t border-brand-600`}>
+          // The bar stays on screen, so on a phone held sideways the list has to scroll by itself.
+          <div className={`${full.button} bg-brand-700 border-t border-brand-600 max-h-[calc(100vh-4rem)] supports-[height:100dvh]:max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain`}>
             <div className="px-2 pt-2 pb-3 space-y-1">
               {navItems.map((item) => {
                 const Icon = item.icon;
