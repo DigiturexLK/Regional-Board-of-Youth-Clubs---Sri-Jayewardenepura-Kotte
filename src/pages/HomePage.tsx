@@ -149,8 +149,8 @@ const HomePage = () => {
       {/* Recent Announcements */}
       <section className="py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between mb-12">
-            <h2 className="text-3xl font-bold text-gray-900">{t('Latest Announcements')}</h2>
+          <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 mb-12">
+            <h2 className="text-2xl sm:text-3xl font-bold text-gray-900">{t('Latest Announcements')}</h2>
             <Link
               to="/announcements"
               className="text-brand-600 hover:text-brand-700 font-semibold flex items-center space-x-2"

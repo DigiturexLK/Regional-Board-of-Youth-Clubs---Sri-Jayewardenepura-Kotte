@@ -376,6 +376,28 @@ export const SINHALA: Record<string, string> = {
   'Check the email address.': 'විද්‍යුත් තැපැල් ලිපිනය පරීක්ෂා කරන්න.',
   'Too many claims were sent. Please try again in an hour.': 'ඉල්ලීම් වැඩි ගණනක් යවා ඇත. පැයකින් නැවත උත්සාහ කරන්න.',
 
+  // Regional Board members
+  Board: 'මණ්ඩලය',
+  'Our Regional Board': 'අපගේ ප්‍රාදේශීය මණ්ඩලය',
+  'The people who lead the youth clubs of Sri Jayewardenepura Kotte': 'ශ්‍රී ජයවර්ධනපුර කෝට්ටේ යෞවන සමාජවලට නායකත්වය දෙන පිරිස',
+  'Main positions': 'ප්‍රධාන තනතුරු',
+  'Bureau secretaries': 'කාර්යාංශ ලේකම්වරු',
+  'Disciplinary Committee': 'විනය කමිටුව',
+  Auditor: 'ගණන් පරීක්ෂක',
+  'Vice Secretary': 'උප ලේකම්',
+  'Assistant Organizer': 'සහාය සංවිධායක',
+  'Youth Services Officer': 'තරුණ සේවා නිලධාරී',
+  'Sports Bureau Secretary': 'ක්‍රීඩා කාර්යාංශ ලේකම්',
+  'Cultural Bureau Secretary': 'සංස්කෘතික කාර්යාංශ ලේකම්',
+  'Entrepreneurship Bureau Secretary': 'ව්‍යවසායකත්ව කාර්යාංශ ලේකම්',
+  'Media and Information Bureau Secretary': 'මාධ්‍ය හා තොරතුරු කාර්යාංශ ලේකම්',
+  'National Service Bureau Secretary': 'ජාතික සේවා කාර්යාංශ ලේකම්',
+  'Education, Training, Employment, Guidance and Counselling Bureau Secretary':
+    'අධ්‍යාපන, පුහුණු, රැකියා, මාර්ගෝපදේශන හා උපදේශන කාර්යාංශ ලේකම්',
+  'Funds Bureau Secretary': 'අරමුදල් කාර්යාංශ ලේකම්',
+  'Environmental Protection Bureau Secretary': 'මිහිකත සුරැකීමේ කාර්යාංශ ලේකම්',
+  'Disciplinary Committee Member': 'විනය කමිටු සාමාජික',
+
   // Contact
   'Contact Us': 'අප හා සම්බන්ධ වන්න',
   'Get in touch with us for questions, support, or to learn more about our youth programs':

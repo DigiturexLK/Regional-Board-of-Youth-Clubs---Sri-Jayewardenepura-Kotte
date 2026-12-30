@@ -13,6 +13,7 @@ import Events from './pages/Events';
 import Gallery from './pages/Gallery';
 import Blogs from './pages/Blogs';
 import EBadges from './pages/EBadges';
+import Board from './pages/Board';
 import Contact from './pages/Contact';
 import Dashboard from './pages/Dashboard';
 
@@ -25,6 +26,7 @@ function App() {
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/clubs" element={<ClubsDirectory />} />
+          <Route path="/board" element={<Board />} />
           <Route path="/leaderboard" element={<Leaderboard />} />
           <Route path="/results" element={<Results />} />
           {/* The page's old address. */}

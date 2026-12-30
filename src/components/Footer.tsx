@@ -33,6 +33,7 @@ const Footer = () => {
             <h4 className="font-semibold text-lg mb-4">{t('Quick Links')}</h4>
             <ul className="space-y-2">
               <li><a href="/clubs" className="text-navy-100 hover:text-white transition-colors">{t('Youth Clubs')}</a></li>
+              <li><a href="/board" className="text-navy-100 hover:text-white transition-colors">{t('Our Regional Board')}</a></li>
               <li><a href="/leaderboard" className="text-navy-100 hover:text-white transition-colors">{t('Leaderboard')}</a></li>
               <li><a href="/results" className="text-navy-100 hover:text-white transition-colors">{t('Results')}</a></li>
               <li><a href="/events" className="text-navy-100 hover:text-white transition-colors">{t('Upcoming Events')}</a></li>
