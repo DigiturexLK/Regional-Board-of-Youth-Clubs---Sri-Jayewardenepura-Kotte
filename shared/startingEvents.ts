@@ -24,8 +24,9 @@ export const STARTING_EVENTS: ClubEvent[] = [
     id: 'start-golden-public-event',
     title: 'School bag donation program in Ethul Kotte',
     reason: 'Contribution to the school bag donation program in Ethul Kotte',
-    // The board gave no exact date, only that the event had taken place.
+    // The board gave only the month. The day is needed to count the marks.
     date: '2026-12-26',
+    when: 'December 2026',
     category: 'Social',
     clubIds: [],
     participantIds: ['club-13'],
@@ -34,8 +35,9 @@ export const STARTING_EVENTS: ClubEvent[] = [
     id: 'start-national-christmas',
     title: 'National youth Christmas event',
     reason: 'Took part in the national youth Christmas event',
-    // The board gave no date. Christmas Day is a guess.
+    // The board gave only the month. The day is needed to count the marks.
     date: '2026-12-25',
+    when: 'December 2026',
     category: 'Cultural',
     clubIds: [],
     memberCounts: { 'club-01': 3, 'club-02': 1, 'club-05': 3 },

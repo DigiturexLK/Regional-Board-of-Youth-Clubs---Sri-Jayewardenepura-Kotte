@@ -8,6 +8,8 @@ export interface ClubEvent {
   reason?: string;
   /** YYYY-MM-DD */
   date: string;
+  /** Shown instead of the date when the exact day is not known, such as "December 2026". */
+  when?: string;
   category: EventCategory;
   /** Clubs that organized it. Empty when no club did. */
   clubIds: string[];
