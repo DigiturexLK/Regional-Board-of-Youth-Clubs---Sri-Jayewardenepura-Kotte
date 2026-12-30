@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { MapPin, Phone, Mail, Clock, Send, Facebook, Instagram, MessageCircle, Users } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { ADDRESS, FACEBOOK_URL, MAP_EMBED_URL, MAP_LINK_URL } from '../contactDetails';
 import { useApi } from '../api';
 import { DEFAULT_CLUBS, type Club } from '../../shared/clubs';
 import { useLanguage } from '../language';
@@ -44,19 +45,14 @@ const Contact = () => {
     {
       icon: MapPin,
       title: 'Office Address',
-      details: [
-        '123 Board Office Road',
-        'Sri Jayewardenepura Kotte',
-        'Colombo 10118, Sri Lanka'
-      ]
+      details: ADDRESS
     },
     {
       icon: Phone,
       title: 'Phone Numbers',
       details: [
-        '+94 11 234 5678 (Main)',
-        '+94 77 123 4567 (Sports)',
-        '+94 77 234 5678 (Events)'
+        '+94 76 471 8018 (Youth Services Officer)',
+        '+94 75 483 9523 (Organizer)'
       ]
     },
     {
@@ -105,7 +101,11 @@ const Contact = () => {
                   </div>
                   <div className="space-y-2">
                     {info.details.map((detail, detailIndex) => (
-                      <p key={detailIndex} className="text-gray-600">{t(detail)}</p>
+                      <p key={detailIndex} className="text-gray-600">
+                        {detail.startsWith('+') ? (
+                          <a href={`tel:${detail.replace(/[^+\d]/g, '')}`} className="hover:text-brand-600 hover:underline">{t(detail)}</a>
+                        ) : t(detail)}
+                      </p>
                     ))}
                   </div>
                 </div>
@@ -116,7 +116,7 @@ const Contact = () => {
             <div className="bg-white rounded-lg shadow-md p-6">
               <h3 className="text-lg font-semibold text-gray-900 mb-4">{t('Follow Us')}</h3>
               <div className="flex space-x-4">
-                <a href="#" className="w-10 h-10 bg-brand-600 rounded-full flex items-center justify-center text-white hover:bg-brand-700 transition-colors">
+                <a href={FACEBOOK_URL} target="_blank" rel="noopener" aria-label="Facebook" className="w-10 h-10 bg-brand-600 rounded-full flex items-center justify-center text-white hover:bg-brand-700 transition-colors">
                   <Facebook size={20} />
                 </a>
                 <a href="#" className="w-10 h-10 bg-pink-600 rounded-full flex items-center justify-center text-white hover:bg-pink-700 transition-colors">
@@ -265,15 +265,17 @@ const Contact = () => {
             <h2 className="text-2xl font-bold">{t('Find Us')}</h2>
             <p className="text-brand-100 mt-2">{t('Visit our office in Sri Jayewardenepura Kotte')}</p>
           </div>
-          <div className="h-64 bg-gray-200 flex items-center justify-center">
-            <div className="text-center">
-              <MapPin size={48} className="text-gray-400 mx-auto mb-4" />
-              <p className="text-gray-600">{t('Interactive map integration coming soon')}</p>
-              <p className="text-sm text-gray-500 mt-2">
-                {t('123 Board Office Road, Sri Jayewardenepura Kotte')}
-              </p>
-            </div>
-          </div>
+          <iframe
+            src={MAP_EMBED_URL}
+            title={t('Map of our office')}
+            loading="lazy"
+            className="block w-full h-80 border-0 bg-gray-200"
+          />
+          <p className="p-4 text-center">
+            <a href={MAP_LINK_URL} target="_blank" rel="noopener" className="text-brand-600 hover:text-brand-700 font-semibold underline">
+              {t('Open in Google Maps')}
+            </a>
+          </p>
         </div>
       </div>
     </div>
