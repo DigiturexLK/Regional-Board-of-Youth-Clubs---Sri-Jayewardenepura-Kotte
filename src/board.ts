@@ -14,7 +14,7 @@ export interface BoardMember {
 
 export const BOARD: { title: string; members: BoardMember[] }[] = [
   {
-    title: 'Main positions',
+    title: 'Executive Committee',
     members: [
       { position: 'President', name: 'H.A.G. Kalana Anupama', club: 'club-02', photo: 'president' },
       { position: 'Secretary', name: 'R.A.J. Alankara', note: 'Youth Services Officer', photo: 'secretary' },
