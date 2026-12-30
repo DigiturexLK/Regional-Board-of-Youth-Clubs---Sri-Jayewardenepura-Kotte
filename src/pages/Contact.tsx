@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { MapPin, Phone, Mail, Clock, Send, Facebook, Instagram, MessageCircle, Users } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { ADDRESS, FACEBOOK_URL, MAP_EMBED_URL, MAP_LINK_URL } from '../contactDetails';
+import { ADDRESS, FACEBOOK_URL, MAP_EMBED_URL, MAP_LINK_URL, WHATSAPP_URL } from '../contactDetails';
 import { useApi } from '../api';
 import { DEFAULT_CLUBS, type Club } from '../../shared/clubs';
 import { useLanguage } from '../language';
@@ -122,7 +122,7 @@ const Contact = () => {
                 <a href="#" className="w-10 h-10 bg-pink-600 rounded-full flex items-center justify-center text-white hover:bg-pink-700 transition-colors">
                   <Instagram size={20} />
                 </a>
-                <a href="#" className="w-10 h-10 bg-green-600 rounded-full flex items-center justify-center text-white hover:bg-green-700 transition-colors">
+                <a href={WHATSAPP_URL} target="_blank" rel="noopener" aria-label="WhatsApp" className="w-10 h-10 bg-green-600 rounded-full flex items-center justify-center text-white hover:bg-green-700 transition-colors">
                   <MessageCircle size={20} />
                 </a>
               </div>

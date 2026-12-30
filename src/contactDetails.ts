@@ -1,5 +1,7 @@
 // Shown on the Contact page and in the footer. Change them here.
 export const FACEBOOK_URL = 'https://www.facebook.com/profile.php?id=100064006873788';
+/** Invites whoever opens it to the WhatsApp group. */
+export const WHATSAPP_URL = 'https://chat.whatsapp.com/BY8fEuuHKDuIOzj5xWfcK1';
 
 /** The Divisional Secretariat (AG office), as given on kotte.ds.gov.lk. */
 export const ADDRESS = [
