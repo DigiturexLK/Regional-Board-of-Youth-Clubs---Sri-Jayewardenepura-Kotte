@@ -17,7 +17,7 @@ export const BOARD: { title: string; members: BoardMember[] }[] = [
     title: 'Executive Committee',
     members: [
       { position: 'President', name: 'H.A.G. Kalana Anupama', club: 'club-02', photo: 'president' },
-      { position: 'Secretary', name: 'R.A.J. Alankara', note: 'Youth Services Officer', photo: 'secretary' },
+      { position: 'Secretary', name: 'R.A.G. Alankara', note: 'Youth Services Officer', photo: 'secretary' },
       { position: 'Treasurer', name: 'K.A. Kavindu Gayashan', club: 'club-11', photo: 'treasurer' },
       { position: 'Organizer', name: 'George Tharindu', club: 'club-05', photo: 'organizer' },
       { position: 'Vice President', name: 'W Oshada Vimukthi Gimhana', club: 'club-01', photo: 'vice-president' },
