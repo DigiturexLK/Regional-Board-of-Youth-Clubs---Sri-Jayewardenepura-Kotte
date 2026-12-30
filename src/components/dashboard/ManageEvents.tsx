@@ -209,7 +209,7 @@ const ManageEvents = ({ clubs, events, onChanged }: Props) => {
               <p className="font-medium text-gray-900">{event.title}</p>
               {event.reason && <p className="text-sm text-gray-700">Reason: {event.reason}</p>}
               <p className="text-sm text-gray-600">
-                {event.date} · {event.category} · {describeClubs(event)}
+                {event.when ?? event.date} · {event.category} · {describeClubs(event)}
               </p>
             </div>
             <button

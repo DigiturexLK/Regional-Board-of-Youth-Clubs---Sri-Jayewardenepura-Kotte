@@ -1,6 +1,7 @@
 import React from 'react';
 import { MapPin, Phone, Mail, Facebook, Instagram } from 'lucide-react';
 import { useLanguage } from '../language';
+import { ADDRESS, FACEBOOK_URL } from '../contactDetails';
 
 const Footer = () => {
   const { language, t } = useLanguage();
@@ -20,7 +21,7 @@ const Footer = () => {
               {t('Empowering youth through sports, education, and community development. Building stronger communities through youth engagement and leadership.')}
             </p>
             <div className="flex space-x-4">
-              <a href="#" className="text-navy-200 hover:text-brand-400 transition-colors">
+              <a href={FACEBOOK_URL} target="_blank" rel="noopener" aria-label="Facebook" className="text-navy-200 hover:text-brand-400 transition-colors">
                 <Facebook size={20} />
               </a>
               <a href="#" className="text-navy-200 hover:text-brand-400 transition-colors">
@@ -48,14 +49,14 @@ const Footer = () => {
               <div className="flex items-start space-x-3">
                 <MapPin size={18} className="text-brand-400 mt-1 flex-shrink-0" />
                 <p className="text-navy-100 text-sm">
-                  {t('123 Board Office Road')}<br />
-                  {t('Sri Jayewardenepura Kotte')}<br />
-                  {t('Sri Lanka')}
+                  {ADDRESS.map((line) => (
+                    <span key={line} className="block">{t(line)}</span>
+                  ))}
                 </p>
               </div>
               <div className="flex items-center space-x-3">
                 <Phone size={18} className="text-brand-400 flex-shrink-0" />
-                <p className="text-navy-100">+94 11 234 5678</p>
+                <a href="tel:+94764718018" className="text-navy-100 hover:text-white transition-colors">+94 76 471 8018</a>
               </div>
               <div className="flex items-center space-x-3">
                 <Mail size={18} className="text-brand-400 flex-shrink-0" />
