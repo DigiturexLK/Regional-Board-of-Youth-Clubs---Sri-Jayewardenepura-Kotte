@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { MapPin, Phone, Mail, Clock, Send, Facebook, Instagram, MessageCircle } from 'lucide-react';
+import { MapPin, Phone, Mail, Clock, Send, Facebook, Instagram, MessageCircle, Users } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { useApi } from '../api';
 import { DEFAULT_CLUBS, type Club } from '../../shared/clubs';
 import { useLanguage } from '../language';
@@ -75,33 +76,6 @@ const Contact = () => {
         'Saturday: 8:00 AM - 12:00 PM',
         'Sunday: Closed'
       ]
-    }
-  ];
-
-  const boardMembers = [
-    {
-      name: 'Mr. Kamal Perera',
-      position: 'Chairman',
-      phone: '+94 77 111 2222',
-      email: 'chairman@rbyouthclubs.lk'
-    },
-    {
-      name: 'Ms. Nimalka Silva',
-      position: 'Secretary',
-      phone: '+94 77 333 4444',
-      email: 'secretary@rbyouthclubs.lk'
-    },
-    {
-      name: 'Mr. Roshan Fernando',
-      position: 'Sports Coordinator',
-      phone: '+94 77 555 6666',
-      email: 'sports@rbyouthclubs.lk'
-    },
-    {
-      name: 'Ms. Sanduni Wickramasinghe',
-      position: 'Events Manager',
-      phone: '+94 77 777 8888',
-      email: 'events@rbyouthclubs.lk'
     }
   ];
 
@@ -273,31 +247,16 @@ const Contact = () => {
         </div>
 
         {/* Board Members */}
-        <div className="bg-white rounded-lg shadow-md p-8">
-          <h2 className="text-2xl font-bold text-gray-900 mb-8 text-center">{t('Board Members')}</h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {boardMembers.map((member, index) => (
-              <div key={index} className="text-center p-4 border border-gray-200 rounded-lg">
-                <div className="w-16 h-16 bg-gradient-to-br from-brand-600 to-brand-700 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <span className="text-white font-bold text-lg">
-                    {member.name.split(' ').map(n => n[0]).join('')}
-                  </span>
-                </div>
-                <h3 className="font-semibold text-gray-900 mb-1">{member.name}</h3>
-                <p className="text-sm text-brand-600 font-medium mb-3">{t(member.position)}</p>
-                <div className="space-y-1 text-sm text-gray-600">
-                  <div className="flex items-center justify-center space-x-1">
-                    <Phone size={12} />
-                    <span>{member.phone}</span>
-                  </div>
-                  <div className="flex items-center justify-center space-x-1">
-                    <Mail size={12} />
-                    <span className="break-all">{member.email}</span>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
+        <div className="bg-white rounded-lg shadow-md p-8 text-center">
+          <h2 className="text-2xl font-bold text-gray-900 mb-2">{t('Board Members')}</h2>
+          <p className="text-gray-600 mb-6">{t('The people who lead the youth clubs of Sri Jayewardenepura Kotte')}</p>
+          <Link
+            to="/board"
+            className="inline-flex items-center gap-2 bg-brand-600 text-white py-3 px-6 rounded-lg hover:bg-brand-700 transition-colors font-semibold"
+          >
+            <Users size={18} />
+            {t('See the board members')}
+          </Link>
         </div>
 
         {/* Map Section */}
