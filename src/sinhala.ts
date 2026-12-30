@@ -379,7 +379,7 @@ export const SINHALA: Record<string, string> = {
   Board: 'මණ්ඩලය',
   'Our Regional Board': 'අපගේ ප්‍රාදේශීය මණ්ඩලය',
   'The people who lead the youth clubs of Sri Jayewardenepura Kotte': 'ශ්‍රී ජයවර්ධනපුර කෝට්ටේ යෞවන සමාජවලට නායකත්වය දෙන පිරිස',
-  'Main positions': 'ප්‍රධාන තනතුරු',
+  'Executive Committee': 'විධායක මණ්ඩලය',
   'Bureau secretaries': 'කාර්යාංශ ලේකම්වරු',
   'Disciplinary Committee': 'විනය කමිටුව',
   Auditor: 'ගණන් පරීක්ෂක',
