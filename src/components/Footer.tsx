@@ -1,7 +1,7 @@
 import React from 'react';
-import { MapPin, Phone, Mail, Facebook, Instagram } from 'lucide-react';
+import { MapPin, Phone, Mail, Facebook, Instagram, MessageCircle } from 'lucide-react';
 import { useLanguage } from '../language';
-import { ADDRESS, FACEBOOK_URL } from '../contactDetails';
+import { ADDRESS, FACEBOOK_URL, WHATSAPP_URL } from '../contactDetails';
 
 const Footer = () => {
   const { language, t } = useLanguage();
@@ -23,6 +23,9 @@ const Footer = () => {
             <div className="flex space-x-4">
               <a href={FACEBOOK_URL} target="_blank" rel="noopener" aria-label="Facebook" className="text-navy-200 hover:text-brand-400 transition-colors">
                 <Facebook size={20} />
+              </a>
+              <a href={WHATSAPP_URL} target="_blank" rel="noopener" aria-label="WhatsApp" className="text-navy-200 hover:text-brand-400 transition-colors">
+                <MessageCircle size={20} />
               </a>
               <a href="#" className="text-navy-200 hover:text-brand-400 transition-colors">
                 <Instagram size={20} />
