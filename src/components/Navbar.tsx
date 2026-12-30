@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, X, Trophy, Medal, Users, Calendar, FileText, Image, PenLine, Award } from 'lucide-react';
+import { Menu, X, Trophy, Medal, Users, Calendar, FileText, Image, PenLine, Award, UserRound } from 'lucide-react';
 import { useLanguage } from '../language';
 
 const Navbar = () => {
@@ -11,6 +11,7 @@ const Navbar = () => {
   const navItems = [
     { path: '/', label: 'Home', icon: null },
     { path: '/clubs', label: 'Youth Clubs', icon: Users },
+    { path: '/board', label: 'Board', icon: UserRound },
     { path: '/leaderboard', label: 'Leaderboard', icon: Medal },
     { path: '/results', label: 'Results', icon: Trophy },
     { path: '/announcements', label: 'Announcements', icon: FileText },
