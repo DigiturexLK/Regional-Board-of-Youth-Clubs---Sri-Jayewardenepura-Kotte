@@ -23,11 +23,13 @@ const Board = () => {
             <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 text-center mb-6">{t(title)}</h2>
             <ul className="flex flex-wrap justify-center gap-3 sm:gap-6">
               {members.map(({ position, name, club: clubId, note, photo }) => {
+                // Five cards share one row on a computer.
+                const five = members.length === 5;
                 const club = clubs.find(({ id }) => id === clubId);
                 return (
                   <li
                     key={name}
-                    className="w-[calc(50%-0.375rem)] sm:w-56 lg:w-64 flex flex-col bg-white rounded-lg shadow-md overflow-hidden"
+                    className={`w-[calc(50%-0.375rem)] sm:w-56 ${five ? 'lg:w-[calc((100%-6.1rem)/5)]' : 'lg:w-64'} flex flex-col bg-white rounded-lg shadow-md overflow-hidden`}
                   >
                     {photo ? (
                       <img
@@ -46,7 +48,7 @@ const Board = () => {
                     <div className="h-1.5 bg-brand-600 border-b-2 border-sun-500" />
                     <div className="flex-1 flex flex-col p-3 sm:p-4">
                       <p className="text-xs sm:text-sm font-semibold text-brand-600 mb-1">{t(position)}</p>
-                      <h3 className="text-xs min-[360px]:text-sm sm:text-lg font-bold text-gray-900 leading-snug mb-3">{name}</h3>
+                      <h3 className={`text-xs min-[360px]:text-sm sm:text-lg ${five ? 'lg:text-base xl:text-lg' : ''} font-bold text-gray-900 leading-snug mb-3`}>{name}</h3>
                       <p className="mt-auto flex items-center gap-2 text-xs sm:text-sm text-gray-600">
                         {club?.logo && (
                           <img src={club.logo} alt="" width={28} height={28} className="w-7 h-7 flex-shrink-0 rounded-full" />
