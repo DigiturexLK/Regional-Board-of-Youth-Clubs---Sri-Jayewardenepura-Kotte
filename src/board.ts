@@ -31,7 +31,7 @@ export const BOARD: { title: string; members: BoardMember[] }[] = [
       { position: 'Sports Bureau Secretary', name: 'Umeshini Arul Prabagaran', club: 'club-05', photo: 'sports' },
       { position: 'Cultural Bureau Secretary', name: 'Kaveesha Diwyanjalee', club: 'club-05', photo: 'cultural' },
       { position: 'Entrepreneurship Bureau Secretary', name: 'Panadura Arachchige Indra Rashmika Perera', club: 'club-06', photo: 'entrepreneurship' },
-      { position: 'Media and Information Bureau Secretary', name: 'D.S. Sasith Nisal', club: 'club-20', photo: 'media' },
+      { position: 'Media and Information Bureau Secretary', name: 'D. Sahashra Sasith Dilanka Mahagama', club: 'club-20', photo: 'media' },
       { position: 'National Service Bureau Secretary', name: 'M.A.R.B. De Silva', club: 'club-10', photo: 'national-service' },
       { position: 'Education, Training, Employment, Guidance and Counselling Bureau Secretary', name: 'Tharindu Hemachandra', club: 'club-19', photo: 'education' },
       { position: 'Funds Bureau Secretary', name: 'Shadee Ahamed', club: 'club-03', photo: 'funds' },
